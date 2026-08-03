@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { AuthProvider } from "@/hooks/useAuth";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { Analytics } from "@vercel/analytics/next";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { generatePageMetadata, StructuredData, generateOrganizationSchema, generateMobileAppSchema } from "@/lib/seo";
 import "./globals.css";
@@ -81,6 +82,7 @@ export default async function RootLayout({
             <AuthProvider>{children}</AuthProvider>
           </NextIntlClientProvider>
         </ErrorBoundary>
+        <Analytics />
       </body>
     </html>
   );

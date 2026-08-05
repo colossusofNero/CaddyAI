@@ -10,6 +10,8 @@ import { getApps } from 'firebase/app';
 import { firebaseService } from '@/services/firebaseService';
 import { initializeNewUser } from '@/services/initializationService';
 import { getUserMetadata } from '@/services/authService';
+import { parseAuthCreationTime } from '@/lib/trialStatus';
+import { trackPaywallViewed, trackPurchaseCompleted } from '@/lib/analytics/funnelEvents';
 import type { UserProfile } from '@/src/types/user';
 
 const POLL_INTERVAL_MS = 2000;
@@ -19,6 +21,12 @@ const MAX_POLL_ATTEMPTS = 10;
 // before accessing the app. Older accounts see a dismissible reminder banner
 // instead, so we don't disrupt existing users who signed up before the
 // walkthrough existed.
+//
+// Account age is measured from Firebase Auth `metadata.creationTime`, never the
+// Firestore `createdAt` — zombie-state recovery (services/authService.ts:86) can
+// stamp the Firestore value days late, which would flip this decision for an
+// account that is actually old. See lib/trialStatus.ts for the same reasoning
+// applied to trials.
 const ONBOARDING_REQUIRED_AFTER = new Date('2026-04-15T00:00:00Z').getTime();
 const BANNER_DISMISS_KEY = 'onboarding-banner-dismissed';
 
@@ -50,10 +58,14 @@ function AppGate({ children }: { children: React.ReactNode }) {
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const pollCount = useRef(0);
   const pollingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const purchaseTracked = useRef(false);
 
   const onOnboardingRoute = pathname === '/onboarding' || pathname?.startsWith('/onboarding/');
 
   const trialStarted = searchParams.get('trial_started') === 'true' || searchParams.get('promo_redeemed') === 'true';
+
+  // Any of the three markers Stripe Checkout can return with.
+  const returnedFromCheckout = trialStarted || searchParams.get('success') === 'true';
 
   // Fetch subscription once user is available
   useEffect(() => {
@@ -82,6 +94,20 @@ function AppGate({ children }: { children: React.ReactNode }) {
       if (pollingRef.current) clearTimeout(pollingRef.current);
     };
   }, [subscriptionChecked, subscription, user, trialStarted]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Emit purchase_completed once, when the user lands back from Stripe Checkout
+  // and the subscription has actually been confirmed by the webhook. Firing on
+  // arrival alone would over-count abandoned or failed checkouts.
+  useEffect(() => {
+    if (purchaseTracked.current) return;
+    if (!returnedFromCheckout) return;
+    if (!subscription?.hasActiveSubscription) return;
+
+    purchaseTracked.current = true;
+    // Mobile identifies products as e.g. "pro_annual"; match that rather than
+    // exposing a Stripe price ID, which mobile has no equivalent for.
+    trackPurchaseCompleted(`${subscription.plan}_${subscription.billingPeriod}`);
+  }, [returnedFromCheckout, subscription]);
 
   // Ensure a default profile exists so the app is functional.
   // QR code / promo users land here without having gone through onboarding.
@@ -184,17 +210,46 @@ function AppGate({ children }: { children: React.ReactNode }) {
     setProfileStatus(null);
     let cancelled = false;
     (async () => {
-      const meta = await getUserMetadata(user.uid);
+      // Anchor account age on Auth, not Firestore. Falling back to the Firestore
+      // value only when Auth is unreadable, and to "old account" (admit) when
+      // neither is available.
+      const authCreatedMs = parseAuthCreationTime(user.metadata?.creationTime);
+
+      let meta: Awaited<ReturnType<typeof getUserMetadata>> = null;
+      let readFailed = false;
+      try {
+        meta = await getUserMetadata(user.uid);
+      } catch (err) {
+        // Fail open: a transient read failure must never wall a paying or
+        // trialing user out of the dashboard.
+        readFailed = true;
+        console.error('[AppGate] users/{uid} read failed — admitting (fail open):', err);
+      }
       if (cancelled) return;
-      const createdMs = meta?.createdAt ? new Date(meta.createdAt).getTime() : Date.now();
-      const isNewAccount = Number.isFinite(createdMs) && createdMs >= ONBOARDING_REQUIRED_AFTER;
-      const complete = !!meta?.profileComplete;
+
+      const createdMs =
+        authCreatedMs ??
+        (meta?.createdAt ? new Date(meta.createdAt).getTime() : null);
+      const isNewAccount =
+        createdMs !== null && Number.isFinite(createdMs) && createdMs >= ONBOARDING_REQUIRED_AFTER;
+
+      // The shared cross-platform flag. `onboardingComplete` is true when
+      // onboarding was completed OR skipped, on web OR mobile — any of those
+      // unlocks the dashboard. `profileComplete` is still honoured so accounts
+      // that finished setup before the shared flag existed aren't re-walled.
+      const complete = !!meta?.onboardingComplete || !!meta?.profileComplete;
+
       setProfileStatus({ complete, isNewAccount });
 
+      // Fail open in every ambiguous case:
+      //  - the read errored            → admit
+      //  - the user doc is missing     → admit (zombie recovery will repair it)
+      //  - account predates the cutoff → admit (banner instead of wall)
+      const shouldWall = !readFailed && meta !== null && isNewAccount && !complete;
+
       // Redirect happens here — with fresh data, never stale — so a user who
-      // just wrote profileComplete=true and routed to /dashboard won't get
-      // bounced back to /onboarding.
-      if (!onOnboardingRoute && isNewAccount && !complete) {
+      // just wrote the flag and routed to /dashboard won't get bounced back.
+      if (!onOnboardingRoute && shouldWall) {
         router.replace('/onboarding');
       }
     })();
@@ -225,6 +280,8 @@ function AppGate({ children }: { children: React.ReactNode }) {
     const noPollingNeeded = !trialStarted;
 
     if (exhaustedPolling || noPollingNeeded) {
+      // This is the trial-expired / no-subscription gate — the paywall.
+      trackPaywallViewed();
       router.replace('/start-trial');
     }
   }, [subscriptionChecked, subscription, user, trialStarted, router]);

@@ -6,6 +6,7 @@
 
 import { doc, setDoc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { getUserMetadata, markOnboardingCompleteShared } from '@/services/authService';
 import { UserProfile, ClubSetDefinition } from '@/types/profile';
 
 /**
@@ -184,21 +185,55 @@ export async function updateClubs(userId: string, clubs: string[]): Promise<void
 }
 
 /**
- * Check if user has completed onboarding
+ * Check if user has completed onboarding.
+ *
+ * Reads the shared cross-platform flag `users/{uid}.onboardingComplete` first —
+ * that is the single source of truth and the only field mobile writes. The legacy
+ * `profiles/{uid}.onboardingCompletedAt` is still consulted as a fallback so users
+ * who onboarded before the shared flag existed are not asked to do it again.
+ *
+ * Fails open: if both reads fail, report complete rather than re-walling someone.
  */
 export async function hasCompletedOnboarding(userId: string): Promise<boolean> {
-  const profile = await getProfile(userId);
-  return profile !== null && profile.onboardingCompletedAt !== null;
+  try {
+    const meta = await getUserMetadata(userId);
+    if (meta?.onboardingComplete || meta?.profileComplete) return true;
+  } catch (error) {
+    console.error('[Profile] Shared onboarding flag read failed:', error);
+  }
+
+  try {
+    const profile = await getProfile(userId);
+    return profile !== null && profile.onboardingCompletedAt !== null;
+  } catch (error) {
+    console.error('[Profile] Legacy onboarding flag read failed — failing open:', error);
+    return true;
+  }
 }
 
 /**
- * Mark onboarding as complete
+ * Mark onboarding as complete.
+ *
+ * Writes both locations: the shared `users/{uid}` flag that mobile and AppGate read,
+ * and the legacy `profiles/{uid}.onboardingCompletedAt` that older code still reads.
+ * The shared write is the one that matters — if the legacy write fails, that is
+ * logged and swallowed rather than failing the whole call.
  */
-export async function completeOnboarding(userId: string, duration?: number): Promise<void> {
-  await updateProfile(userId, {
-    onboardingCompletedAt: new Date().toISOString(),
-    onboardingDuration: duration,
-  });
+export async function completeOnboarding(
+  userId: string,
+  duration?: number,
+  options: { skipped?: boolean } = {}
+): Promise<void> {
+  await markOnboardingCompleteShared(userId, { skipped: options.skipped ?? false });
+
+  try {
+    await updateProfile(userId, {
+      onboardingCompletedAt: new Date().toISOString(),
+      onboardingDuration: duration,
+    });
+  } catch (error) {
+    console.error('[Profile] Legacy onboardingCompletedAt write failed (non-critical):', error);
+  }
 }
 
 /**

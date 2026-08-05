@@ -33,7 +33,6 @@ function LoginPageContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
-  const [, setShowResetPassword] = useState(false);
 
   // If user is already signed in (e.g. returning from Stripe Checkout), skip the form
   useEffect(() => {
@@ -253,13 +252,12 @@ function LoginPageContent() {
               />
 
               <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setShowResetPassword(true)}
+                <Link
+                  href="/forgot-password"
                   className="text-sm text-primary hover:text-primary-600 transition-colors"
                 >
                   Forgot password?
-                </button>
+                </Link>
               </div>
 
               <Button

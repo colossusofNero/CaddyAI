@@ -1996,12 +1996,12 @@
     "pricing": {
       "meta": {
         "title": "Tarifs | Copperline Golf - Tarifs simples et transparents",
-        "description": "Choisissez le plan qui correspond à votre jeu. Tous les plans incluent un essai gratuit de 14 jours sans carte bancaire requise."
+        "description": "Choisissez le plan qui correspond à votre jeu. Tous les plans incluent un essai gratuit de 30 jours sans carte bancaire requise."
       },
       "hero": {
         "titleStart": "Tarifs simples,",
         "titleHighlight": "transparents",
-        "subtitle": "Choisissez le plan qui correspond à votre jeu. Tous les plans incluent un essai gratuit de 14 jours sans carte bancaire requise."
+        "subtitle": "Choisissez le plan qui correspond à votre jeu. Tous les plans incluent un essai gratuit de 30 jours sans carte bancaire requise."
       },
       "proName": "Pro",
       "proDesc": "Pour les golfeurs sérieux qui veulent toute l'expérience",
@@ -2057,7 +2057,7 @@
         "q1": "Puis-je changer de plan plus tard ?",
         "a1": "Oui ! Vous pouvez monter, descendre ou annuler votre plan à tout moment. Les changements prennent effet au début du cycle de facturation suivant.",
         "q2": "Y a-t-il un essai gratuit ?",
-        "a2": "Tous les plans payants incluent un essai gratuit de 14 jours. Aucune carte bancaire requise pour démarrer.",
+        "a2": "Tous les plans payants incluent un essai gratuit de 30 jours. Aucune carte bancaire requise pour démarrer.",
         "q3": "Quels moyens de paiement acceptez-vous ?",
         "a3": "Nous acceptons les principales cartes de crédit, cartes de débit et PayPal. Les plans annuels peuvent aussi être réglés par virement bancaire.",
         "q4": "Puis-je utiliser Copperline Golf sur plusieurs appareils ?",
@@ -2073,7 +2073,7 @@
       "stickyCta": {
         "cta": "Démarrer l'essai gratuit",
         "loading": "Chargement...",
-        "subtitle": "Essai gratuit de 14 jours · Sans carte bancaire"
+        "subtitle": "Essai gratuit de 30 jours · Sans carte bancaire"
       }
     },
     "auth": {
@@ -2111,8 +2111,8 @@
     "signup": {
       "srTitle": "Créez votre compte Copperline Golf",
       "title": "Créez votre compte",
-      "description": "Commencez votre essai Pro gratuit de 14 jours aujourd'hui",
-      "trialBannerTitle": "Essai gratuit de 14 jours disponible",
+      "description": "Commencez votre essai Pro gratuit de 30 jours aujourd'hui",
+      "trialBannerTitle": "Essai gratuit de 30 jours disponible",
       "trialBannerBody": "Créez votre compte, puis démarrez votre essai Pro gratuit.",
       "nameLabel": "Nom complet",
       "namePlaceholder": "Jean Dupont",
@@ -2541,6 +2541,23 @@
         "growingBody": "Notre base est mise à jour chaque jour avec de nouveaux parcours, des coordonnées GPS précises et des avis. Votre parcours manque ? Soumettez-le, nous l'ajoutons sous 48 h !",
         "cta": "Parcourir tous les parcours"
       }
+    },
+    "forgotPassword": {
+      "title": "Réinitialisez votre mot de passe",
+      "description": "Saisissez l'adresse e-mail utilisée lors de votre inscription et nous vous enverrons un lien de réinitialisation.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "vous@exemple.com",
+      "submit": "Envoyer le lien",
+      "submitting": "Envoi…",
+      "backToLogin": "Retour à la connexion",
+      "successTitle": "Consultez votre boîte de réception",
+      "successBody": "Si un compte existe pour cette adresse, un lien de réinitialisation a été envoyé.",
+      "successHint": "L'e-mail peut prendre une minute à arriver. Pensez à vérifier vos spams.",
+      "resend": "Envoyer un autre lien",
+      "errorInvalidEmail": "Veuillez saisir une adresse e-mail valide.",
+      "errorRateLimited": "Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.",
+      "errorNetwork": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+      "errorGeneric": "Une erreur est survenue. Veuillez réessayer."
     }
   }
 }

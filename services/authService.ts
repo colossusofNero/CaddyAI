@@ -12,6 +12,7 @@ import {
   OAuthProvider,
   signOut as firebaseSignOut,
   onAuthStateChanged,
+  onIdTokenChanged,
   User,
   updateProfile,
   sendPasswordResetEmail,
@@ -228,22 +229,71 @@ export async function signOut(): Promise<void> {
 }
 
 /**
- * Send password reset email
+ * Send password reset email.
+ *
+ * ## Continue URL
+ *
+ * Firebase hosts the reset form itself; the `url` in `actionCodeSettings` is where
+ * its "Continue" button sends the user afterwards. Passing it explicitly means the
+ * landing target lives in code rather than depending on the Firebase Console's
+ * default action URL, which cannot be verified from the repo and is easy to leave
+ * pointing at the wrong environment after a domain change.
+ *
+ * We derive it from `window.location.origin`, so the user returns to the same
+ * domain they started on — which is necessarily an authorized domain, otherwise
+ * Firebase Auth would not be working on that page at all.
+ *
+ * If Firebase still rejects the continue URL (`auth/unauthorized-continue-uri`,
+ * e.g. a preview deployment on an unlisted domain), we retry once without it. A
+ * misconfigured continue URL must never be the reason someone cannot recover their
+ * password — the email itself matters far more than where the button lands.
+ *
+ * `handleCodeInApp: false` keeps the hosted flow; we do not implement our own
+ * reset-confirmation screen.
  */
-export async function resetPassword(email: string): Promise<void> {
+export async function resetPassword(email: string, continueUrl?: string): Promise<void> {
+  if (!auth) {
+    throw new Error('Authentication is not initialized');
+  }
+
+  const url =
+    continueUrl ??
+    (typeof window !== 'undefined' ? `${window.location.origin}/login` : undefined);
+
   try {
-    if (!auth) {
-      throw new Error('Authentication is not initialized');
+    if (url) {
+      await sendPasswordResetEmail(auth, email, { url, handleCodeInApp: false });
+    } else {
+      await sendPasswordResetEmail(auth, email);
     }
-    await sendPasswordResetEmail(auth, email);
   } catch (error: any) {
+    const code = error?.code ?? '';
+
+    if (code === 'auth/unauthorized-continue-uri' || code === 'auth/invalid-continue-uri') {
+      console.warn(
+        `[Auth] Continue URL "${url}" is not an authorized domain in Firebase Auth — ` +
+          'sending the reset email without it. Add the domain under ' +
+          'Authentication → Settings → Authorized domains to restore the return link.'
+      );
+      try {
+        await sendPasswordResetEmail(auth, email);
+        return;
+      } catch (retryError: any) {
+        console.error('Password reset error (retry without continue URL):', retryError);
+        throw new Error(getAuthErrorMessage(retryError?.code));
+      }
+    }
+
     console.error('Password reset error:', error);
-    throw new Error(getAuthErrorMessage(error.code));
+    throw new Error(getAuthErrorMessage(code));
   }
 }
 
 /**
- * Subscribe to auth state changes
+ * Subscribe to auth state changes.
+ *
+ * Fires on sign-in and sign-out only. Prefer `onIdTokenChange` when the callback
+ * needs to run on token rotation too (e.g. refreshing the middleware cookie).
  */
 export function onAuthStateChange(callback: (user: User | null) => void) {
   if (!auth) {
@@ -251,6 +301,24 @@ export function onAuthStateChange(callback: (user: User | null) => void) {
     return () => {}; // Return no-op unsubscribe function
   }
   return onAuthStateChanged(auth, callback);
+}
+
+/**
+ * Subscribe to ID token changes.
+ *
+ * A superset of `onAuthStateChange`: fires on sign-in and sign-out *and* whenever
+ * the SDK rotates the ID token (about hourly). Use this anywhere the callback must
+ * stay in step with the live token — notably the `auth-token` cookie the Edge
+ * middleware reads, which would otherwise lapse mid-session.
+ *
+ * The callback receives `null` on sign-out, so cookie clearing still happens.
+ */
+export function onIdTokenChange(callback: (user: User | null) => void) {
+  if (!auth) {
+    console.warn('[Auth] Firebase Auth is not initialized');
+    return () => {}; // Return no-op unsubscribe function
+  }
+  return onIdTokenChanged(auth, callback);
 }
 
 /**
@@ -345,6 +413,8 @@ export async function getUserMetadata(userId: string): Promise<UserMetadata | nu
       createdAt: data.createdAt?.toDate?.()?.toISOString() || data.createdAt,
       lastLoginAt: data.lastLoginAt?.toDate?.()?.toISOString() || data.lastLoginAt,
       onboardingComplete: data.onboardingComplete || false,
+      onboardingCompletedAt: data.onboardingCompletedAt || null,
+      onboardingSkipped: data.onboardingSkipped || false,
       profileComplete: data.profileComplete || false,
       clubsComplete: data.clubsComplete || false,
     };
@@ -369,6 +439,41 @@ export async function updateUserSetupFlags(
     console.error('[Auth] Failed to update setup flags:', error);
     throw error;
   }
+}
+
+/**
+ * Mark onboarding finished on the **shared** flag that both web and mobile read.
+ *
+ * `users/{uid}.onboardingComplete` is the single cross-platform source of truth.
+ * Completing and skipping both set it to `true` — a skip is a decision, and
+ * re-walling someone who chose to skip is exactly the roadblock we are removing.
+ *
+ * Also written: `onboardingCompletedAt` (ISO) and `onboardingSkipped` (bool), the
+ * same fields the mobile app writes.
+ *
+ * `profileComplete` is set alongside for backwards compatibility — older code
+ * paths and the Loops email triggers still read it (see docs/loops/EMAIL-SETUP.md).
+ *
+ * Uses `setDoc(..., {merge:true})` rather than `updateDoc` so it succeeds even when
+ * the user document is missing (a zombie-recovery case).
+ */
+export async function markOnboardingCompleteShared(
+  userId: string,
+  options: { skipped: boolean }
+): Promise<void> {
+  if (!db) throw new Error('Firestore is not initialized');
+
+  await setDoc(
+    doc(db, 'users', userId),
+    {
+      onboardingComplete: true,
+      onboardingCompletedAt: new Date().toISOString(),
+      onboardingSkipped: options.skipped,
+      // Legacy companion flag — keep in step so nothing regresses.
+      profileComplete: true,
+    },
+    { merge: true }
+  );
 }
 
 /**

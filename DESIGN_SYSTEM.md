@@ -1112,7 +1112,7 @@ const animateValue = (element, start, end, duration) => {
 ```
 - Free content: "Download our free guide: '10 Ways to Lower Your Score'"
 - Free tools: "Free club distance calculator" (no signup required)
-- Free trial: "Try Pro features free for 14 days"
+- Free trial: "Try Pro features free for 30 days"
 - Bonus: "Sign up today and get our $29 course guide free"
 ```
 

@@ -14,6 +14,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/hooks/useAuth';
+import { trackAccountCreated } from '@/lib/analytics/funnelEvents';
+import { normalizePromoCode } from '@/lib/promoCode';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/Card';
@@ -42,7 +44,9 @@ function SignupPageContent() {
   const promoCode = (() => {
     try {
       const url = new URL(redirectTo, 'http://localhost');
-      return url.searchParams.get('code') || null;
+      // Normalize here too: this code came off a QR/chip and flows straight into
+      // /api/promo/redeem, so it must match the canonical Firestore document ID.
+      return normalizePromoCode(url.searchParams.get('code')) || null;
     } catch {
       return null;
     }
@@ -81,6 +85,7 @@ function SignupPageContent() {
       setIsLoading(true);
       clearError();
       await signUp(data.email, data.password, data.displayName);
+      trackAccountCreated('email');
       setShowSuccess(true);
     } catch {
       // Error handled by useAuth
@@ -94,6 +99,7 @@ function SignupPageContent() {
       setGoogleLoading(true);
       clearError();
       await signInWithGoogle();
+      trackAccountCreated('google');
       router.push(redirectTo);
     } catch {
       // Error handled by useAuth
@@ -107,6 +113,7 @@ function SignupPageContent() {
       setAppleLoading(true);
       clearError();
       await signInWithApple();
+      trackAccountCreated('apple');
       router.push(redirectTo);
     } catch {
       // Error handled by useAuth

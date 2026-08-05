@@ -55,8 +55,10 @@ export const STRIPE_PRICE_IDS = {
 
 // Subscription configuration
 export const SUBSCRIPTION_CONFIG = {
-  // Trial period in days
-  trialPeriodDays: 14,
+  // Trial period in days. Keep in sync with TRIAL_PERIOD_DAYS in
+  // lib/trialConfig.ts, which carries the same number into client copy (this
+  // module can't be imported by client components — it holds the secret key).
+  trialPeriodDays: 30,
 
   // Grace period for failed payments (3 days)
   gracePeriodDays: 3,

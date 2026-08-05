@@ -14,8 +14,8 @@ const LOCALES = ['en', 'es', 'fr', 'de', 'ja', 'it', 'pt-BR', 'ko', 'zh', 'ru', 
 
 const pricing = {
   en: {
-    meta: { title: 'Pricing | Copperline Golf - Simple, Transparent Pricing', description: "Choose the plan that's right for your game. All plans include a 14-day free trial with no credit card required." },
-    hero: { titleStart: 'Simple,', titleHighlight: 'Transparent Pricing', subtitle: "Choose the plan that's right for your game. All plans include a 14-day free trial with no credit card required." },
+    meta: { title: 'Pricing | Copperline Golf - Simple, Transparent Pricing', description: "Choose the plan that's right for your game. All plans include a 30-day free trial with no credit card required." },
+    hero: { titleStart: 'Simple,', titleHighlight: 'Transparent Pricing', subtitle: "Choose the plan that's right for your game. All plans include a 30-day free trial with no credit card required." },
     proName: 'Pro',
     proDesc: 'For serious golfers who want the full experience',
     proBadge: 'Best for Seasonal Golfers',
@@ -60,13 +60,13 @@ const pricing = {
       heading: 'Frequently Asked Questions',
       subheading: "Have questions? We've got answers.",
       q1: 'Can I change plans later?', a1: 'Yes! You can upgrade, downgrade, or cancel your plan at any time. Changes take effect at the start of your next billing cycle.',
-      q2: 'Is there a free trial?', a2: 'All paid plans include a 14-day free trial. No credit card required to start your trial.',
+      q2: 'Is there a free trial?', a2: 'All paid plans include a 30-day free trial. No credit card required to start your trial.',
       q3: 'What payment methods do you accept?', a3: 'We accept all major credit cards, debit cards, and PayPal. Annual plans can also be paid via bank transfer.',
       q4: 'Can I use Copperline Golf on multiple devices?', a4: 'Yes! Your account syncs across all devices. Use Copperline Golf on your phone during rounds and review stats on your tablet or computer later.',
       q5: 'What happens to my data if I cancel?', a5: 'Your data is preserved for 90 days after cancellation. You can reactivate anytime and pick up where you left off.',
     },
     contactSales: { heading: 'Still Have Questions?', body: 'Our team is here to help you choose the right plan for your game.', cta: 'Contact Sales →' },
-    stickyCta: { cta: 'Start Free Trial', loading: 'Loading...', subtitle: '14-day free trial · No credit card required' },
+    stickyCta: { cta: 'Start Free Trial', loading: 'Loading...', subtitle: '30-day free trial · No credit card required' },
   },
   es: {
     meta: { title: 'Precios | Copperline Golf - Precios simples y transparentes', description: 'Elige el plan adecuado para tu juego. Todos los planes incluyen una prueba gratuita de 14 días sin tarjeta de crédito.' },

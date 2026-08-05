@@ -1996,12 +1996,12 @@
     "pricing": {
       "meta": {
         "title": "Preços | Copperline Golf - Preços simples e transparentes",
-        "description": "Escolha o plano certo para o seu jogo. Todos os planos incluem 14 dias de teste grátis sem precisar de cartão de crédito."
+        "description": "Escolha o plano certo para o seu jogo. Todos os planos incluem 30 dias de teste grátis sem precisar de cartão de crédito."
       },
       "hero": {
         "titleStart": "Preços simples e",
         "titleHighlight": "transparentes",
-        "subtitle": "Escolha o plano certo para o seu jogo. Todos os planos incluem 14 dias de teste grátis sem precisar de cartão de crédito."
+        "subtitle": "Escolha o plano certo para o seu jogo. Todos os planos incluem 30 dias de teste grátis sem precisar de cartão de crédito."
       },
       "proName": "Pro",
       "proDesc": "Para golfistas sérios que querem a experiência completa",
@@ -2057,7 +2057,7 @@
         "q1": "Posso mudar de plano depois?",
         "a1": "Sim! Você pode fazer upgrade, downgrade ou cancelar a qualquer momento. As mudanças entram em vigor no início do próximo ciclo de cobrança.",
         "q2": "Existe um teste grátis?",
-        "a2": "Todos os planos pagos incluem 14 dias de teste grátis. Não é necessário cartão de crédito para começar.",
+        "a2": "Todos os planos pagos incluem 30 dias de teste grátis. Não é necessário cartão de crédito para começar.",
         "q3": "Quais formas de pagamento vocês aceitam?",
         "a3": "Aceitamos os principais cartões de crédito e débito e PayPal. Planos anuais também podem ser pagos por transferência bancária.",
         "q4": "Posso usar o Copperline Golf em vários dispositivos?",
@@ -2073,7 +2073,7 @@
       "stickyCta": {
         "cta": "Iniciar teste grátis",
         "loading": "Carregando...",
-        "subtitle": "14 dias de teste grátis · Sem cartão de crédito"
+        "subtitle": "30 dias de teste grátis · Sem cartão de crédito"
       }
     },
     "auth": {
@@ -2111,8 +2111,8 @@
     "signup": {
       "srTitle": "Crie sua conta no Copperline Golf",
       "title": "Crie sua conta",
-      "description": "Comece hoje seu teste Pro grátis de 14 dias",
-      "trialBannerTitle": "Teste grátis de 14 dias disponível",
+      "description": "Comece hoje seu teste Pro grátis de 30 dias",
+      "trialBannerTitle": "Teste grátis de 30 dias disponível",
       "trialBannerBody": "Crie sua conta e depois inicie seu teste Pro grátis.",
       "nameLabel": "Nome completo",
       "namePlaceholder": "João Silva",
@@ -2541,6 +2541,23 @@
         "growingBody": "Nosso banco é atualizado diariamente com novos campos, coordenadas GPS precisas e avaliações. Não encontrou seu campo? Envie e adicionamos em até 48 horas!",
         "cta": "Ver todos os campos"
       }
+    },
+    "forgotPassword": {
+      "title": "Redefina sua senha",
+      "description": "Digite o e-mail que você usou no cadastro e enviaremos um link para redefinir a senha.",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "voce@exemplo.com",
+      "submit": "Enviar link",
+      "submitting": "Enviando…",
+      "backToLogin": "Voltar para o login",
+      "successTitle": "Verifique seu e-mail",
+      "successBody": "Se existir uma conta para este endereço, um link de redefinição foi enviado.",
+      "successHint": "Pode levar um minuto para chegar. Confira também a pasta de spam.",
+      "resend": "Enviar outro link",
+      "errorInvalidEmail": "Digite um endereço de e-mail válido.",
+      "errorRateLimited": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+      "errorNetwork": "Erro de rede. Verifique sua conexão e tente novamente.",
+      "errorGeneric": "Algo deu errado. Tente novamente."
     }
   }
 }

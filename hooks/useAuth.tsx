@@ -15,10 +15,35 @@ import {
   signInWithApple,
   signOut,
   resetPassword,
-  onAuthStateChange,
+  onIdTokenChange,
   getUserMetadata,
 } from '@/services/authService';
 import { UserMetadata } from '@/types/user';
+
+// ─── Thresholds ──────────────────────────────────────────────────────────────
+
+/**
+ * Idle window before automatic sign-out, reset by any user activity.
+ *
+ * Raised from 30 minutes to 24 hours: 30 minutes forced a re-login on virtually
+ * every return visit, which is a real conversion cost with no security benefit
+ * proportional to a golf dashboard. No compliance requirement for the shorter
+ * window was found in the repo (no SOC2/HIPAA/PCI cardholder data is handled here
+ * — Stripe holds all payment details and we never see a card number).
+ */
+const INACTIVITY_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Lifetime of the `auth-token` cookie the Edge middleware reads.
+ *
+ * Firebase ID tokens live 1 hour and the SDK rotates them shortly before expiry,
+ * firing `onIdTokenChanged` each time. Keeping the cookie aligned with the token
+ * lifetime plus a small skew means it is always rewritten before it lapses.
+ */
+const AUTH_COOKIE_MAX_AGE_SECONDS = 60 * 60;
+
+/** Activity events that reset the idle timer. */
+const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'] as const;
 
 interface AuthContextType {
   user: User | null;
@@ -48,8 +73,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const inactivityTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
-
   // Auto sign-out on inactivity
   useEffect(() => {
     if (!user) return;
@@ -61,26 +84,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }, INACTIVITY_TIMEOUT_MS);
     };
 
-    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'] as const;
-    events.forEach(e => window.addEventListener(e, resetTimer, { passive: true }));
+    ACTIVITY_EVENTS.forEach(e => window.addEventListener(e, resetTimer, { passive: true }));
     resetTimer();
 
     return () => {
       if (inactivityTimer.current) clearTimeout(inactivityTimer.current);
-      events.forEach(e => window.removeEventListener(e, resetTimer));
+      ACTIVITY_EVENTS.forEach(e => window.removeEventListener(e, resetTimer));
     };
   }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Subscribe to auth state changes
+  // Subscribe to ID token changes.
+  //
+  // This uses onIdTokenChanged rather than onAuthStateChanged deliberately. Both
+  // fire on sign-in and sign-out, but only onIdTokenChanged also fires when the
+  // SDK rotates the ID token (roughly hourly). The cookie below is what the Edge
+  // middleware inspects, so refreshing it on rotation is what stops it lapsing
+  // mid-session and bouncing a signed-in user to /login.
   useEffect(() => {
-    const unsubscribe = onAuthStateChange(async (firebaseUser) => {
+    const unsubscribe = onIdTokenChange(async (firebaseUser) => {
       setUser(firebaseUser);
 
       // Sync a client-side cookie so the middleware can detect auth state.
       // Firebase stores tokens in IndexedDB (not cookies), so without this
       // the middleware would redirect authenticated users back to /login.
       if (firebaseUser) {
-        document.cookie = 'auth-token=1; path=/; SameSite=Strict; Secure; max-age=3600';
+        // `Secure` would make the cookie silently fail over plain http, so it is
+        // only set when the page is actually served securely (production and
+        // localhost-over-https). Without this, local dev over http never gets a
+        // cookie and every app route redirects to /login.
+        const secure = typeof window !== 'undefined' && window.location.protocol === 'https:' ? ' Secure;' : '';
+        document.cookie = `auth-token=1; path=/; SameSite=Strict;${secure} max-age=${AUTH_COOKIE_MAX_AGE_SECONDS}`;
         const metadata = await getUserMetadata(firebaseUser.uid);
         setUserMetadata(metadata);
       } else {

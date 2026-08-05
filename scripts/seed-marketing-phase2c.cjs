@@ -48,8 +48,8 @@ const phase2c = {
     signup: {
       srTitle: 'Create Your Copperline Golf Account',
       title: 'Create your account',
-      description: 'Start your 14-day free Pro trial today',
-      trialBannerTitle: '14-Day Free Trial Available',
+      description: 'Start your 30-day free Pro trial today',
+      trialBannerTitle: '30-Day Free Trial Available',
       trialBannerBody: 'Create your account, then start your free Pro trial.',
       nameLabel: 'Full Name',
       namePlaceholder: 'John Doe',

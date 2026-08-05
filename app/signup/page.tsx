@@ -16,6 +16,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/Card';
+import { trackAccountCreated } from '@/lib/analytics/funnelEvents';
+import { normalizePromoCode } from '@/lib/promoCode';
+import { TRIAL_PERIOD_DAYS } from '@/lib/trialConfig';
 
 // Validation schema
 const signupSchema = z
@@ -47,7 +50,9 @@ function SignupPageContent() {
   const promoCode = (() => {
     try {
       const url = new URL(redirectTo, 'http://localhost');
-      return url.searchParams.get('code') || null;
+      // Normalize here too: this code came off a QR/chip and flows straight into
+      // /api/promo/redeem, so it must match the canonical Firestore document ID.
+      return normalizePromoCode(url.searchParams.get('code')) || null;
     } catch { return null; }
   })();
 
@@ -65,6 +70,7 @@ function SignupPageContent() {
       setIsLoading(true);
       clearError();
       await signUp(data.email, data.password, data.displayName);
+      trackAccountCreated('email');
       setShowSuccess(true);
     } catch {
       // Error is handled by useAuth
@@ -79,6 +85,7 @@ function SignupPageContent() {
       setGoogleLoading(true);
       clearError();
       await signInWithGoogle();
+      trackAccountCreated('google');
       router.push(redirectTo);
     } catch {
       // Error is handled by useAuth
@@ -93,6 +100,7 @@ function SignupPageContent() {
       setAppleLoading(true);
       clearError();
       await signInWithApple();
+      trackAccountCreated('apple');
       router.push(redirectTo);
     } catch {
       // Error is handled by useAuth
@@ -150,7 +158,7 @@ function SignupPageContent() {
           <h1 className="sr-only">Create Your Copperline Golf Account</h1>
           <CardHeader
             title="Create your account"
-            description="Start your 14-day free Pro trial today"
+            description={`Start your ${TRIAL_PERIOD_DAYS}-day free Pro trial today`}
           />
 
           {/* Free Trial Banner */}
@@ -162,7 +170,7 @@ function SignupPageContent() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-primary">14-Day Free Trial Available</p>
+                <p className="font-semibold text-primary">{TRIAL_PERIOD_DAYS}-Day Free Trial Available</p>
                 <p className="text-sm text-text-secondary">Create your account, then start your free Pro trial.</p>
               </div>
             </div>

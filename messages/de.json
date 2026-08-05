@@ -1996,12 +1996,12 @@
     "pricing": {
       "meta": {
         "title": "Preise | Copperline Golf - Einfache, transparente Preise",
-        "description": "Wählen Sie den passenden Plan für Ihr Spiel. Alle Pläne enthalten eine 14-tägige kostenlose Testphase ohne Kreditkarte."
+        "description": "Wählen Sie den passenden Plan für Ihr Spiel. Alle Pläne enthalten eine 30-tägige kostenlose Testphase ohne Kreditkarte."
       },
       "hero": {
         "titleStart": "Einfache,",
         "titleHighlight": "transparente Preise",
-        "subtitle": "Wählen Sie den passenden Plan für Ihr Spiel. Alle Pläne enthalten eine 14-tägige kostenlose Testphase ohne Kreditkarte."
+        "subtitle": "Wählen Sie den passenden Plan für Ihr Spiel. Alle Pläne enthalten eine 30-tägige kostenlose Testphase ohne Kreditkarte."
       },
       "proName": "Pro",
       "proDesc": "Für ambitionierte Golfer, die das volle Erlebnis wollen",
@@ -2057,7 +2057,7 @@
         "q1": "Kann ich später den Plan wechseln?",
         "a1": "Ja! Sie können jederzeit upgraden, downgraden oder kündigen. Änderungen werden zum Beginn des nächsten Abrechnungszeitraums wirksam.",
         "q2": "Gibt es eine kostenlose Testphase?",
-        "a2": "Alle bezahlten Pläne enthalten eine 14-tägige kostenlose Testphase. Keine Kreditkarte erforderlich.",
+        "a2": "Alle bezahlten Pläne enthalten eine 30-tägige kostenlose Testphase. Keine Kreditkarte erforderlich.",
         "q3": "Welche Zahlungsmethoden akzeptieren Sie?",
         "a3": "Wir akzeptieren alle gängigen Kredit- und Debitkarten sowie PayPal. Jahrespläne können auch per Überweisung bezahlt werden.",
         "q4": "Kann ich Copperline Golf auf mehreren Geräten nutzen?",
@@ -2073,7 +2073,7 @@
       "stickyCta": {
         "cta": "Kostenlos testen",
         "loading": "Lädt...",
-        "subtitle": "14 Tage gratis · Keine Kreditkarte nötig"
+        "subtitle": "30 Tage gratis · Keine Kreditkarte nötig"
       }
     },
     "auth": {
@@ -2111,8 +2111,8 @@
     "signup": {
       "srTitle": "Copperline-Golf-Konto erstellen",
       "title": "Konto erstellen",
-      "description": "Starten Sie heute Ihre 14-tägige kostenlose Pro-Testphase",
-      "trialBannerTitle": "14 Tage kostenlos testen",
+      "description": "Starten Sie heute Ihre 30-tägige kostenlose Pro-Testphase",
+      "trialBannerTitle": "30 Tage kostenlos testen",
       "trialBannerBody": "Erstellen Sie Ihr Konto und starten Sie dann Ihre kostenlose Pro-Testphase.",
       "nameLabel": "Vollständiger Name",
       "namePlaceholder": "Max Mustermann",
@@ -2541,6 +2541,23 @@
         "growingBody": "Unsere Datenbank wird täglich um neue Plätze, präzise GPS-Daten und Community-Bewertungen erweitert. Platz fehlt? Reichen Sie ihn ein — wir fügen ihn binnen 48 Stunden hinzu.",
         "cta": "Alle Plätze durchsuchen"
       }
+    },
+    "forgotPassword": {
+      "title": "Passwort zurücksetzen",
+      "description": "Gib die E-Mail-Adresse ein, mit der du dich registriert hast, und wir senden dir einen Link zum Zurücksetzen.",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "du@beispiel.com",
+      "submit": "Link senden",
+      "submitting": "Wird gesendet…",
+      "backToLogin": "Zurück zur Anmeldung",
+      "successTitle": "Prüfe deine E-Mails",
+      "successBody": "Falls ein Konto für diese Adresse existiert, wurde ein Link zum Zurücksetzen gesendet.",
+      "successHint": "Die E-Mail kann eine Minute brauchen. Sieh auch im Spam-Ordner nach.",
+      "resend": "Weiteren Link senden",
+      "errorInvalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "errorRateLimited": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+      "errorNetwork": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.",
+      "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
     }
   }
 }

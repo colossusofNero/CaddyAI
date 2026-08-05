@@ -16,7 +16,8 @@ import Image from 'next/image';
 import { doc, getDoc, setDoc, getFirestore } from 'firebase/firestore';
 import { getApps } from 'firebase/app';
 import { useAuth } from '@/hooks/useAuth';
-import { updateUserSetupFlags } from '@/services/authService';
+import { markOnboardingCompleteShared } from '@/services/authService';
+import { trackOnboardingCompleted } from '@/lib/analytics/funnelEvents';
 import { initializeNewUser } from '@/services/initializationService';
 import { notifyLoops } from '@/services/loopsClient';
 import { generateDefaultClubs } from '@/src/types/clubs';
@@ -148,18 +149,33 @@ export default function OnboardingPage() {
   const progress = useMemo(() => Math.round(((step + 1) / TOTAL_STEPS) * 100), [step]);
   const handicapValid = Number.isFinite(handicap) && handicap >= -12 && handicap <= 54;
 
-  const markOnboardingComplete = async (uid: string) => {
+  /**
+   * Write the shared cross-platform onboarding flag.
+   *
+   * `markOnboardingCompleteShared` sets `onboardingComplete`,
+   * `onboardingCompletedAt`, and `onboardingSkipped` on `users/{uid}` — the same
+   * fields the mobile app writes — so AppGate unlocks regardless of which platform
+   * finished onboarding. It uses a merge write, so it also succeeds when the user
+   * document is missing (the older `updateDoc` path would have thrown).
+   */
+  const markOnboardingComplete = async (uid: string, skipped: boolean) => {
     try {
-      await updateUserSetupFlags(uid, { profileComplete: true, onboardingComplete: true });
+      await markOnboardingCompleteShared(uid, { skipped });
     } catch (err) {
-      console.error('[Onboarding] updateDoc flag write failed, falling back to setDoc:', err);
+      console.error('[Onboarding] Shared flag write failed, falling back to setDoc:', err);
       const db = getFirestore(getApps()[0]);
       await setDoc(
         doc(db, 'users', uid),
-        { profileComplete: true, onboardingComplete: true },
+        {
+          profileComplete: true,
+          onboardingComplete: true,
+          onboardingCompletedAt: new Date().toISOString(),
+          onboardingSkipped: skipped,
+        },
         { merge: true }
       );
     }
+    trackOnboardingCompleted(skipped);
   };
 
   const handleSkip = async () => {
@@ -167,7 +183,7 @@ export default function OnboardingPage() {
     setSaving(true);
     setError(null);
     try {
-      await markOnboardingComplete(user.uid);
+      await markOnboardingComplete(user.uid, true);
     } catch (err) {
       console.error('[Onboarding] Skip flag write failed (non-blocking):', err);
     }
@@ -244,7 +260,7 @@ export default function OnboardingPage() {
         console.error('[Onboarding] Profile data write failed (non-blocking):', writeErr);
       }
 
-      await markOnboardingComplete(user.uid);
+      await markOnboardingComplete(user.uid, false);
 
       // Push the new profile properties to Loops so segment/trigger emails
       // (e.g. the "Transform Your Game" loop) can fire on profileComplete.

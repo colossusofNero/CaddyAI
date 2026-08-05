@@ -30,7 +30,6 @@ function LoginPageContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
-  const [, setShowResetPassword] = useState(false);
 
   // Locale-aware validation schema. Memoized so react-hook-form doesn't
   // re-instantiate on every render.
@@ -181,13 +180,12 @@ function LoginPageContent() {
                 />
 
                 <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setShowResetPassword(true)}
+                  <Link
+                    href="/forgot-password"
                     className="text-sm text-primary hover:text-primary-600 transition-colors"
                   >
                     {t('forgotPassword')}
-                  </button>
+                  </Link>
                 </div>
 
                 <Button

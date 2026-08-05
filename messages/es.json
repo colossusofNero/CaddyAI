@@ -1996,12 +1996,12 @@
     "pricing": {
       "meta": {
         "title": "Precios | Copperline Golf - Precios simples y transparentes",
-        "description": "Elige el plan adecuado para tu juego. Todos los planes incluyen una prueba gratuita de 14 días sin tarjeta de crédito."
+        "description": "Elige el plan adecuado para tu juego. Todos los planes incluyen una prueba gratuita de 30 días sin tarjeta de crédito."
       },
       "hero": {
         "titleStart": "Precios simples y",
         "titleHighlight": "transparentes",
-        "subtitle": "Elige el plan adecuado para tu juego. Todos los planes incluyen una prueba gratuita de 14 días sin tarjeta de crédito."
+        "subtitle": "Elige el plan adecuado para tu juego. Todos los planes incluyen una prueba gratuita de 30 días sin tarjeta de crédito."
       },
       "proName": "Pro",
       "proDesc": "Para golfistas serios que quieren la experiencia completa",
@@ -2057,7 +2057,7 @@
         "q1": "¿Puedo cambiar de plan más adelante?",
         "a1": "¡Sí! Puedes mejorar, bajar de plan o cancelar en cualquier momento. Los cambios se aplican al inicio del siguiente ciclo de facturación.",
         "q2": "¿Hay una prueba gratuita?",
-        "a2": "Todos los planes de pago incluyen una prueba gratuita de 14 días. No se requiere tarjeta de crédito para empezar.",
+        "a2": "Todos los planes de pago incluyen una prueba gratuita de 30 días. No se requiere tarjeta de crédito para empezar.",
         "q3": "¿Qué métodos de pago aceptan?",
         "a3": "Aceptamos las principales tarjetas de crédito y débito, y PayPal. Los planes anuales también se pueden pagar por transferencia bancaria.",
         "q4": "¿Puedo usar Copperline Golf en varios dispositivos?",
@@ -2073,7 +2073,7 @@
       "stickyCta": {
         "cta": "Iniciar prueba gratuita",
         "loading": "Cargando...",
-        "subtitle": "Prueba gratuita de 14 días · Sin tarjeta de crédito"
+        "subtitle": "Prueba gratuita de 30 días · Sin tarjeta de crédito"
       }
     },
     "auth": {
@@ -2111,8 +2111,8 @@
     "signup": {
       "srTitle": "Crea tu cuenta de Copperline Golf",
       "title": "Crea tu cuenta",
-      "description": "Empieza hoy tu prueba Pro gratuita de 14 días",
-      "trialBannerTitle": "Prueba gratuita de 14 días disponible",
+      "description": "Empieza hoy tu prueba Pro gratuita de 30 días",
+      "trialBannerTitle": "Prueba gratuita de 30 días disponible",
       "trialBannerBody": "Crea tu cuenta y luego empieza tu prueba Pro gratuita.",
       "nameLabel": "Nombre completo",
       "namePlaceholder": "María García",
@@ -2541,6 +2541,23 @@
         "growingBody": "Nuestra base de datos se actualiza a diario con nuevos campos, coordenadas GPS precisas y reseñas. ¿No encuentras tu campo? Envíalo y lo añadiremos en 48 horas.",
         "cta": "Explorar todos los campos"
       }
+    },
+    "forgotPassword": {
+      "title": "Restablece tu contraseña",
+      "description": "Introduce el correo con el que te registraste y te enviaremos un enlace para restablecerla.",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "submit": "Enviar enlace",
+      "submitting": "Enviando…",
+      "backToLogin": "Volver a iniciar sesión",
+      "successTitle": "Revisa tu correo",
+      "successBody": "Si existe una cuenta con esta dirección, se ha enviado un enlace para restablecer la contraseña.",
+      "successHint": "Puede tardar un minuto en llegar. Revisa también tu carpeta de spam.",
+      "resend": "Enviar otro enlace",
+      "errorInvalidEmail": "Introduce una dirección de correo válida.",
+      "errorRateLimited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "errorNetwork": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+      "errorGeneric": "Algo ha ido mal. Inténtalo de nuevo."
     }
   }
 }

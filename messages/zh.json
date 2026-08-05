@@ -1996,12 +1996,12 @@
     "pricing": {
       "meta": {
         "title": "价格 | Copperline Golf - 简单透明的价格",
-        "description": "为您的比赛选择合适的方案。所有方案均含 14 天免费试用，无需信用卡。"
+        "description": "为您的比赛选择合适的方案。所有方案均含 30 天免费试用，无需信用卡。"
       },
       "hero": {
         "titleStart": "简单、",
         "titleHighlight": "透明的价格",
-        "subtitle": "为您的比赛选择合适的方案。所有方案均含 14 天免费试用，无需信用卡。"
+        "subtitle": "为您的比赛选择合适的方案。所有方案均含 30 天免费试用，无需信用卡。"
       },
       "proName": "Pro",
       "proDesc": "为追求完整体验的认真球手而设",
@@ -2057,7 +2057,7 @@
         "q1": "我以后可以更改方案吗？",
         "a1": "可以！您可以随时升级、降级或取消。变更将在下一个计费周期开始时生效。",
         "q2": "有免费试用吗？",
-        "a2": "所有付费方案均包含 14 天免费试用。开始试用无需信用卡。",
+        "a2": "所有付费方案均包含 30 天免费试用。开始试用无需信用卡。",
         "q3": "你们接受哪些支付方式？",
         "a3": "我们接受所有主要信用卡、借记卡和 PayPal。年付方案还可以通过银行转账支付。",
         "q4": "我可以在多个设备上使用 Copperline Golf 吗？",
@@ -2073,7 +2073,7 @@
       "stickyCta": {
         "cta": "开始免费试用",
         "loading": "加载中...",
-        "subtitle": "14 天免费试用 · 无需信用卡"
+        "subtitle": "30 天免费试用 · 无需信用卡"
       }
     },
     "auth": {
@@ -2111,8 +2111,8 @@
     "signup": {
       "srTitle": "创建您的 Copperline Golf 账户",
       "title": "创建您的账户",
-      "description": "今天开始 14 天免费 Pro 试用",
-      "trialBannerTitle": "14 天免费试用",
+      "description": "今天开始 30 天免费 Pro 试用",
+      "trialBannerTitle": "30 天免费试用",
       "trialBannerBody": "创建您的账户，然后开始免费 Pro 试用。",
       "nameLabel": "姓名",
       "namePlaceholder": "张伟",
@@ -2541,6 +2541,23 @@
         "growingBody": "我们的数据库每天都会更新新增球场、精确的 GPS 坐标和社区评价。找不到您的球场？提交后我们将在 48 小时内添加！",
         "cta": "浏览所有球场"
       }
+    },
+    "forgotPassword": {
+      "title": "重置密码",
+      "description": "输入您注册时使用的邮箱，我们会向您发送重置链接。",
+      "emailLabel": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "submit": "发送重置链接",
+      "submitting": "发送中…",
+      "backToLogin": "返回登录",
+      "successTitle": "请查看您的邮箱",
+      "successBody": "如果该邮箱对应的账户存在，我们已发送重置链接。",
+      "successHint": "邮件可能需要一分钟才能送达，请同时查看垃圾邮件文件夹。",
+      "resend": "再发送一次",
+      "errorInvalidEmail": "请输入有效的邮箱地址。",
+      "errorRateLimited": "尝试次数过多，请稍等几分钟后再试。",
+      "errorNetwork": "网络错误，请检查网络连接后重试。",
+      "errorGeneric": "出现问题，请重试。"
     }
   }
 }

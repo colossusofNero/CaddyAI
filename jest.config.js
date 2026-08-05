@@ -9,12 +9,15 @@ const createJestConfig = nextJest({
 const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'jest-environment-jsdom',
+  // Mirror tsconfig.json, which maps "@/*" to "./*" (the repo root).
+  //
+  // This previously listed '^@/(.*)$' -> '<rootDir>/src/$1' FIRST. Jest applies
+  // moduleNameMapper in order and stops at the first match, so that catch-all
+  // shadowed every specific alias below it: '@/lib/foo' resolved to 'src/lib/foo',
+  // which does not exist. Any test touching a '@/lib/*' import failed to resolve.
+  // A single root-relative rule matches production resolution exactly.
   moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/src/$1',
-    '^@/components/(.*)$': '<rootDir>/components/$1',
-    '^@/lib/(.*)$': '<rootDir>/lib/$1',
-    '^@/hooks/(.*)$': '<rootDir>/hooks/$1',
-    '^@/types/(.*)$': '<rootDir>/src/types/$1',
+    '^@/(.*)$': '<rootDir>/$1',
   },
   collectCoverageFrom: [
     'components/**/*.{js,jsx,ts,tsx}',
@@ -57,6 +60,10 @@ const customJestConfig = {
     '/node_modules/',
     '/.next/',
     '/e2e/',
+    // Scratch git worktrees under .claude/ contain full copies of the repo, so
+    // every suite was being collected and run three extra times.
+    '/.claude/',
+    '/remotion/',
   ],
 }
 

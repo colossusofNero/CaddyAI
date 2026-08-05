@@ -61,6 +61,15 @@ export async function createCheckoutSession(
     cancel_url: cancelUrl,
     subscription_data: {
       trial_period_days: SUBSCRIPTION_CONFIG.trialPeriodDays,
+      // Because no card is collected up front, tell Stripe what to do when the
+      // trial ends with no payment method on file: cancel it. The
+      // customer.subscription.deleted webhook then drops them to the free plan,
+      // so access ends at trial end rather than silently continuing.
+      trial_settings: {
+        end_behavior: {
+          missing_payment_method: 'cancel',
+        },
+      },
       metadata: {
         userId,
         plan,
@@ -73,7 +82,16 @@ export async function createCheckoutSession(
       billingPeriod,
     },
     payment_method_types: [...SUBSCRIPTION_CONFIG.paymentMethodTypes],
-    allow_promotion_codes: true,
+    // Nothing is due today, so Stripe skips card entry entirely and the trial
+    // starts in one click. Collecting a card up front was the single biggest
+    // drop-off point in the signup funnel, and the pricing page has always
+    // promised "no credit card required".
+    payment_method_collection: 'if_required',
+    // Disabled deliberately: COPPER-PRO-* codes live in Firestore `promoCodes`,
+    // not as Stripe promotion codes. A code box here would reject every one of
+    // them, so promo holders must go through /redeem, which grants the promo as
+    // a trial period instead.
+    allow_promotion_codes: false,
   });
 
   return session;

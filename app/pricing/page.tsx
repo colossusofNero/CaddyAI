@@ -15,6 +15,7 @@ import { Check, HelpCircle, RefreshCw, DollarSign, Database, Calendar as Calenda
 import { staggerContainer, staggerItem } from '@/lib/animations';
 import { useAuth } from '@/hooks/useAuth';
 import { useSubscription } from '@/hooks/useSubscription';
+import { TRIAL_PERIOD_DAYS } from '@/lib/trialConfig';
 import type { BillingPeriod } from '@/types/subscription';
 
 const pricingTiers: PricingTier[] = [
@@ -140,7 +141,7 @@ export default function PricingPage() {
               className="text-xl text-text-secondary max-w-3xl mx-auto mb-12"
             >
               Choose the plan that's right for your game. All plans include a
-              14-day free trial with no credit card required.
+              {' '}{TRIAL_PERIOD_DAYS}-day free trial with no credit card required.
             </motion.p>
 
             <motion.div variants={staggerItem}>
@@ -281,7 +282,7 @@ export default function PricingPage() {
               {
                 question: 'Is there a free trial?',
                 answer:
-                  'All paid plans include a 14-day free trial. No credit card required to start your trial.',
+                  `All paid plans include a ${TRIAL_PERIOD_DAYS}-day free trial. No credit card required to start your trial.`,
               },
               {
                 question: 'What payment methods do you accept?',
@@ -346,7 +347,7 @@ export default function PricingPage() {
           {loadingPlan === 'pro' ? 'Loading...' : 'Start Free Trial'}
         </button>
         <p className="text-center text-xs text-text-muted mt-2">
-          14-day free trial · No credit card required
+          {TRIAL_PERIOD_DAYS}-day free trial · No credit card required
         </p>
       </div>
 

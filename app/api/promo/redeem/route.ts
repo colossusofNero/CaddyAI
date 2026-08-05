@@ -14,6 +14,7 @@ import { initializeFirebaseAdmin } from '@/services/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { stripe, STRIPE_PRICE_IDS } from '@/lib/stripe';
 import { upsertLoopsContact } from '@/services/loopsService';
+import { normalizePromoCode } from '@/lib/promoCode';
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,13 +36,16 @@ export async function POST(request: NextRequest) {
     const userId = decodedToken.uid;
     const { code, billingPeriod, successUrl, cancelUrl, customerEmail } = await request.json();
 
-    if (!code) {
+    // Normalize to the canonical Firestore document ID. Shares one contract with
+    // the mobile app and the /redeem page so a chip that works in one works in
+    // all of them — see lib/promoCode.ts.
+    const upperCode = normalizePromoCode(code);
+    if (!upperCode) {
       return NextResponse.json({ success: false, message: 'No code provided' }, { status: 400 });
     }
 
     const { getAdminDb } = await import('@/services/firebaseAdmin');
     const db = getAdminDb();
-    const upperCode = code.toUpperCase();
 
     // Look up and validate promo code
     const promoRef = db.collection('promoCodes').doc(upperCode);

@@ -8,6 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuth } from 'firebase-admin/auth';
 import { initializeFirebaseAdmin } from '@/services/firebaseAdmin';
+import { normalizePromoCode } from '@/lib/promoCode';
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,7 +27,11 @@ export async function POST(request: NextRequest) {
     }
 
     const { code } = await request.json();
-    if (!code) {
+    // Normalize to the canonical Firestore document ID. Shares one contract with
+    // the mobile app and the /redeem page so a chip that works in one works in
+    // all of them — see lib/promoCode.ts.
+    const normalizedCode = normalizePromoCode(code);
+    if (!normalizedCode) {
       return NextResponse.json({ valid: false, reason: 'No code provided' }, { status: 400 });
     }
 
@@ -34,7 +39,7 @@ export async function POST(request: NextRequest) {
     const db = getAdminDb();
 
     // Look up promo code
-    const promoRef = db.collection('promoCodes').doc(code.toUpperCase());
+    const promoRef = db.collection('promoCodes').doc(normalizedCode);
     const promoDoc = await promoRef.get();
 
     if (!promoDoc.exists) {

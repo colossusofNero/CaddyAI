@@ -10,7 +10,10 @@ describe('Card Component', () => {
   it('applies default variant', () => {
     const { container } = render(<Card>Default</Card>)
     const card = container.firstChild
-    expect(card).toHaveClass('bg-secondary')
+    // Matches components/ui/Card.tsx:23. The assertion previously read
+    // 'bg-secondary', which stopped matching when the card was restyled to the
+    // translucent 'bg-secondary-800/50' treatment.
+    expect(card).toHaveClass('bg-secondary-800/50')
     expect(card).toHaveClass('border')
   })
 

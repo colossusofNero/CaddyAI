@@ -58,7 +58,7 @@ async function createCaddyAIProducts() {
       currency: 'usd',
       recurring: {
         interval: 'month',
-        trial_period_days: 14
+        trial_period_days: 30
       },
       metadata: {
         plan: 'pro',
@@ -76,7 +76,7 @@ async function createCaddyAIProducts() {
       currency: 'usd',
       recurring: {
         interval: 'year',
-        trial_period_days: 14
+        trial_period_days: 30
       },
       metadata: {
         plan: 'pro',
@@ -107,7 +107,7 @@ async function createCaddyAIProducts() {
       currency: 'usd',
       recurring: {
         interval: 'month',
-        trial_period_days: 14
+        trial_period_days: 30
       },
       metadata: {
         plan: 'tour',
@@ -125,7 +125,7 @@ async function createCaddyAIProducts() {
       currency: 'usd',
       recurring: {
         interval: 'year',
-        trial_period_days: 14
+        trial_period_days: 30
       },
       metadata: {
         plan: 'tour',
@@ -177,7 +177,7 @@ STRIPE_PRICE_ID_TOUR_ANNUAL=${tourAnnual.id}
     console.log(`   • Pro Annual   ($95.88/yr) - ${proAnnual.id}`);
     console.log(`   • Tour Monthly ($19.99/mo) - ${tourMonthly.id}`);
     console.log(`   • Tour Annual  ($191.88/yr) - ${tourAnnual.id}\n`);
-    console.log('All plans include a 14-day free trial.\n');
+    console.log('All plans include a 30-day free trial.\n');
 
     console.log('🎯 Next Steps:');
     console.log('   1. Copy the price IDs above');

@@ -1,6 +1,8 @@
 /**
  * Start Trial Page
- * Collects payment info for 14-day free trial
+ * Starts the free trial. No card is collected — Stripe Checkout skips payment
+ * entry because nothing is due today, and the subscription cancels itself at
+ * trial end unless the user adds a payment method.
  */
 
 'use client';
@@ -14,6 +16,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardContent } from '@/components/ui/Card';
 import { Check, Shield, CreditCard } from 'lucide-react';
 import { auth } from '@/lib/firebase';
+import { TRIAL_PERIOD_DAYS } from '@/lib/trialConfig';
 
 type BillingPeriod = 'monthly' | 'annual';
 
@@ -144,7 +147,7 @@ export default function StartTrialPage() {
           <Card variant="elevated" padding="lg" className="bg-white border-primary/20">
             <CardHeader
               title="Start Your Free Trial"
-              description="14 days free, then choose your plan. Cancel anytime."
+              description={`${TRIAL_PERIOD_DAYS} days free. No credit card required.`}
             />
 
             <CardContent>
@@ -213,7 +216,8 @@ export default function StartTrialPage() {
               <div className="flex items-start gap-3 bg-neutral-50 rounded-lg p-3 mb-6">
                 <CreditCard className="w-5 h-5 text-text-muted flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-text-secondary">
-                  You won&apos;t be charged today. Your card will be charged ${billingPeriod === 'monthly' ? PRICING.monthly.price : PRICING.annual.price} after your 14-day free trial ends.
+                  No credit card required. Your {TRIAL_PERIOD_DAYS}-day trial starts right away — add a card
+                  later to stay on Pro for ${billingPeriod === 'monthly' ? PRICING.monthly.price : PRICING.annual.price}/{billingPeriod === 'monthly' ? 'month' : 'year'}.
                 </p>
               </div>
 
@@ -225,7 +229,7 @@ export default function StartTrialPage() {
                 disabled={isLoading}
                 className="!bg-[#B87333] !text-white hover:!bg-[#8B4513]"
               >
-                Start 14-Day Free Trial
+                Start {TRIAL_PERIOD_DAYS}-Day Free Trial
               </Button>
 
               {/* Terms */}
@@ -234,7 +238,7 @@ export default function StartTrialPage() {
                 <Link href="/terms" className="text-primary hover:underline">Terms</Link>
                 {' '}and{' '}
                 <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link>.
-                Cancel anytime before trial ends to avoid charges.
+                Your trial ends on its own — you&apos;re only charged if you add a card to continue.
               </p>
 
             </CardContent>

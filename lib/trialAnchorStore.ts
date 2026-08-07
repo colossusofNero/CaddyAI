@@ -1,19 +1,23 @@
 /**
- * Firestore implementation of the trial-anchor fallback store.
+ * Firestore + localStorage implementation of the trial-anchor fallback store.
  *
  * Kept apart from `lib/trialStatus.ts` so that module stays pure and its tests
  * need no Firebase mocks.
  *
- * `firstSeenAt` is shared with the mobile app under exactly this field name. It is
- * written with `serverTimestamp()` and **only when absent** — an existing value,
- * whichever platform wrote it, always wins so both compute the same grace window.
+ * `firstSeenAt` is shared with the mobile app under exactly that field name. The
+ * local mirror is keyed per-UID (`trialFirstSeenAt:<uid>`) rather than mobile's
+ * single global key, because one browser profile routinely signs into several
+ * accounts — see the docblock in `lib/trialStatus.ts`.
+ *
+ * Reconciliation (earliest-wins, back-fill) lives in `resolveTrialAnchor`; this
+ * module only reads and writes what it is told.
  */
 
 'use client';
 
-import { doc, getDoc, setDoc, serverTimestamp, getFirestore } from 'firebase/firestore';
+import { doc, getDoc, setDoc, Timestamp, getFirestore } from 'firebase/firestore';
 import { getApps } from 'firebase/app';
-import { FIRST_SEEN_FIELD, type AnchorStore } from './trialStatus';
+import { FIRST_SEEN_FIELD, FIRST_SEEN_STORAGE_PREFIX, type AnchorStore } from './trialStatus';
 
 /** Coerce the several shapes a Firestore timestamp can arrive in to epoch ms. */
 function toMillis(value: unknown): number | null {
@@ -23,41 +27,56 @@ function toMillis(value: unknown): number | null {
     const ms = new Date(value).getTime();
     return Number.isFinite(ms) ? ms : null;
   }
-  const candidate = value as { toMillis?: () => number; seconds?: number };
+  const candidate = value as { toMillis?: () => number; seconds?: number; _seconds?: number };
   if (typeof candidate.toMillis === 'function') {
     const ms = candidate.toMillis();
     return Number.isFinite(ms) ? ms : null;
   }
-  if (typeof candidate.seconds === 'number') return candidate.seconds * 1000;
+  const secs = candidate.seconds ?? candidate._seconds;
+  if (typeof secs === 'number') return secs * 1000;
   return null;
 }
 
 export function createFirestoreAnchorStore(): AnchorStore {
   const db = () => getFirestore(getApps()[0]);
+  const key = (uid: string) => `${FIRST_SEEN_STORAGE_PREFIX}${uid}`;
 
   return {
-    async readFirstSeenAt(uid: string): Promise<number | null> {
+    async readRemote(uid: string): Promise<number | null> {
       const snap = await getDoc(doc(db(), 'users', uid));
       if (!snap.exists()) return null;
       return toMillis(snap.data()?.[FIRST_SEEN_FIELD]);
     },
 
-    async writeFirstSeenAt(uid: string): Promise<number | null> {
-      const ref = doc(db(), 'users', uid);
+    async writeRemote(uid: string, ms: number): Promise<void> {
+      // An explicit Timestamp, not serverTimestamp(): the caller has already
+      // decided which instant to persist (the earliest known), and
+      // serverTimestamp() would overwrite that with "now" — silently extending
+      // the grace window it is meant to pin down.
+      await setDoc(
+        doc(db(), 'users', uid),
+        { [FIRST_SEEN_FIELD]: Timestamp.fromMillis(ms) },
+        { merge: true }
+      );
+    },
 
-      // Re-check immediately before writing: mobile may have written it between
-      // our read and now. Never clobber an existing anchor.
-      const snap = await getDoc(ref);
-      const existing = snap.exists() ? toMillis(snap.data()?.[FIRST_SEEN_FIELD]) : null;
-      if (existing !== null) return existing;
+    readLocal(uid: string): number | null {
+      if (typeof window === 'undefined') return null;
+      try {
+        return toMillis(window.localStorage.getItem(key(uid)));
+      } catch {
+        // Private mode / storage disabled — the remote value carries it.
+        return null;
+      }
+    },
 
-      await setDoc(ref, { [FIRST_SEEN_FIELD]: serverTimestamp() }, { merge: true });
-
-      // serverTimestamp() resolves server-side, so read it back rather than
-      // guessing. Falling back to client time keeps the user inside grace if the
-      // read-back fails.
-      const after = await getDoc(ref);
-      return after.exists() ? toMillis(after.data()?.[FIRST_SEEN_FIELD]) ?? Date.now() : Date.now();
+    writeLocal(uid: string, ms: number): void {
+      if (typeof window === 'undefined') return;
+      try {
+        window.localStorage.setItem(key(uid), new Date(ms).toISOString());
+      } catch {
+        /* storage unavailable — non-fatal, remote is the durable copy */
+      }
     },
   };
 }

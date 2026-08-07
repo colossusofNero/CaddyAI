@@ -17,10 +17,24 @@ import {
   updateProfile,
   sendPasswordResetEmail,
   sendEmailVerification,
+  getAdditionalUserInfo,
 } from 'firebase/auth';
 import { doc, setDoc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { UserMetadata } from '@/types/user';
+
+/**
+ * A social sign-in outcome.
+ *
+ * `isNewUser` comes from Firebase's `getAdditionalUserInfo`, and is what lets the
+ * caller distinguish a genuine account creation from an existing Google/Apple user
+ * simply signing in via /signup. Without it, `account_created` over-counts — see
+ * lib/analytics/funnelEvents.ts.
+ */
+export interface SocialSignInResult {
+  user: User;
+  isNewUser: boolean;
+}
 
 /**
  * Sign up with email and password
@@ -105,7 +119,7 @@ export async function signIn(email: string, password: string): Promise<User> {
 /**
  * Sign in with Google
  */
-export async function signInWithGoogle(): Promise<User> {
+export async function signInWithGoogle(): Promise<SocialSignInResult> {
   try {
     console.log('[Auth Debug] Starting Google sign in...');
     console.log('[Auth Debug] Auth initialized:', !!auth);
@@ -124,7 +138,8 @@ export async function signInWithGoogle(): Promise<User> {
     console.log('[Auth Debug] Opening Google sign-in popup...');
     const userCredential = await signInWithPopup(auth, provider);
     const user = userCredential.user;
-    console.log('[Auth Debug] Google sign in successful, user:', user.uid);
+    const isNewUser = getAdditionalUserInfo(userCredential)?.isNewUser ?? false;
+    console.log('[Auth Debug] Google sign in successful, user:', user.uid, 'isNewUser:', isNewUser);
 
     // Check if user metadata exists, create if not
     if (!db) {
@@ -143,7 +158,7 @@ export async function signInWithGoogle(): Promise<User> {
     }
     console.log('[Auth Debug] Google sign in complete');
 
-    return user;
+    return { user, isNewUser };
   } catch (error: any) {
     console.error('[Auth Debug] Google sign in error details:', {
       message: error.message,
@@ -159,7 +174,7 @@ export async function signInWithGoogle(): Promise<User> {
 /**
  * Sign in with Apple
  */
-export async function signInWithApple(): Promise<User> {
+export async function signInWithApple(): Promise<SocialSignInResult> {
   try {
     console.log('[Auth Debug] Starting Apple sign in...');
     console.log('[Auth Debug] Auth initialized:', !!auth);
@@ -181,7 +196,8 @@ export async function signInWithApple(): Promise<User> {
     console.log('[Auth Debug] Opening Apple sign-in popup...');
     const userCredential = await signInWithPopup(auth, provider);
     const user = userCredential.user;
-    console.log('[Auth Debug] Apple sign in successful, user:', user.uid);
+    const isNewUser = getAdditionalUserInfo(userCredential)?.isNewUser ?? false;
+    console.log('[Auth Debug] Apple sign in successful, user:', user.uid, 'isNewUser:', isNewUser);
 
     // Check if user metadata exists, create if not
     if (!db) {
@@ -200,7 +216,7 @@ export async function signInWithApple(): Promise<User> {
     }
     console.log('[Auth Debug] Apple sign in complete');
 
-    return user;
+    return { user, isNewUser };
   } catch (error: any) {
     console.error('[Auth Debug] Apple sign in error details:', {
       message: error.message,
@@ -467,9 +483,15 @@ export async function markOnboardingCompleteShared(
     doc(db, 'users', userId),
     {
       onboardingComplete: true,
-      onboardingCompletedAt: new Date().toISOString(),
+      // serverTimestamp(), matching mobile's OnboardingService.markComplete
+      // byte-for-byte (src/services/onboardingService.ts). An ISO string here
+      // would give the same field two different types depending on which
+      // platform wrote it last.
+      onboardingCompletedAt: serverTimestamp(),
       onboardingSkipped: options.skipped,
-      // Legacy companion flag — keep in step so nothing regresses.
+      // Legacy companion flag — web-only, kept in step so older readers and the
+      // Loops triggers (docs/loops/EMAIL-SETUP.md) don't regress. Mobile does not
+      // write this.
       profileComplete: true,
     },
     { merge: true }

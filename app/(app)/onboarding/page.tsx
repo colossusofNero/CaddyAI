@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { doc, getDoc, setDoc, getFirestore } from 'firebase/firestore';
+import { doc, getDoc, setDoc, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { getApps } from 'firebase/app';
 import { useAuth } from '@/hooks/useAuth';
 import { markOnboardingCompleteShared } from '@/services/authService';
@@ -169,7 +169,7 @@ export default function OnboardingPage() {
         {
           profileComplete: true,
           onboardingComplete: true,
-          onboardingCompletedAt: new Date().toISOString(),
+          onboardingCompletedAt: serverTimestamp(),
           onboardingSkipped: skipped,
         },
         { merge: true }

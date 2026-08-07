@@ -14,7 +14,7 @@ import { initializeFirebaseAdmin } from '@/services/firebaseAdmin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { stripe, STRIPE_PRICE_IDS } from '@/lib/stripe';
 import { upsertLoopsContact } from '@/services/loopsService';
-import { normalizePromoCode } from '@/lib/promoCode';
+import { promoCodeLookupCandidates } from '@/lib/promoCode';
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,24 +36,37 @@ export async function POST(request: NextRequest) {
     const userId = decodedToken.uid;
     const { code, billingPeriod, successUrl, cancelUrl, customerEmail } = await request.json();
 
-    // Normalize to the canonical Firestore document ID. Shares one contract with
-    // the mobile app and the /redeem page so a chip that works in one works in
-    // all of them — see lib/promoCode.ts.
-    const upperCode = normalizePromoCode(code);
-    if (!upperCode) {
+    // Normalization is byte-exact with the mobile app (lib/promoCode.ts). Because
+    // that shared normalizer is pinned to the legacy CADDY-PRO- prefix while live
+    // inventory is COPPER-PRO-, try each candidate document ID in order.
+    const candidates = promoCodeLookupCandidates(code);
+    if (candidates.length === 0) {
       return NextResponse.json({ success: false, message: 'No code provided' }, { status: 400 });
     }
 
     const { getAdminDb } = await import('@/services/firebaseAdmin');
     const db = getAdminDb();
 
-    // Look up and validate promo code
-    const promoRef = db.collection('promoCodes').doc(upperCode);
-    const promoDoc = await promoRef.get();
+    // Look up and validate promo code — first candidate that exists wins.
+    let promoRef = db.collection('promoCodes').doc(candidates[0]);
+    let promoDoc = null;
+    for (const candidate of candidates) {
+      const ref = db.collection('promoCodes').doc(candidate);
+      const snap = await ref.get();
+      if (snap.exists) {
+        promoRef = ref;
+        promoDoc = snap;
+        break;
+      }
+    }
 
-    if (!promoDoc.exists) {
+    if (!promoDoc) {
       return NextResponse.json({ success: false, message: 'Invalid promo code' }, { status: 400 });
     }
+
+    // Everything downstream (redemption record, Stripe metadata, Loops) keys off
+    // the document ID that actually resolved, never the raw input.
+    const upperCode = promoRef.id;
 
     const promo = promoDoc.data()!;
 

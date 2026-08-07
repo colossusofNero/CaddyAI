@@ -53,8 +53,9 @@ interface AuthContextType {
   refreshMetadata: () => Promise<void>;
   signUp: (email: string, password: string, displayName?: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
-  signInWithGoogle: () => Promise<void>;
-  signInWithApple: () => Promise<void>;
+  /** Resolves with `isNewUser` so callers can gate `account_created`. */
+  signInWithGoogle: () => Promise<{ isNewUser: boolean }>;
+  signInWithApple: () => Promise<{ isNewUser: boolean }>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   clearError: () => void;
@@ -166,8 +167,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setError(null);
       setLoading(true);
-      await signInWithGoogle();
-      // User state will be updated by onAuthStateChange
+      const { isNewUser } = await signInWithGoogle();
+      // User state will be updated by onIdTokenChange
+      return { isNewUser };
     } catch (err: any) {
       setError(err.message);
       throw err;
@@ -181,8 +183,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setError(null);
       setLoading(true);
-      await signInWithApple();
-      // User state will be updated by onAuthStateChange
+      const { isNewUser } = await signInWithApple();
+      // User state will be updated by onIdTokenChange
+      return { isNewUser };
     } catch (err: any) {
       setError(err.message);
       throw err;

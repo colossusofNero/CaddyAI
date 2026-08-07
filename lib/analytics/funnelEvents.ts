@@ -28,6 +28,16 @@ export const FUNNEL_EVENTS = {
   PURCHASE_COMPLETED: 'purchase_completed',
   PROMO_REDEEMED: 'promo_redeemed',
   PASSWORD_RESET_REQUESTED: 'password_reset_requested',
+  TRIAL_ANCHOR_UNREADABLE: 'trial_anchor_unreadable',
+} as const;
+
+/**
+ * Keys inside the Firestore `users/{uid}.milestones` map. Ported verbatim from
+ * mobile's `MILESTONES` (`src/services/funnelAnalytics.ts:48`) so both platforms
+ * share one dedupe record and a user can never be counted twice.
+ */
+export const MILESTONES = {
+  ACCOUNT_CREATED: 'accountCreated',
 } as const;
 
 /** This platform's value for the `surface` / `platform` params. */
@@ -53,9 +63,102 @@ function emit(event: string, params: EventParams = {}): void {
   }
 }
 
-/** Fired once on first successful signup, for any provider. */
-export function trackAccountCreated(method: SignupMethod): void {
+/**
+ * Fired on a genuine account creation only.
+ *
+ * ## The two guards, and why both
+ *
+ * 1. **`isNewUser`** — Firebase's `additionalUserInfo.isNewUser`, read via
+ *    `getAdditionalUserInfo(credential)`, with a fallback comparing
+ *    `creationTime` to `lastSignInTime`. Without this, an existing Google or
+ *    Apple user signing in through `/signup` (which is a perfectly normal way to
+ *    return) counts as a new account and inflates the number.
+ *
+ * 2. **The Firestore `milestones.accountCreated` marker** — mobile's mechanism
+ *    (`funnelAnalytics.ts:82 trackMilestoneOnce`). Because both platforms write
+ *    the same `users/{uid}.milestones` map, whichever surface sees the user first
+ *    claims the event and the other stays silent. This is what makes the shared
+ *    baseline trustworthy across devices and reinstalls, which `isNewUser` alone
+ *    cannot do.
+ *
+ * Guard is written BEFORE the event is logged, so semantics are at-most-once: a
+ * failed guard write fires nothing and the next attempt retries.
+ *
+ * Returns true when the event was actually emitted.
+ */
+export async function trackAccountCreated(
+  method: SignupMethod,
+  context: {
+    /** From `getAdditionalUserInfo(credential)?.isNewUser`, when available. */
+    isNewUser?: boolean;
+    /** Firebase Auth user, for the milestone guard and the timestamp fallback. */
+    user?: {
+      uid?: string;
+      metadata?: { creationTime?: string | null; lastSignInTime?: string | null };
+    } | null;
+    /** Injected in tests. Defaults to the Firestore-backed guard. */
+    claimMilestone?: (uid: string, key: string) => Promise<boolean>;
+  } = {}
+): Promise<boolean> {
+  const { isNewUser, user, claimMilestone } = context;
+
+  // Guard 1 — genuinely new?
+  let genuinelyNew: boolean;
+  if (typeof isNewUser === 'boolean') {
+    genuinelyNew = isNewUser;
+  } else {
+    // Fallback: on a brand-new account these two are the same instant.
+    const created = user?.metadata?.creationTime ?? null;
+    const lastSignIn = user?.metadata?.lastSignInTime ?? null;
+    genuinelyNew = !!created && !!lastSignIn && created === lastSignIn;
+  }
+
+  if (!genuinelyNew) return false;
+
+  // Guard 2 — not already claimed by this or the other platform.
+  const uid = user?.uid;
+  if (uid) {
+    const claim = claimMilestone ?? defaultClaimMilestone;
+    let claimed = false;
+    try {
+      claimed = await claim(uid, MILESTONES.ACCOUNT_CREATED);
+    } catch (err) {
+      console.warn('[Analytics] account_created milestone guard failed; not firing:', err);
+      return false;
+    }
+    if (!claimed) return false;
+  }
+  // No uid — fire unguarded rather than lose an early-funnel event, matching
+  // mobile's behaviour in the same situation.
+
   emit(FUNNEL_EVENTS.ACCOUNT_CREATED, { method });
+  return true;
+}
+
+/**
+ * Claim `users/{uid}.milestones.<key>` if unclaimed. Returns true when this call
+ * won the claim. Dynamically imports Firestore so the module stays light for
+ * callers that never touch this path.
+ */
+async function defaultClaimMilestone(uid: string, key: string): Promise<boolean> {
+  const [{ getFirestore, doc, getDoc, setDoc, serverTimestamp }, { getApps }] = await Promise.all([
+    import('firebase/firestore'),
+    import('firebase/app'),
+  ]);
+
+  const db = getFirestore(getApps()[0]);
+  const ref = doc(db, 'users', uid);
+
+  const snap = await getDoc(ref);
+  const milestones = (snap.exists() ? snap.data()?.milestones : null) as
+    | Record<string, unknown>
+    | null
+    | undefined;
+
+  if (milestones?.[key]) return false; // already recorded — never double-fire
+
+  await setDoc(ref, { milestones: { [key]: serverTimestamp() } }, { merge: true });
+  return true;
 }
 
 /** Fired when web onboarding finishes, whether completed or skipped. */
@@ -81,4 +184,16 @@ export function trackPromoRedeemed(): void {
 /** Fired when the forgot-password form is submitted. No params by contract. */
 export function trackPasswordResetRequested(): void {
   emit(FUNNEL_EVENTS.PASSWORD_RESET_REQUESTED);
+}
+
+/**
+ * Fired when the trial grace fallback triggers because Auth `creationTime` was
+ * unreadable (see `lib/trialStatus.ts`). Session-deduped by the caller.
+ *
+ * Mobile emits this with no params (`trialAccess.ts:192`); web includes
+ * `surface` to match every other web event and to keep the two distinguishable
+ * in one GA4 property.
+ */
+export function trackTrialAnchorUnreadable(): void {
+  emit(FUNNEL_EVENTS.TRIAL_ANCHOR_UNREADABLE, { surface: SURFACE });
 }

@@ -8,7 +8,8 @@ mechanics. This document follows the two journeys end to end and names every pla
 they can break.
 
 Last updated: 2026-08-10. Reflects `feat/funnel-v2-mobile-contract-parity`
-(unmerged) on top of PR #2.
+(web, unmerged) and `fix/promo-prefix-and-schema-parity` (mobile, unmerged), both
+on top of PR #2. Neither is deployed — see "Before the next chip run".
 
 ---
 
@@ -181,31 +182,40 @@ Scan chip ──► /redeem?code=COPPER-PRO-XXXXXXXX
 7. **Return** to `/dashboard?promo_redeemed=true`, same webhook polling as
    Journey A. `promo_redeemed` and `purchase_completed` both fire.
 
-### Code normalization — one contract, two prefixes
+### Code normalization — one contract, both prefixes
 
-Codes are normalized identically on web and in the app. The shared spec, ported
-byte-exact from mobile (`lib/promoCode.ts`, pinned by a verbatim copy of mobile's
-contract test):
+Codes are normalized identically on web and in the app. `lib/promoCode.ts` is a
+byte-exact port of mobile's `promoCodeService.ts`, pinned by a verbatim copy of
+mobile's contract test (13 cases + an idempotence check; the `cases` table is
+byte-identical in both repos, so drift fails CI on both sides).
+
+The shared spec:
 
 1. trim → 2. uppercase → 3. strip **all** whitespace (**hyphens preserved**) →
-4. already `CADDY-PRO-`? return it → 5. bare 8 alphanumerics? rebuild with the
-prefix → 6. otherwise pass through.
+4. already `COPPER-PRO-`? return it → 5. already `CADDY-PRO-`? return it →
+6. bare 8 alphanumerics? rebuild under `COPPER-PRO-` → 7. otherwise pass through.
 
-So all of these reach the same document: `COPPER-PRO-2CCAB99B`,
-`copper-pro-2ccab99b`, `  COPPER-PRO- 2CCA B99B  `.
+No character substitutions — codes are hex `A-F`/`0-9`, so nothing is ambiguous
+enough to fold.
 
-**The wrinkle:** web and mobile share one Firestore collection, and it holds
+All of these therefore reach the same document: `COPPER-PRO-2CCAB99B`,
+`copper-pro-2ccab99b`, `  COPPER-PRO- 2CCA B99B  `, and a bare `2ccab99b`.
+
+**Why `COPPER-PRO-` is canonical.** Web and mobile share one Firestore collection:
 
 | Prefix | Count | |
 |---|---|---|
 | `COPPER-PRO-` | 3,581 | every chip and QR in circulation |
 | `CADDY-PRO-` | 26 | legacy, pre-rebrand |
 
-Mobile's normalizer rebuilds a bare suffix under `CADDY-PRO-`. Rather than fork the
-shared normalizer, web resolves the prefix one layer out:
-`promoCodeLookupCandidates` returns the ordered document IDs to try and the API
-uses the first that exists. A golfer typing just the 8 characters off a small chip
-therefore still lands on the right code.
+Both resolve on read, and a bare suffix rebuilds under `COPPER-PRO-` because that
+is where live inventory is. `promoCodeLookupCandidates` remains as a narrow
+fallback: when the prefix was *inferred* from a bare suffix, the legacy form is
+tried second, covering the 26 old codes. A full code of either prefix resolves on
+the first read.
+
+Until 2026-08-10 mobile rebuilt bare suffixes under `CADDY-PRO-` and its callable
+rejected everything else — see §2 below.
 
 ---
 
@@ -231,15 +241,43 @@ record.
 `allow_promotion_codes` is now `false`, so the box no longer renders. **This is
 committed but not deployed** — until it ships, the trap is live.
 
-### 2. Codes entered in the mobile app
+### 2. Codes entered in the mobile app — **fixed, needs a function deploy**
 
-The `/redeem` page warns "Do not enter your code as a promo code inside the app."
-That warning is load-bearing: mobile's callable hard-rejects anything that isn't
-`CADDY-PRO-` with length 18 (`functions/src/promoRedemption.ts:119`), so **mobile
-cannot redeem any of the 3,581 `COPPER-PRO-` codes**. Chips must be redeemed on
-the web.
+Until 2026-08-10 the app could not redeem **any chip in circulation**. Two defects,
+both mobile-side; web was always correct.
 
-This is a mobile-side defect. Web works correctly.
+**The prefix.** `normalizePromoCode` treated `CADDY-PRO-` as the only prefix and
+the callable hard-rejected everything else, so all 3,581 `COPPER-PRO-` codes were
+refused before the lookup was even attempted. Both prefixes are now accepted, with
+`COPPER-PRO-` canonical.
+
+**The schema — the reason the prefix fix was unsafe alone.** `promoCodes` holds two
+document shapes:
+
+| Shape | Docs | Fields |
+|---|---|---|
+| counter | 3,597 | `active`, `durationDays`, `maxRedemptions`, `currentRedemptions`, `batch` |
+| status | 10 | `status`, `duration`, `redeemedBy`, `redeemedAt`, `batchId` |
+
+Mobile only understood the second. Reading one shape with the other's field names
+is *silently permissive*, not merely wrong: `data.status === "redeemed"` evaluates
+`undefined === "redeemed"` on a counter-schema doc, so the already-redeemed and
+revoked guards both pass, `active: false` is ignored, and `maxRedemptions` is never
+consulted.
+
+Fixing only the prefix would therefore have let mobile find all 3,581 chips and
+then redeem each of them **repeatedly** — and independently of web, since the two
+track redemption in different fields. Worse than refusing them outright.
+
+`normalizePromoDoc` now reads either shape into one form and `applyRedemption`
+writes back in whichever shape the document uses, incrementing
+`currentRedemptions` **and** writing `redemptions/{uid}` for counter-schema docs,
+because that pair is what web reads to decide "already redeemed by this user".
+
+⚠️ **Requires `firebase deploy --only functions:redeemPromoCode,functions:checkPromoCode`.**
+Do not ship the prefix change without the schema normalizer. Until that deploy
+lands, chips remain web-only and the `/redeem` page's "don't enter your code in the
+app" warning stays load-bearing.
 
 ### 3. Deleting an account mid-redemption
 
@@ -249,12 +287,20 @@ backfills the bookkeeping when a code is honoured out of band; a code consumed b
 a deleted user needs its `currentRedemptions` and `redemptions/{uid}` reviewed by
 hand.
 
-### 4. Non-English speakers
+### 4. Non-English speakers — **fixed**
 
-`/[locale]/redeem` **does not use translations** — it renders English regardless of
-locale. A French golfer scanning a chip gets `/fr/redeem` showing "Sign in to
-activate your free subscription". Same for `/[locale]/start-trial`. Both predate
-the current work. Roughly 25–30 keys across 11 locales would close it.
+`/[locale]/redeem` and `/[locale]/start-trial` used to render hardcoded English
+inside the locale route, so a French golfer scanning a chip got `/fr/redeem`
+reading "Sign in to activate your free subscription".
+
+Both now read from `messages/*.json` — `marketing.redeem` (35 keys) and
+`marketing.startTrial` (21) — in all 11 locales, with terms/privacy/join labels
+reusing the existing `marketing.auth` keys. 781 strings across the three funnel
+blocks, verified present and non-empty in every locale.
+
+Note the marketing pages (`blog`, `press`, `careers`, `docs`, `tutorials`, and the
+legal pages) are still English-only. That is deliberate — they are outside the
+conversion path.
 
 ### 5. Forgetting the password on the return trip
 
@@ -302,12 +348,47 @@ Both journeys emit a shared cross-platform contract
 
 ## Before the next chip run
 
-1. **Deploy.** The promo-box fix, the 30-day no-card trial, and the normalization
-   parity are all committed and unmerged/undeployed. Shipping the promo-box fix
-   matters most — it is the failure that has already cost a redemption.
-2. **Fix mobile's prefix**, or keep telling chip holders to redeem on the web.
-   3,581 codes are unredeemable in-app today.
-3. **Decide on the card requirement** for the chip path. It is the only remaining
-   friction in that funnel, and the trade is real: dropping it removes a
-   drop-off point but also removes automatic conversion after the free year.
-4. **Consider localizing `/[locale]/redeem`** if chips go anywhere non-English.
+Everything below is code-complete; what remains is shipping it.
+
+### Blocking
+
+1. **Merge and deploy the web PR** — branch `feat/funnel-v2-mobile-contract-parity`
+   in `colossusofNero/CaddyAI`. Carries the promo-box fix, the 30-day no-card
+   trial, normalization parity, and the funnel localization. Merging triggers
+   Vercel.
+
+   The promo-box fix matters most: it is the failure that has already cost a
+   redemption, and it is live in production until this ships.
+
+2. **Merge and deploy the mobile PR** — branch
+   `fix/promo-prefix-and-schema-parity` in `colossusofNero/CaddyAI_rn`. Merging is
+   not enough on its own:
+
+   ```
+   firebase deploy --only functions:redeemPromoCode,functions:checkPromoCode
+   ```
+
+   Until that runs, chips stay web-only. **Do not deploy a prefix-only change** —
+   see §2 for why that would allow unlimited redemptions.
+
+### Decided, no action
+
+3. **The chip flow keeps collecting a card.** Reviewed 2026-08-10 and kept
+   deliberately. $0 is charged today, but the card on file is what auto-converts
+   the free year into $79.99/yr. Dropping it would make the flow one click and then
+   silently churn every chip user at day 365, with no billing relationship to win
+   them back with. Revisit only alongside a pre-day-365 email sequence.
+
+### Worth doing eventually
+
+4. **Localize the marketing pages** if chips are distributed anywhere non-English.
+   The funnel itself is fully localized; `blog`, `press`, `careers`, `docs`,
+   `tutorials` and the legal pages are not.
+
+5. **Reconcile the two `promoCodes` schemas.** The compatibility layer in §2 makes
+   both readable, but ten documents on the old shape is a trap for the next person.
+   A one-off migration to the counter schema would let the layer be deleted.
+
+6. **Mirror the contract test on any change.** `normalizePromoCode`'s `cases` table
+   is byte-identical in both repos by design. If it ever diverges, one
+   implementation is wrong — fix the implementation, not the test.

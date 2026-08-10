@@ -1,8 +1,13 @@
 /**
- * Start Trial Page
+ * Start Trial Page — localized.
+ *
  * Starts the free trial. No card is collected — Stripe Checkout skips payment
  * entry because nothing is due today, and the subscription cancels itself at
  * trial end unless the user adds a payment method.
+ *
+ * Copy comes from `marketing.startTrial` in messages/*.json. This page previously
+ * rendered hardcoded English inside `[locale]`, so a non-English golfer arriving
+ * from the funnel saw English regardless of their locale.
  */
 
 'use client';
@@ -11,6 +16,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardContent } from '@/components/ui/Card';
@@ -20,15 +26,6 @@ import { TRIAL_PERIOD_DAYS } from '@/lib/trialConfig';
 
 type BillingPeriod = 'monthly' | 'annual';
 
-const PRO_FEATURES = [
-  'AI-powered club recommendations',
-  'Real-time weather adjustments',
-  'Unlimited course access',
-  'Shot tracking & analytics',
-  'Personalized distance calculations',
-  'Wind & elevation adjustments',
-];
-
 const PRICING = {
   monthly: { price: 9.99, period: 'month' },
   annual: { price: 79.99, period: 'year', savings: '33%' },
@@ -36,10 +33,21 @@ const PRICING = {
 
 export default function StartTrialPage() {
   const router = useRouter();
+  const t = useTranslations('marketing.startTrial');
+  const tAuth = useTranslations('marketing.auth');
   const { user, loading: authLoading, signOut } = useAuth();
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>('monthly');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const proFeatures = [
+    t('feature1'),
+    t('feature2'),
+    t('feature3'),
+    t('feature4'),
+    t('feature5'),
+    t('feature6'),
+  ];
 
   const handleSignOut = async () => {
     try {
@@ -63,13 +71,11 @@ export default function StartTrialPage() {
       setIsLoading(true);
       setError(null);
 
-      // Get Firebase ID token for API authentication
       const idToken = await auth?.currentUser?.getIdToken();
       if (!idToken) {
-        throw new Error('Not authenticated. Please sign in again.');
+        throw new Error(t('errorGeneric'));
       }
 
-      // Call the checkout API to create a Stripe session with trial
       const response = await fetch('/api/stripe/checkout', {
         method: 'POST',
         headers: {
@@ -89,16 +95,14 @@ export default function StartTrialPage() {
       if (!response.ok) {
         const data = await response.json();
         console.error('Checkout error details:', data);
-        throw new Error(data.details || data.error || 'Failed to create checkout session');
+        throw new Error(t('errorGeneric'));
       }
 
       const { url } = await response.json();
-
-      // Redirect to Stripe Checkout
       window.location.href = url;
     } catch (err: any) {
       console.error('Error starting trial:', err);
-      setError(err.message || 'Something went wrong. Please try again.');
+      setError(err.message || t('errorGeneric'));
       setIsLoading(false);
     }
   };
@@ -119,13 +123,7 @@ export default function StartTrialPage() {
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center gap-2">
               <div className="relative w-10 h-10">
-                <Image
-                  src="/logo.png"
-                  alt="Copperline Golf Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
+                <Image src="/logo.png" alt="Copperline Golf" fill className="object-contain" priority />
               </div>
               <span className="text-xl font-bold bg-gradient-copper bg-clip-text text-transparent">
                 Copperline Golf
@@ -135,7 +133,7 @@ export default function StartTrialPage() {
               onClick={handleSignOut}
               className="text-sm font-medium text-text-secondary border border-secondary-600 rounded-lg px-4 py-2 hover:bg-secondary-800 transition-colors"
             >
-              Sign Out
+              {t('signOut')}
             </button>
           </div>
         </div>
@@ -146,8 +144,8 @@ export default function StartTrialPage() {
         <div className="w-full max-w-lg">
           <Card variant="elevated" padding="lg" className="bg-white border-primary/20">
             <CardHeader
-              title="Start Your Free Trial"
-              description={`${TRIAL_PERIOD_DAYS} days free. No credit card required.`}
+              title={t('title')}
+              description={t('description', { days: TRIAL_PERIOD_DAYS })}
             />
 
             <CardContent>
@@ -162,10 +160,10 @@ export default function StartTrialPage() {
               <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
                 <div className="flex items-center gap-2 mb-3">
                   <Shield className="w-5 h-5 text-primary" />
-                  <span className="font-semibold text-primary">Pro Features Included</span>
+                  <span className="font-semibold text-primary">{t('featuresTitle')}</span>
                 </div>
                 <ul className="space-y-2">
-                  {PRO_FEATURES.map((feature, index) => (
+                  {proFeatures.map((feature, index) => (
                     <li key={index} className="flex items-center gap-2 text-sm text-text-secondary">
                       <Check className="w-4 h-4 text-primary flex-shrink-0" />
                       {feature}
@@ -177,7 +175,7 @@ export default function StartTrialPage() {
               {/* Billing Period Selection */}
               <div className="mb-6">
                 <label className="block text-sm font-medium text-text-primary mb-3">
-                  Choose your plan after trial
+                  {t('planLabel')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
@@ -189,9 +187,9 @@ export default function StartTrialPage() {
                         : 'border-neutral-200 hover:border-primary/50'
                     }`}
                   >
-                    <div className="font-semibold text-text-primary">Monthly</div>
+                    <div className="font-semibold text-text-primary">{t('monthly')}</div>
                     <div className="text-lg font-bold text-primary">${PRICING.monthly.price}</div>
-                    <div className="text-xs text-text-muted">per month</div>
+                    <div className="text-xs text-text-muted">{t('perMonth')}</div>
                   </button>
                   <button
                     type="button"
@@ -203,11 +201,11 @@ export default function StartTrialPage() {
                     }`}
                   >
                     <div className="absolute -top-2 -right-2 bg-primary text-white text-xs px-2 py-0.5 rounded-full">
-                      Save {PRICING.annual.savings}
+                      {t('savePercent', { percent: PRICING.annual.savings })}
                     </div>
-                    <div className="font-semibold text-text-primary">Annual</div>
+                    <div className="font-semibold text-text-primary">{t('annual')}</div>
                     <div className="text-lg font-bold text-primary">${PRICING.annual.price}</div>
-                    <div className="text-xs text-text-muted">per year</div>
+                    <div className="text-xs text-text-muted">{t('perYear')}</div>
                   </button>
                 </div>
               </div>
@@ -216,8 +214,7 @@ export default function StartTrialPage() {
               <div className="flex items-start gap-3 bg-neutral-50 rounded-lg p-3 mb-6">
                 <CreditCard className="w-5 h-5 text-text-muted flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-text-secondary">
-                  No credit card required. Your {TRIAL_PERIOD_DAYS}-day trial starts right away — add a card
-                  later to stay on Pro for ${billingPeriod === 'monthly' ? PRICING.monthly.price : PRICING.annual.price}/{billingPeriod === 'monthly' ? 'month' : 'year'}.
+                  {t('paymentNotice', { days: TRIAL_PERIOD_DAYS })}
                 </p>
               </div>
 
@@ -229,16 +226,16 @@ export default function StartTrialPage() {
                 disabled={isLoading}
                 className="!bg-[#B87333] !text-white hover:!bg-[#8B4513]"
               >
-                Start {TRIAL_PERIOD_DAYS}-Day Free Trial
+                {t('cta', { days: TRIAL_PERIOD_DAYS })}
               </Button>
 
               {/* Terms */}
               <p className="text-xs text-text-muted text-center mt-4">
-                By starting your trial, you agree to our{' '}
-                <Link href="/terms" className="text-primary hover:underline">Terms</Link>
-                {' '}and{' '}
-                <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link>.
-                Your trial ends on its own — you&apos;re only charged if you add a card to continue.
+                {t('termsPrefix')}{' '}
+                <Link href="/terms" className="text-primary hover:underline">{tAuth('termsLabel')}</Link>
+                {' '}{tAuth('legalJoin')}{' '}
+                <Link href="/privacy" className="text-primary hover:underline">{tAuth('privacyLabel')}</Link>.
+                {' '}{t('termsSuffix')}
               </p>
 
             </CardContent>

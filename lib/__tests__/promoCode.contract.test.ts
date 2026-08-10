@@ -31,22 +31,26 @@ describe('normalizePromoCode (contract)', () => {
   type Case = { name: string; input: string; expected: string };
 
   const cases: Case[] = [
-    // full code: case + whitespace normalized, hyphens preserved, passed through
-    { name: 'full lowercase code → uppercased', input: 'caddy-pro-1234abcd', expected: 'CADDY-PRO-1234ABCD' },
-    { name: 'full code unchanged', input: 'CADDY-PRO-DEADBEEF', expected: 'CADDY-PRO-DEADBEEF' },
-    { name: 'full code with surrounding whitespace trimmed', input: '  CADDY-PRO-DEADBEEF  ', expected: 'CADDY-PRO-DEADBEEF' },
-    { name: 'full code with interior spaces stripped', input: 'CADDY-PRO- DEAD BEEF', expected: 'CADDY-PRO-DEADBEEF' },
+    // canonical full code: case + whitespace normalized, hyphens preserved
+    { name: 'full lowercase code → uppercased', input: 'copper-pro-1234abcd', expected: 'COPPER-PRO-1234ABCD' },
+    { name: 'full code unchanged', input: 'COPPER-PRO-DEADBEEF', expected: 'COPPER-PRO-DEADBEEF' },
+    { name: 'full code with surrounding whitespace trimmed', input: '  COPPER-PRO-DEADBEEF  ', expected: 'COPPER-PRO-DEADBEEF' },
+    { name: 'full code with interior spaces stripped', input: 'COPPER-PRO- DEAD BEEF', expected: 'COPPER-PRO-DEADBEEF' },
 
-    // bare 8-char suffix → prefix rebuilt
-    { name: 'bare suffix lowercase → prefixed', input: '1234abcd', expected: 'CADDY-PRO-1234ABCD' },
-    { name: 'bare suffix with whitespace → stripped then prefixed', input: '  dead beef  ', expected: 'CADDY-PRO-DEADBEEF' },
+    // legacy pre-rebrand prefix still honoured on read
+    { name: 'legacy full code unchanged', input: 'CADDY-PRO-DEADBEEF', expected: 'CADDY-PRO-DEADBEEF' },
+    { name: 'legacy full lowercase code → uppercased', input: 'caddy-pro-1234abcd', expected: 'CADDY-PRO-1234ABCD' },
+
+    // bare 8-char suffix → rebuilt under the CANONICAL prefix
+    { name: 'bare suffix lowercase → prefixed', input: '1234abcd', expected: 'COPPER-PRO-1234ABCD' },
+    { name: 'bare suffix with whitespace → stripped then prefixed', input: '  dead beef  ', expected: 'COPPER-PRO-DEADBEEF' },
 
     // empty-ish → empty string
     { name: 'empty string', input: '', expected: '' },
     { name: 'whitespace only', input: '   ', expected: '' },
 
     // NO character substitutions
-    { name: 'letter O and zero left as typed (suffix)', input: 'o0o0o0o0', expected: 'CADDY-PRO-O0O0O0O0' },
+    { name: 'letter O and zero left as typed (suffix)', input: 'o0o0o0o0', expected: 'COPPER-PRO-O0O0O0O0' },
 
     // non-matching input passes through cleaned (validator rejects downstream)
     { name: 'garbage passes through uppercased', input: 'not-a-code', expected: 'NOT-A-CODE' },
@@ -58,8 +62,9 @@ describe('normalizePromoCode (contract)', () => {
   });
 
   it('is idempotent for already-normalized full codes', () => {
-    const full = 'CADDY-PRO-1234ABCD';
+    const full = 'COPPER-PRO-1234ABCD';
     expect(normalizePromoCode(full)).toBe(full);
-    expect(normalizePromoCode(normalizePromoCode('  caddy pro '))).toBe(normalizePromoCode('  caddy pro '));
+    expect(normalizePromoCode('CADDY-PRO-1234ABCD')).toBe('CADDY-PRO-1234ABCD');
+    expect(normalizePromoCode(normalizePromoCode('  copper pro '))).toBe(normalizePromoCode('  copper pro '));
   });
 });

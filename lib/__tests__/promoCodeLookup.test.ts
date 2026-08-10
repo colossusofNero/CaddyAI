@@ -2,10 +2,10 @@
  * Web-only tests for the lookup layer that sits on top of the shared normalizer.
  *
  * `normalizePromoCode` is pinned byte-exact to mobile (see
- * `promoCode.contract.test.ts`), which rebuilds bare suffixes under `CADDY-PRO-`.
- * Live Firestore inventory is 3581 `COPPER-PRO-` codes vs 26 `CADDY-PRO-`, so
- * `promoCodeLookupCandidates` supplies the fallback document IDs to try. These
- * tests cover that layer and must NOT be merged into the contract file.
+ * `promoCode.contract.test.ts`). Since both repos now treat `COPPER-PRO-` as
+ * canonical, a bare suffix already rebuilds into live inventory — so
+ * `promoCodeLookupCandidates` is only a fallback for the 26 surviving pre-rebrand
+ * codes. These tests cover that layer and must NOT be merged into the contract file.
  */
 
 import {
@@ -16,29 +16,26 @@ import {
 } from '../promoCode';
 
 describe('promoCodeLookupCandidates', () => {
-  it('tries the current COPPER-PRO- prefix for a bare suffix', () => {
-    // Normalization yields CADDY-PRO-2CCAB99B (mobile contract); the live code
-    // is COPPER-PRO-2CCAB99B, so both must be attempted.
-    expect(promoCodeLookupCandidates('2ccab99b')).toEqual([
-      'CADDY-PRO-2CCAB99B',
-      'COPPER-PRO-2CCAB99B',
-    ]);
-  });
-
-  it('tries COPPER-PRO- for a full CADDY-PRO- code', () => {
-    expect(promoCodeLookupCandidates('CADDY-PRO-2CCAB99B')).toEqual([
-      'CADDY-PRO-2CCAB99B',
-      'COPPER-PRO-2CCAB99B',
-    ]);
-  });
-
-  it('passes a COPPER-PRO- code straight through as the only candidate', () => {
+  it('resolves a full COPPER-PRO- code on the first candidate', () => {
     // The dominant real-world path: QR scan of a chip in circulation.
     expect(promoCodeLookupCandidates('COPPER-PRO-2CCAB99B')).toEqual([
       'COPPER-PRO-2CCAB99B',
     ]);
     expect(promoCodeLookupCandidates('copper-pro-2ccab99b')).toEqual([
       'COPPER-PRO-2CCAB99B',
+    ]);
+  });
+
+  it('resolves a full legacy CADDY-PRO- code on the first candidate', () => {
+    expect(promoCodeLookupCandidates('CADDY-PRO-2CCAB99B')).toEqual([
+      'CADDY-PRO-2CCAB99B',
+    ]);
+  });
+
+  it('rebuilds a bare suffix as canonical, with the legacy prefix as fallback', () => {
+    expect(promoCodeLookupCandidates('2ccab99b')).toEqual([
+      'COPPER-PRO-2CCAB99B',
+      'CADDY-PRO-2CCAB99B',
     ]);
   });
 
@@ -70,12 +67,18 @@ describe('promoCodeLookupCandidates', () => {
       expect(promoCodeLookupCandidates(input)[0]).toBe(normalizePromoCode(input));
     }
   });
+
+  it('leads with the prefix that holds live inventory', () => {
+    // Regression guard: before mobile was fixed, a bare suffix resolved to
+    // CADDY-PRO- first — a prefix holding 26 of 3607 codes.
+    expect(promoCodeLookupCandidates('2ccab99b')[0]).toMatch(/^COPPER-PRO-/);
+  });
 });
 
 describe('isPromoCodeShaped', () => {
   it('accepts both prefixes at their correct lengths', () => {
-    expect(isPromoCodeShaped('CADDY-PRO-2CCAB99B')).toBe(true);   // 18
     expect(isPromoCodeShaped('COPPER-PRO-2CCAB99B')).toBe(true);  // 19
+    expect(isPromoCodeShaped('CADDY-PRO-2CCAB99B')).toBe(true);   // 18
   });
 
   it('rejects wrong lengths and unknown prefixes', () => {

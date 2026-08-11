@@ -10,8 +10,13 @@ import { getApps } from 'firebase/app';
 import { firebaseService } from '@/services/firebaseService';
 import { initializeNewUser } from '@/services/initializationService';
 import { getUserMetadata } from '@/services/authService';
-import { parseAuthCreationTime } from '@/lib/trialStatus';
-import { trackPaywallViewed, trackPurchaseCompleted } from '@/lib/analytics/funnelEvents';
+import { resolveTrialAnchor } from '@/lib/trialStatus';
+import { createFirestoreAnchorStore } from '@/lib/trialAnchorStore';
+import {
+  trackPaywallViewed,
+  trackPurchaseCompleted,
+  trackTrialAnchorUnreadable,
+} from '@/lib/analytics/funnelEvents';
 import type { UserProfile } from '@/src/types/user';
 
 const POLL_INTERVAL_MS = 2000;
@@ -210,10 +215,19 @@ function AppGate({ children }: { children: React.ReactNode }) {
     setProfileStatus(null);
     let cancelled = false;
     (async () => {
-      // Anchor account age on Auth, not Firestore. Falling back to the Firestore
-      // value only when Auth is unreadable, and to "old account" (admit) when
-      // neither is available.
-      const authCreatedMs = parseAuthCreationTime(user.metadata?.creationTime);
+      // Anchor account age on Auth, not Firestore. resolveTrialAnchor owns the
+      // Auth-first precedence, records the shared `firstSeenAt` fallback, and
+      // emits trial_anchor_unreadable (once per session) when Auth is unreadable.
+      const anchor = await resolveTrialAnchor(user, createFirestoreAnchorStore(), {
+        onAnchorUnreadable: trackTrialAnchorUnreadable,
+      });
+
+      // Only an 'auth' anchor says anything about account AGE. A firstSeenAt
+      // anchor records when we first saw this browser, which for an old account
+      // is today — using it would wrongly classify them as new and wall them.
+      // So treat a fallback anchor as "age unknown" and fall through to
+      // Firestore, then to admit.
+      const authCreatedMs = anchor.source === 'auth' ? anchor.anchorMs : null;
 
       let meta: Awaited<ReturnType<typeof getUserMetadata>> = null;
       let readFailed = false;

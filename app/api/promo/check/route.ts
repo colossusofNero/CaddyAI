@@ -8,7 +8,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuth } from 'firebase-admin/auth';
 import { initializeFirebaseAdmin } from '@/services/firebaseAdmin';
-import { normalizePromoCode } from '@/lib/promoCode';
+import { promoCodeLookupCandidates } from '@/lib/promoCode';
 
 export async function POST(request: NextRequest) {
   try {
@@ -27,22 +27,30 @@ export async function POST(request: NextRequest) {
     }
 
     const { code } = await request.json();
-    // Normalize to the canonical Firestore document ID. Shares one contract with
-    // the mobile app and the /redeem page so a chip that works in one works in
-    // all of them — see lib/promoCode.ts.
-    const normalizedCode = normalizePromoCode(code);
-    if (!normalizedCode) {
+    // Normalization is byte-exact with the mobile app (lib/promoCode.ts). Because
+    // that shared normalizer is pinned to the legacy CADDY-PRO- prefix while live
+    // inventory is COPPER-PRO-, try each candidate document ID in order.
+    const candidates = promoCodeLookupCandidates(code);
+    if (candidates.length === 0) {
       return NextResponse.json({ valid: false, reason: 'No code provided' }, { status: 400 });
     }
 
     const { getAdminDb } = await import('@/services/firebaseAdmin');
     const db = getAdminDb();
 
-    // Look up promo code
-    const promoRef = db.collection('promoCodes').doc(normalizedCode);
-    const promoDoc = await promoRef.get();
+    // Look up promo code — first candidate that exists wins.
+    let promoDoc = null;
+    let resolvedCode = candidates[0];
+    for (const candidate of candidates) {
+      const snap = await db.collection('promoCodes').doc(candidate).get();
+      if (snap.exists) {
+        promoDoc = snap;
+        resolvedCode = candidate;
+        break;
+      }
+    }
 
-    if (!promoDoc.exists) {
+    if (!promoDoc) {
       return NextResponse.json({ valid: false, reason: 'Invalid promo code' });
     }
 
@@ -62,6 +70,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       valid: true,
+      // The document ID that actually resolved. The client shows this on the
+      // confirmation step so the user sees exactly what will be redeemed.
+      code: resolvedCode,
       type: promo.type || 'subscription',
       duration: promo.durationDays || 365,
       message: `This code grants ${promo.durationDays || 365} days of Copperline Golf Pro!`,

@@ -1,117 +1,138 @@
 /**
- * Promo code normalization — shared contract with the mobile app.
+ * Promo code normalization — a byte-exact port of the mobile contract.
  *
- * ## Why this exists
+ * ## Authority
  *
- * A code printed on a poker chip can reach us in many shapes: scanned from a QR
- * (`/redeem?code=X`), typed by hand, pasted from an email or SMS, or read aloud
- * and transcribed. All of those must resolve to one Firestore document ID.
+ * `normalizePromoCode` below is a direct port of
+ * `CaddyAI_rn/src/services/promoCodeService.ts`, whose
+ * `normalizePromoCode.contract.test.ts` is the cross-surface authority. The
+ * canonical spec, in order:
  *
- * ## The rules shipped here
+ *   1. trim
+ *   2. uppercase
+ *   3. remove ALL whitespace   <-- hyphens are PRESERVED
+ *   4. if the result already starts with `COPPER-PRO-`, return it
+ *   5. if the result already starts with `CADDY-PRO-` (pre-rebrand), return it
+ *   6. if the result is exactly 8 alphanumerics (a bare suffix), prepend
+ *      `COPPER-PRO-` — the canonical prefix — to rebuild the full code
+ *   7. otherwise return the cleaned string unchanged (the validator rejects it)
  *
- * 1. Unicode-normalize (NFKC) — folds full-width characters that mobile keyboards
- *    and some QR encoders emit.
- * 2. Map every Unicode dash variant to ASCII `-` (en/em dash, non-breaking and
- *    figure dashes, minus sign). Copy-paste out of Word or a PDF produces these.
- * 3. Uppercase.
- * 4. Strip **all** whitespace and hyphens to get the bare "core".
- * 5. If the core matches a known code family, re-emit it in that family's
- *    canonical hyphenated form. Otherwise return the whitespace-stripped,
- *    dash-normalized value with its hyphens intact.
+ * No character substitutions — codes are hex A-F/0-9, nothing ambiguous to fold.
  *
- * ## IMPORTANT — why hyphens are re-applied rather than dropped
+ * `lib/__tests__/promoCode.contract.test.ts` is mobile's contract test with a
+ * byte-identical `cases` table. Do not edit the cases to make web pass — if the
+ * two disagree, one implementation is wrong, and both repos need the fix.
  *
- * The brief for this work specified "strip all whitespace and hyphens". Taken
- * literally that breaks every code in production: Firestore document IDs are the
- * hyphenated strings (`promoCodes/COPPER-PRO-2CCAB99B`), so a lookup for
- * `COPPERPRO2CCAB99B` matches nothing and all ~3,607 issued codes would fail.
+ * An earlier web-only version of this file did more: NFKC folding, Unicode-dash
+ * mapping, percent-decoding, and stripping hyphens before re-applying canonical
+ * ones. All of that is deliberately GONE. Those extras made web disagree with
+ * mobile on real inputs, and the contract is worth more than the extra tolerance.
  *
- * So input hyphens are treated as untrusted noise (stripped in step 4, exactly as
- * asked) and the canonical separators are re-inserted in step 5. The practical
- * gain over a naive strip is that hyphen-less input now works too:
- * `copperpro2ccab99b` resolves to `COPPER-PRO-2CCAB99B`.
+ * ## Why COPPER-PRO- is canonical
  *
- * ## Mobile parity
+ * Web and mobile share ONE Firestore project (`caddyai-aaabd`) and ONE
+ * `promoCodes` collection. Counted 2026-08-10:
  *
- * The mobile implementation is `data.code?.trim().toUpperCase()`
- * (CaddyAI_rn `functions/src/promoRedemption.ts:108` and `:301`). There is no
- * `normalizePromoCode` export, no substitution docblock, and no
- * `normalizePromoCode.contract.test.ts` in that repo as of 2026-08-05 — the
- * parallel mobile agent had not landed them when this shipped.
+ *   COPPER-PRO-*   3581 docs   <-- every chip and QR in circulation
+ *   CADDY-PRO-*      26 docs   <-- legacy, pre-rebrand
  *
- * This implementation is a strict **superset**: for any well-formed code it
- * produces byte-identical output to `trim().toUpperCase()`, so the two agree on
- * every real code today. It additionally accepts inputs mobile would reject.
- * There are therefore **no character substitutions to replicate** — their absence
- * is replicated deliberately. `promoCode.contract.test.ts` is the contract; mirror
- * it into mobile so drift fails CI on both sides.
+ * Both prefixes resolve on read; a bare suffix rebuilds under `COPPER-PRO-`
+ * because that is where live inventory lives. Mobile previously treated
+ * `CADDY-PRO-` as the only prefix and its callable hard-rejected everything else,
+ * so the app could not redeem any printed chip. Both sides now accept both.
  */
 
-/** Unicode dash variants that should all collapse to ASCII hyphen-minus. */
-const DASH_VARIANTS = /[‐‑‒–—―−﹘﹣－]/g;
-
-/** Any whitespace, including the non-breaking and zero-width kinds. */
-const WHITESPACE = /[\s ​‌‍﻿]/g;
-
 /**
- * Known code families, tried in order. `core` matches the bare alphanumeric
- * string (no hyphens); `canonical` rebuilds the document-ID form.
+ * Poker-chip code prefixes.
  *
- * `CADDY-PRO-*` is the pre-rebrand family and is still honored on read.
+ * `COPPER-PRO-` is canonical — what every chip and QR in circulation carries.
+ * `CADDY-PRO-` is the pre-rebrand form, still honoured on read.
+ * Counted in Firestore `promoCodes` on 2026-08-10: COPPER-PRO- 3581, CADDY-PRO- 26.
  */
-const CODE_FAMILIES: ReadonlyArray<{
-  readonly core: RegExp;
-  readonly canonical: (m: RegExpMatchArray) => string;
-}> = [
-  { core: /^COPPERPRO([0-9A-Z]{8})$/, canonical: (m) => `COPPER-PRO-${m[1]}` },
-  { core: /^CADDYPRO([0-9A-Z]{8})$/, canonical: (m) => `CADDY-PRO-${m[1]}` },
-];
+const CODE_PREFIX = 'COPPER-PRO-';
+const LEGACY_CODE_PREFIX = 'CADDY-PRO-';
+const SUFFIX_LENGTH = 8;
 
 /**
- * Normalize a promo code to its canonical Firestore document ID.
+ * Tidy up what someone typed off a physical chip.
  *
- * Total function: never throws, always returns a string. Non-string and empty
- * input yields `''`, which callers treat as "no code provided".
+ * Ported verbatim from mobile. The only addition is the non-string guard: web
+ * receives this value straight off a JSON request body and an API route must not
+ * throw on `{code: 123}`. Mobile's signature is `(raw: string)`, so this can only
+ * widen behaviour, never change it for any string input.
  */
 export function normalizePromoCode(raw: unknown): string {
   if (typeof raw !== 'string') return '';
 
-  // A code arriving via QR may still be percent-encoded if the generator
-  // double-encoded the URL. `searchParams.get()` decodes once; this catches the
-  // second layer. Malformed sequences are left alone rather than thrown.
-  let value = raw;
-  if (value.includes('%')) {
-    try {
-      value = decodeURIComponent(value);
-    } catch {
-      /* keep the original — a stray % is not fatal */
-    }
-  }
-
-  const cleaned = value
-    .normalize('NFKC')
-    .replace(DASH_VARIANTS, '-')
-    .toUpperCase()
-    .replace(WHITESPACE, '');
-
-  const core = cleaned.replace(/-/g, '');
-  if (!core) return '';
-
-  for (const family of CODE_FAMILIES) {
-    const match = core.match(family.core);
-    if (match) return family.canonical(match);
-  }
-
-  // Unrecognized family — keep hyphens so hand-made codes (e.g. TEST-CODE-1)
-  // still resolve to their own document ID.
-  return cleaned.replace(/^-+|-+$/g, '');
+  const cleaned = raw.trim().toUpperCase().replace(/\s+/g, '');
+  if (!cleaned) return '';
+  if (cleaned.startsWith(CODE_PREFIX)) return cleaned;
+  if (cleaned.startsWith(LEGACY_CODE_PREFIX)) return cleaned;
+  // Suffix only — rebuild the full code under the canonical prefix.
+  if (/^[A-Z0-9]{8}$/.test(cleaned)) return `${CODE_PREFIX}${cleaned}`;
+  return cleaned;
 }
 
 /**
- * True when the value normalizes to something that could be a promo code.
+ * Client-side format check, mirroring the callable's own validation.
+ * Ported from mobile's `isPromoCodeShaped`. Accepts both prefixes at their
+ * respective lengths (COPPER-PRO- is 19 chars, CADDY-PRO- is 18).
+ */
+export function isPromoCodeShaped(code: string): boolean {
+  return (
+    (code.startsWith(CODE_PREFIX) && code.length === CODE_PREFIX.length + SUFFIX_LENGTH) ||
+    (code.startsWith(LEGACY_CODE_PREFIX) &&
+      code.length === LEGACY_CODE_PREFIX.length + SUFFIX_LENGTH)
+  );
+}
+
+/**
+ * The ordered list of Firestore document IDs to try for a given raw input.
+ *
+ * Web-only, and now a narrow safety net rather than a workaround: a bare 8-char
+ * suffix rebuilds under `COPPER-PRO-`, which is right for 3581 of 3607 codes. If
+ * that particular suffix happens to belong to one of the 26 surviving pre-rebrand
+ * codes, the legacy `CADDY-PRO-` form is tried second.
+ *
+ * A full code of either prefix resolves on the first candidate. Callers try each
+ * in order and use the first that exists.
+ */
+export function promoCodeLookupCandidates(raw: unknown): string[] {
+  const normalized = normalizePromoCode(raw);
+  if (!normalized) return [];
+
+  const candidates = [normalized];
+
+  // Add the legacy fallback ONLY when the prefix was inferred — i.e. the user gave
+  // a bare 8-character suffix. Someone who typed a full `COPPER-PRO-…` code stated
+  // the prefix, so there is nothing to guess and no reason to spend a second read.
+  const bareSuffix = tidyPromoCodeInput(raw);
+  const prefixWasInferred = /^[A-Z0-9]{8}$/.test(bareSuffix);
+
+  if (prefixWasInferred) {
+    candidates.push(`${LEGACY_CODE_PREFIX}${bareSuffix}`);
+  }
+
+  return [...new Set(candidates)];
+}
+
+/**
+ * True when the value normalizes to something worth a lookup.
  * Used to gate submit buttons without hitting the network.
  */
 export function isPlausiblePromoCode(raw: unknown): boolean {
-  const normalized = normalizePromoCode(raw);
-  return normalized.length >= 6;
+  return normalizePromoCode(raw).length >= 6;
+}
+
+/**
+ * Steps 1-3 of the canonical spec only: trim, uppercase, strip whitespace.
+ *
+ * For tidying what is displayed in an input field. It deliberately does NOT do the
+ * bare-suffix prefix rebuild, so a golfer part-way through typing `2CCAB99B` does
+ * not watch the field rewrite itself. The canonical document ID is resolved
+ * server-side and echoed back for the confirmation step to display.
+ */
+export function tidyPromoCodeInput(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().toUpperCase().replace(/\s+/g, '');
 }

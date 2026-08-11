@@ -7,6 +7,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/hooks/useAuth';
@@ -15,12 +16,14 @@ import { Card, CardHeader, CardContent } from '@/components/ui/Card';
 import { QRCodeDropZone } from '@/components/ui/QRCodeDropZone';
 import { decodeQRCodeFromFile } from '@/lib/qrDecode';
 import { auth } from '@/lib/firebase';
-import { normalizePromoCode } from '@/lib/promoCode';
+import { tidyPromoCodeInput } from '@/lib/promoCode';
 import { trackPromoRedeemed } from '@/lib/analytics/funnelEvents';
 
 // Types for Cloud Function responses
 interface CheckPromoCodeResponse {
   valid: boolean;
+  /** The Firestore document ID that actually resolved, echoed by the API. */
+  code?: string;
   reason?: string;
   duration?: number;
   type?: string;
@@ -39,6 +42,7 @@ type RedemptionState = 'initial' | 'validating' | 'ready' | 'redeeming' | 'succe
 
 function RedeemPageContent() {
   const searchParams = useSearchParams();
+  const t = useTranslations('marketing.redeem');
   const { user, loading: authLoading, signInWithGoogle, signInWithApple } = useAuth();
 
   const [code, setCode] = useState('');
@@ -55,7 +59,7 @@ function RedeemPageContent() {
   useEffect(() => {
     const urlCode = searchParams.get('code');
     if (urlCode) {
-      setCode(normalizePromoCode(urlCode));
+      setCode(tidyPromoCodeInput(urlCode));
     }
   }, [searchParams]);
 
@@ -75,11 +79,11 @@ function RedeemPageContent() {
 
   // Validate the promo code
   const validateCode = async () => {
-    const normalized = normalizePromoCode(code);
+    const normalized = tidyPromoCodeInput(code);
     if (!normalized) return;
 
-    // Reflect the canonical form back into the field so the user sees exactly
-    // what will be redeemed before they continue to payment.
+    // Reflect the tidied value back into the field. The canonical document ID is
+    // resolved server-side and shown on the confirmation step below.
     if (normalized !== code) setCode(normalized);
 
     setState('validating');
@@ -102,19 +106,21 @@ function RedeemPageContent() {
         setCodeInfo(result);
         setState('ready');
       } else {
-        setError(result.reason || 'Invalid promo code');
+        setError(result.reason || t('errorInvalidCode'));
         setState('error');
       }
     } catch (err: any) {
       console.error('Code validation error:', err);
-      setError(err.message || 'Failed to validate code');
+      setError(err.message || t('errorValidateFailed'));
       setState('error');
     }
   };
 
   // Redeem the promo code — redirects to Stripe Checkout
   const redeemCode = async () => {
-    const normalized = normalizePromoCode(code);
+    // Prefer the document ID the check step resolved; fall back to the tidied
+    // input if the user somehow reached redeem without a successful check.
+    const normalized = codeInfo?.code ?? tidyPromoCodeInput(code);
     if (!normalized) return;
 
     setState('redeeming');
@@ -144,12 +150,12 @@ function RedeemPageContent() {
         // Redirect to Stripe Checkout to collect payment info
         window.location.href = result.url;
       } else {
-        setError(result.message || 'Failed to redeem code');
+        setError(result.message || t('errorRedeemFailed'));
         setState('error');
       }
     } catch (err: any) {
       console.error('Redemption error:', err);
-      setError(err.message || 'Failed to redeem code');
+      setError(err.message || t('errorRedeemFailed'));
       setState('error');
     }
   };
@@ -188,7 +194,7 @@ function RedeemPageContent() {
     const result = await decodeQRCodeFromFile(file);
 
     if (result.success && result.code) {
-      setCode(normalizePromoCode(result.code));
+      setCode(tidyPromoCodeInput(result.code));
       setState('initial');
       setError(null);
     } else {
@@ -245,14 +251,14 @@ function RedeemPageContent() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome to Copperline Golf!</h1>
+                  <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('successTitle')}</h1>
                   <p className="text-gray-600">{redemptionResult.message}</p>
                 </div>
 
                 <CardContent>
                   <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
                     <p className="text-sm text-green-800">
-                      <strong>Subscription Active Until:</strong><br />
+                      <strong>{t('activeUntil')}</strong><br />
                       {new Date(redemptionResult.subscriptionEnd).toLocaleDateString('en-US', {
                         weekday: 'long',
                         year: 'numeric',
@@ -263,14 +269,12 @@ function RedeemPageContent() {
                   </div>
 
                   <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
-                    <p className="text-sm font-semibold text-gray-900 mb-2">Next: log in to the app</p>
+                    <p className="text-sm font-semibold text-gray-900 mb-2">{t('nextStepTitle')}</p>
                     <p className="text-sm text-gray-700 mb-2">
-                      Download the Copperline Golf app and log in using the{' '}
-                      <strong>same email and password</strong> you signed up with here.
+                      {t('nextStepBody')}
                     </p>
                     <p className="text-xs text-gray-600">
-                      <strong>Note:</strong> Do not enter your code as a promo code inside the
-                      app — your subscription is already active.
+                      <strong>{t('noteLabel')}</strong> {t('appNote')}
                     </p>
                   </div>
 
@@ -285,7 +289,7 @@ function RedeemPageContent() {
                       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="white">
                         <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                       </svg>
-                      Download on the App Store
+                      {t('appStore')}
                     </a>
 
                     <a
@@ -298,7 +302,7 @@ function RedeemPageContent() {
                       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="white">
                         <path d="M3.609 1.814L13.792 12 3.61 22.186a1.003 1.003 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
                       </svg>
-                      Get it on Google Play
+                      {t('googlePlay')}
                     </a>
                   </div>
                 </CardContent>
@@ -309,24 +313,20 @@ function RedeemPageContent() {
             {!user && state !== 'success' && (
               <>
                 <CardHeader
-                  title="Redeem Your Code"
-                  description="Sign in to activate your free subscription"
+                  title={t('title')}
+                  description={t('signedOutDescription')}
                 />
                 <CardContent>
                   {/* How it works */}
                   <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-4">
-                    <p className="text-sm font-semibold text-gray-900 mb-2">How it works</p>
+                    <p className="text-sm font-semibold text-gray-900 mb-2">{t('howItWorksTitle')}</p>
                     <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1">
-                      <li>Create your account here on the website.</li>
-                      <li>Download the Copperline Golf app.</li>
-                      <li>
-                        Log in to the app using the <strong>same email and password</strong> you
-                        sign up with here.
-                      </li>
+                      <li>{t('step1')}</li>
+                      <li>{t('step2')}</li>
+                      <li>{t('step3')}</li>
                     </ol>
                     <p className="text-xs text-gray-600 mt-3">
-                      <strong>Note:</strong> Do not enter your code as a promo code inside the
-                      app — your subscription is already activated through this website.
+                      <strong>{t('noteLabel')}</strong> {t('appNote')}
                     </p>
                   </div>
 
@@ -342,7 +342,7 @@ function RedeemPageContent() {
                   {/* Show code if present */}
                   {code && (
                     <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-6 text-center">
-                      <p className="text-sm text-gray-600 mb-1">Your promo code:</p>
+                      <p className="text-sm text-gray-600 mb-1">{t('yourCode')}</p>
                       <p className="text-xl font-mono font-bold text-primary">{code}</p>
                     </div>
                   )}
@@ -355,7 +355,7 @@ function RedeemPageContent() {
                   )}
 
                   <p className="text-gray-600 text-center mb-6">
-                    Sign in with your account to redeem this code and unlock premium features.
+                    {t('signInPrompt')}
                   </p>
 
                   {/* Social Sign-In Buttons */}
@@ -377,7 +377,7 @@ function RedeemPageContent() {
                         </svg>
                       }
                     >
-                      Continue with Google
+                      {t('continueGoogle')}
                     </Button>
 
                     <Button
@@ -394,7 +394,7 @@ function RedeemPageContent() {
                         </svg>
                       }
                     >
-                      Continue with Apple
+                      {t('continueApple')}
                     </Button>
                   </div>
 
@@ -412,14 +412,14 @@ function RedeemPageContent() {
                       className="block text-sm font-medium hover:underline"
                       style={{ color: '#B87333' }}
                     >
-                      Sign up with email
+                      {t('signUpEmail')}
                     </Link>
                     <Link
                       href={code ? `/login?redirect=${encodeURIComponent(`/redeem?code=${code}`)}` : '/login?redirect=/redeem'}
                       className="block text-sm hover:underline"
                       style={{ color: '#666' }}
                     >
-                      Already have an account? Sign in
+                      {t('haveAccount')}
                     </Link>
                   </div>
                 </CardContent>
@@ -431,7 +431,7 @@ function RedeemPageContent() {
               <>
                 <CardHeader
                   title="Redeem Your Code"
-                  description={`Signed in as ${user.email}`}
+                  description={t('signedInDescription', { email: user.email ?? '' })}
                 />
                 <CardContent>
                   {/* QR Code Upload */}
@@ -447,14 +447,14 @@ function RedeemPageContent() {
                   {/* Divider */}
                   <div className="flex items-center gap-3 mb-4">
                     <div className="flex-1 border-t border-gray-200" />
-                    <span className="text-xs text-gray-400 uppercase">or enter code manually</span>
+                    <span className="text-xs text-gray-400 uppercase">{t('orDivider')}</span>
                     <div className="flex-1 border-t border-gray-200" />
                   </div>
 
                   {/* Code input/display */}
                   <div className="mb-6">
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Promo Code
+                      {t('codeLabel')}
                     </label>
                     <input
                       type="text"
@@ -466,7 +466,7 @@ function RedeemPageContent() {
                         setState('initial');
                         setError(null);
                       }}
-                      onBlur={() => setCode((current) => normalizePromoCode(current) || current)}
+                      onBlur={() => setCode((current) => tidyPromoCodeInput(current) || current)}
                       placeholder="COPPER-PRO-XXXXXXXX"
                       className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-center font-mono text-lg uppercase focus:outline-none"
                       style={{ backgroundColor: '#ffffff', color: '#111827', borderColor: '#e5e7eb' }}
@@ -484,10 +484,10 @@ function RedeemPageContent() {
                   {state === 'ready' && codeInfo && (
                     <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
                       <p className="text-sm text-green-800">
-                        <strong>Valid Code!</strong><br />
+                        <strong>{t('validTitle')}</strong><br />
                         {/* Show the canonical code so the user can confirm exactly
                             what is being redeemed before continuing to payment. */}
-                        <span className="font-mono font-semibold">{normalizePromoCode(code)}</span><br />
+                        <span className="font-mono font-semibold">{codeInfo.code ?? tidyPromoCodeInput(code)}</span><br />
                         {codeInfo.message}<br />
                         <span className="text-green-600">You&apos;ll be taken to a secure payment page to set up your account. No charge today.</span>
                       </p>
@@ -501,13 +501,13 @@ function RedeemPageContent() {
                       onClick={validateCode}
                       className="!bg-[#B87333] !text-white hover:!bg-[#8B4513]"
                     >
-                      Validate Code
+                      {t('validateCta')}
                     </Button>
                   )}
 
                   {state === 'validating' && (
                     <Button fullWidth disabled loading>
-                      Validating...
+                      {t('validating')}
                     </Button>
                   )}
 
@@ -517,13 +517,13 @@ function RedeemPageContent() {
                       onClick={redeemCode}
                       className="!bg-[#B87333] !text-white hover:!bg-[#8B4513]"
                     >
-                      Continue to Payment Setup
+                      {t('continueCta')}
                     </Button>
                   )}
 
                   {state === 'redeeming' && (
                     <Button fullWidth disabled loading>
-                      Activating...
+                      {t('activating')}
                     </Button>
                   )}
 
@@ -536,7 +536,7 @@ function RedeemPageContent() {
                       }}
                       variant="outline"
                     >
-                      Try Again
+                      {t('tryAgain')}
                     </Button>
                   )}
                 </CardContent>
@@ -546,9 +546,9 @@ function RedeemPageContent() {
 
           {/* Footer */}
           <p className="text-center text-text-muted text-sm mt-8">
-            Need help?{' '}
+            {t('needHelp')}{' '}
             <Link href="/contact" className="text-primary hover:underline">
-              Contact Support
+              {t('contactSupport')}
             </Link>
           </p>
         </div>

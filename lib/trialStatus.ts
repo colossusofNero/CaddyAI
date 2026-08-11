@@ -12,20 +12,36 @@
  *
  * Anchoring a trial on that timestamp would hand zombie-recovered users a fresh
  * 30-day clock on the web while the mobile app — which anchors on Auth
- * `creationTime` — showed them as expired. The two platforms would disagree about
- * the same account. So: Auth `creationTime`, exclusively.
+ * `creationTime` in `src/utils/trialAccess.ts` — showed them as expired. So: Auth
+ * `creationTime`, exclusively.
  *
- * ## Fallback
+ * ## Grace fallback
  *
- * When `creationTime` is unreadable (missing, malformed, or the SDK hasn't
- * hydrated the user yet), fall back to `users/{uid}.firstSeenAt` — a
- * `serverTimestamp()` written exactly once, and shared with the mobile app under
- * the same field name. That grants `TRIAL_GRACE_DAYS`, not a full trial. After the
- * grace window the user is gated as expired. Access is never unlimited.
+ * When `creationTime` is unreadable, fall back to `users/{uid}.firstSeenAt` —
+ * shared with mobile under exactly that field name — and grant
+ * `TRIAL_GRACE_DAYS`, not a full trial. After grace the user is gated as expired.
+ * Access is never unlimited.
  *
- * The pure functions here (`parseAuthCreationTime`, `computeTrialStatus`) hold all
- * the logic and are directly unit-testable. Only `resolveTrialAnchor` touches
- * Firebase.
+ * ### Where web deliberately differs from mobile, and why it is safe
+ *
+ * Mobile (`trialAccess.ts:216 resolveFirstSeenAt`) keeps its local mirror under a
+ * single global AsyncStorage key (`trialFirstSeenAt`) and is **local-first**: if a
+ * local value exists it is returned without consulting Firestore, and the two are
+ * never compared.
+ *
+ * Web instead keys the local mirror **per-UID** and takes the **earliest** of the
+ * local and remote values, writing the earlier one back when they disagree. Two
+ * reasons: one browser routinely serves several accounts (a global key would leak
+ * one user's anchor to another, which the per-UID key prevents), and earliest-wins
+ * closes the "clear site data to restart grace" hole that local-first leaves open.
+ *
+ * This cannot desynchronize the platforms in a harmful direction: web only ever
+ * adopts or writes an **earlier** anchor, so its grace window is always shorter
+ * than or equal to what mobile would compute. It can never grant more access.
+ *
+ * The pure functions here (`parseAuthCreationTime`, `computeTrialStatus`,
+ * `selectTrialAnchor`, `earliestMs`) hold all the logic and are directly
+ * unit-testable. Only `resolveTrialAnchor` touches storage.
  */
 
 import { TRIAL_PERIOD_DAYS } from './trialConfig';
@@ -34,13 +50,21 @@ import { TRIAL_PERIOD_DAYS } from './trialConfig';
 
 /**
  * Days of access granted when the Auth anchor is unreadable and we fall back to
- * `firstSeenAt`. Deliberately shorter than a full trial: this is a safety net for
- * a broken read, not a second trial.
+ * `firstSeenAt`. Matches mobile's `TRIAL_GRACE_DAYS` (`trialAccess.ts:29`).
+ * Deliberately shorter than a full trial: a safety net for a broken read, not a
+ * second trial.
  */
 export const TRIAL_GRACE_DAYS = 7;
 
 /** Firestore field holding the fallback anchor. Shared verbatim with mobile. */
 export const FIRST_SEEN_FIELD = 'firstSeenAt';
+
+/**
+ * localStorage key prefix for the local mirror. Per-UID by design — see the
+ * module docblock. Mobile uses a single global key; web cannot, because one
+ * browser profile commonly signs into several accounts.
+ */
+export const FIRST_SEEN_STORAGE_PREFIX = 'trialFirstSeenAt:';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -58,7 +82,7 @@ export interface TrialAnchor {
 export interface TrialStatus {
   /** True when the user still has trial access. */
   isActive: boolean;
-  /** Whole days left, floored at 0. */
+  /** Whole days left, rounded up, floored at 0. */
   daysRemaining: number;
   /** Epoch ms the window closes, or null when there is no anchor. */
   expiresAtMs: number | null;
@@ -87,6 +111,14 @@ export function parseAuthCreationTime(creationTime: unknown): number | null {
 
   const ms = new Date(creationTime).getTime();
   return Number.isFinite(ms) ? ms : null;
+}
+
+/** Smallest finite value, or null when nothing is usable. Ignores null/NaN. */
+export function earliestMs(...values: Array<number | null | undefined>): number | null {
+  const usable = values.filter(
+    (v): v is number => typeof v === 'number' && Number.isFinite(v)
+  );
+  return usable.length ? Math.min(...usable) : null;
 }
 
 /**
@@ -151,7 +183,21 @@ export function selectTrialAnchor(inputs: {
   return { anchorMs: null, source: 'none' };
 }
 
-// ─── Firebase-facing resolver ────────────────────────────────────────────────
+// ─── Session dedupe for the analytics event ───────────────────────────────────
+
+/**
+ * `trial_anchor_unreadable` fires at most once per page session. The gate runs on
+ * every protected navigation and we want the path counted, not spammed. Mirrors
+ * mobile's `loggedUnreadableThisSession` (`trialAccess.ts:152`).
+ */
+let loggedUnreadableThisSession = false;
+
+/** Test-only reset of the session dedupe flag. Mirrors mobile's helper. */
+export function __resetTrialSessionFlagsForTests(): void {
+  loggedUnreadableThisSession = false;
+}
+
+// ─── Storage-facing resolver ─────────────────────────────────────────────────
 
 /** Minimal shape of what we need from a Firebase user — keeps this testable. */
 export interface AnchorUserLike {
@@ -159,53 +205,124 @@ export interface AnchorUserLike {
   metadata?: { creationTime?: string | null };
 }
 
-/** Injected Firestore operations, so the resolver can be tested without Firebase. */
+/**
+ * Injected storage operations, so the resolver can be tested without Firebase or
+ * a real localStorage.
+ */
 export interface AnchorStore {
   /** Read `users/{uid}.firstSeenAt` as epoch ms, or null when absent. */
-  readFirstSeenAt: (uid: string) => Promise<number | null>;
-  /** Write `firstSeenAt` once (merge). Must not overwrite an existing value. */
-  writeFirstSeenAt: (uid: string) => Promise<number | null>;
+  readRemote: (uid: string) => Promise<number | null>;
+  /** Merge-write `users/{uid}.firstSeenAt`. Given an explicit ms to persist. */
+  writeRemote: (uid: string, ms: number) => Promise<void>;
+  /** Read the per-UID local mirror as epoch ms, or null. */
+  readLocal: (uid: string) => number | null;
+  /** Write the per-UID local mirror. */
+  writeLocal: (uid: string, ms: number) => void;
 }
 
 /**
- * Resolve the anchor for a user, writing the `firstSeenAt` fallback exactly once
- * when Auth's `creationTime` is unreadable.
+ * Resolve the anchor for a user.
  *
- * An existing `firstSeenAt` — including one written by the mobile app — is always
- * reused, never overwritten, so both platforms compute the same grace window.
+ * Auth `creationTime` wins outright. Otherwise reconcile the `firstSeenAt`
+ * mirrors: adopt the **earliest** readable value, write it back wherever it is
+ * missing or later, and record `now` when neither side has one yet.
+ *
+ * Never throws. Emits `trial_anchor_unreadable` once per session via
+ * `onAnchorUnreadable` when the fallback path is taken.
  */
 export async function resolveTrialAnchor(
   user: AnchorUserLike | null | undefined,
-  store: AnchorStore
+  store: AnchorStore,
+  options: { nowMs?: number; onAnchorUnreadable?: () => void } = {}
 ): Promise<TrialAnchor> {
   if (!user?.uid) return { anchorMs: null, source: 'none' };
 
   const authMs = parseAuthCreationTime(user.metadata?.creationTime);
   if (authMs !== null) return { anchorMs: authMs, source: 'auth' };
 
+  const nowMs = options.nowMs ?? Date.now();
+
   console.warn(
     `[TrialStatus] Auth creationTime unreadable for ${user.uid} — falling back to ${FIRST_SEEN_FIELD} (${TRIAL_GRACE_DAYS}-day grace)`
   );
 
-  try {
-    const existing = await store.readFirstSeenAt(user.uid);
-    if (existing !== null) return { anchorMs: existing, source: 'firstSeenAt' };
-
-    const written = await store.writeFirstSeenAt(user.uid);
-    if (written !== null) return { anchorMs: written, source: 'firstSeenAt' };
-  } catch (err) {
-    console.error(`[TrialStatus] ${FIRST_SEEN_FIELD} resolution failed:`, err);
+  if (!loggedUnreadableThisSession) {
+    loggedUnreadableThisSession = true;
+    try {
+      options.onAnchorUnreadable?.();
+    } catch {
+      /* analytics is best-effort and must never break the gate */
+    }
   }
 
-  return { anchorMs: null, source: 'none' };
+  let local: number | null = null;
+  let remote: number | null = null;
+
+  try {
+    local = store.readLocal(user.uid);
+  } catch (err) {
+    console.warn('[TrialStatus] local firstSeenAt read failed:', err);
+  }
+
+  try {
+    remote = await store.readRemote(user.uid);
+  } catch (err) {
+    console.warn('[TrialStatus] remote firstSeenAt read failed:', err);
+  }
+
+  // Earliest wins. A user who clears site data cannot restart grace, and an
+  // anchor already written by mobile is always honoured.
+  const earliest = earliestMs(local, remote);
+
+  if (earliest !== null) {
+    // Back-fill whichever side is missing or later. Only ever writes an earlier
+    // value, so this can never extend anyone's window.
+    if (remote === null || remote > earliest) {
+      try {
+        await store.writeRemote(user.uid, earliest);
+      } catch (err) {
+        console.warn('[TrialStatus] remote firstSeenAt back-fill failed:', err);
+      }
+    }
+    if (local === null || local > earliest) {
+      try {
+        store.writeLocal(user.uid, earliest);
+      } catch (err) {
+        console.warn('[TrialStatus] local firstSeenAt back-fill failed:', err);
+      }
+    }
+    return { anchorMs: earliest, source: 'firstSeenAt' };
+  }
+
+  // Neither side has an anchor — this is the first time we've seen this user on
+  // the fallback path. Record now, so grace is measured from here rather than
+  // restarting on every visit.
+  let persisted = false;
+  try {
+    await store.writeRemote(user.uid, nowMs);
+    persisted = true;
+  } catch (err) {
+    console.warn('[TrialStatus] remote firstSeenAt write failed:', err);
+  }
+  try {
+    store.writeLocal(user.uid, nowMs);
+    persisted = true;
+  } catch (err) {
+    console.warn('[TrialStatus] local firstSeenAt write failed:', err);
+  }
+
+  // Fail open from now even if nothing persisted, matching mobile
+  // (`trialAccess.ts:199`, `start = firstSeen ?? now`). Grace remains bounded.
+  void persisted;
+  return { anchorMs: nowMs, source: 'firstSeenAt' };
 }
 
 /** Convenience: resolve the anchor and compute status in one call. */
 export async function getTrialStatus(
   user: AnchorUserLike | null | undefined,
   store: AnchorStore,
-  nowMs: number = Date.now()
+  options: { nowMs?: number; onAnchorUnreadable?: () => void } = {}
 ): Promise<TrialStatus> {
-  const anchor = await resolveTrialAnchor(user, store);
-  return computeTrialStatus(anchor, nowMs);
+  const anchor = await resolveTrialAnchor(user, store, options);
+  return computeTrialStatus(anchor, options.nowMs ?? Date.now());
 }

@@ -110,7 +110,9 @@ function isPublicApiRoute(pathname: string): boolean {
  *    better but requires dynamic rendering — this is a pragmatic baseline).
  *    unpkg is allowed only for the pinned ElevenLabs widget version.
  *  - connect-src: Firebase, Stripe, RevenueCat, GA4.
- *  - frame-src: Stripe Checkout iframe.
+ *  - frame-src: Stripe Checkout iframe + the Appetize.io demo embed.
+ *    NOTE: this header overrides the CSP declared in next.config.ts for every
+ *    matched route, so frame-src changes must be made HERE to take effect.
  *  - object-src 'none': prevents Flash/plugin exploits.
  */
 // Dev mode requires 'unsafe-eval' for Next.js Fast Refresh / HMR.
@@ -140,7 +142,8 @@ const CSP_HEADER = [
     'wss://*.firebaseio.com',
   ].join(' '),
   // Stripe Checkout + Google Sign-In + Apple Sign-In + Firebase auth popups + Vercel
-  "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://accounts.google.com https://*.firebaseapp.com https://appleid.apple.com https://vercel.live",
+  // + Appetize.io (the in-browser app demo embedded on /features#demo)
+  "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://accounts.google.com https://*.firebaseapp.com https://appleid.apple.com https://vercel.live https://appetize.io https://*.appetize.io",
   "img-src 'self' data: https: blob:",
   "media-src 'self' blob: https://api.elevenlabs.io",
   "object-src 'none'",

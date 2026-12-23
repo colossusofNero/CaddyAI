@@ -177,7 +177,7 @@ export default function DemoPage() {
             Ready to Transform Your Game?
           </h2>
           <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
-            Join thousands of golfers who are playing smarter with Copperline Golf
+            Create an account and try Copperline Golf on your next round
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/signup">

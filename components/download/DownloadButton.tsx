@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Apple, QrCode } from 'lucide-react';
 import QRCode from 'qrcode';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/appLinks';
 
 interface DownloadButtonProps {
   platform: 'ios' | 'android';
@@ -13,8 +14,8 @@ interface DownloadButtonProps {
 }
 
 const APP_LINKS = {
-  ios: 'https://apps.apple.com/app/Copperline Golf/id123456789', // TODO: Replace with actual App Store ID
-  android: 'https://play.google.com/store/apps/details?id=com.Copperline Golf.app',
+  ios: APP_STORE_URL,
+  android: PLAY_STORE_URL,
 };
 
 export function DownloadButton({

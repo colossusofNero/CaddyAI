@@ -1891,11 +1891,6 @@
         "body": "Conheça nosso assistente de voz inteligente que ajuda você a escolher o taco perfeito para qualquer tacada. Selecione seu nível e descreva sua tacada para receber recomendações personalizadas na hora.",
         "button": "Iniciar assistente IA"
       },
-      "stats": {
-        "titleStart": "A confiança de golfistas",
-        "titleHighlight": "no mundo todo",
-        "subtitle": "Junte-se a milhares de jogadores que melhoraram seu jogo com o Copperline Golf"
-      },
       "howItWorks": {
         "titleStart": "Comece em",
         "titleHighlight": "3 passos simples",
@@ -1905,11 +1900,6 @@
         "step2Desc": "Abra o Copperline Golf no seu celular e deixe que ele registre as condições automaticamente.",
         "step3Title": "Jogue com inteligência",
         "step3Desc": "Receba recomendações de tacos personalizadas na hora para cada tacada."
-      },
-      "testimonials": {
-        "titleStart": "O que os",
-        "titleHighlight": "golfistas dizem",
-        "subtitle": "Feedback real de golfistas que transformaram seu jogo"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "Faça cada tacada valer com recomendações de tacos em tempo real alimentadas por IA",
       "ctaPrimary": "Começar teste grátis →",
       "ctaSecondary": "Ver demo",
-      "statGolfers": "Junte-se a mais de 50.000 golfistas",
-      "statShots": "Mais de 2 milhões de tacadas analisadas",
       "scrollAria": "Rolar para recursos",
       "screenshotAlt": "Captura de tela do app Copperline Golf"
     },
     "ctaSection": {
-      "badge": "Oferta por tempo limitado",
+      "badge": "Teste grátis de 30 dias",
       "title": "Pronto para melhorar seu jogo?",
-      "subtitle": "Junte-se a milhares de golfistas que usam o Copperline Golf para tomar melhores decisões no campo. Comece hoje e veja a diferença no seu jogo.",
+      "subtitle": "Tome melhores decisões no campo com o Copperline Golf. Comece hoje e veja como ele se encaixa no seu jogo.",
       "ctaPrimary": "Comece grátis",
       "ctaSecondary": "Ver preços",
       "mini1Title": "Com IA",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "Usamos IA de ponta para resolver problemas reais que os golfistas enfrentam no campo.",
         "passionTitle": "Paixão",
         "passionDesc": "Feito por golfistas, para golfistas. Amamos o jogo tanto quanto você."
-      },
-      "stats": {
-        "activeUsers": "Usuários ativos",
-        "shotsTracked": "Tacadas registradas",
-        "founded": "Fundada em",
-        "satisfaction": "Satisfação"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "Suas estatísticas ficam para sempre",
         "benefit4Title": "Reativação fácil",
         "benefit4Desc": "Volte em um clique na primavera",
-        "platforms": "Disponível em iOS e Android",
+        "platforms": "Disponível para iPhone e Apple Watch",
         "cancelAnytime": "Cancele quando quiser, sem perguntas"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "Cálculos precisos de elevação consideram tacadas em aclive e declive para recomendações de distância exatas.",
         "analyticsTitle": "Análise de desempenho",
         "analyticsDesc": "Estatísticas detalhadas e insights sobre seu jogo ajudam a identificar pontos fortes, fraquezas e áreas de melhoria.",
-        "coursesTitle": "Mais de 15.000 campos no banco de dados",
+        "coursesTitle": "Banco de dados de campos",
         "coursesDesc": "Acesse informações detalhadas, coordenadas GPS e layouts de buracos para milhares de campos no mundo todo."
-      },
-      "stats": {
-        "heading": "A confiança de golfistas no mundo todo",
-        "subheading": "Junte-se a milhares de jogadores que estão melhorando seu jogo com o Copperline Golf"
       },
       "advanced": {
         "heading": "Recursos avançados",
@@ -2179,7 +2157,7 @@
         "instantTitle": "Recomendações instantâneas",
         "instantDesc": "Receba sugestões de taco em milissegundos sem atrasar sua rodada.",
         "socialTitle": "Recursos sociais",
-        "socialDesc": "Compartilhe rodadas com amigos, compare estatísticas e compita em rankings.",
+        "socialDesc": "Compartilhe suas rodadas com amigos.",
         "handicapTitle": "Acompanhamento de handicap",
         "handicapDesc": "Monitore o progresso do seu handicap ao longo do tempo e veja como o Copperline Golf te ajuda a melhorar.",
         "insightsTitle": "Insights de melhoria",
@@ -2233,7 +2211,7 @@
         "gs1q": "Como crio meu perfil?",
         "gs1a": "Após se cadastrar, vá em Configurações do perfil e insira as distâncias dos seus tacos. O Copperline Golf usará essas informações para fornecer recomendações personalizadas. Você pode atualizar o perfil sempre que quiser.",
         "gs2q": "Qual a precisão das recomendações de taco?",
-        "gs2a": "O Copperline Golf usa algoritmos avançados que consideram suas distâncias de taco, clima em tempo real, mudanças de elevação e histórico de tacadas. A maioria dos usuários relata mais de 90% de precisão quando o perfil está bem calibrado.",
+        "gs2a": "O Copperline Golf usa algoritmos avançados que consideram suas distâncias de taco, clima em tempo real, mudanças de elevação e histórico de tacadas.",
         "gs3q": "Preciso de conexão com a internet?",
         "gs3a": "É preciso ter conexão para dados climáticos em tempo real e mapeamento por GPS. Porém, os dados do perfil e as recomendações básicas funcionam offline após o download.",
         "catUsing": "Usando o app",
@@ -2245,7 +2223,7 @@
         "u3a": "Após terminar uma rodada, toque no ícone de compartilhar no seu scorecard. Você pode compartilhar por mensagem, e-mail ou redes sociais com estatísticas detalhadas e mapa do campo.",
         "catBilling": "Conta e cobrança",
         "b1q": "O que está incluído na versão grátis?",
-        "b1a": "A versão grátis inclui recomendações básicas de tacos, rastreamento de tacadas e acesso ao GPS dos campos. Recursos premium como análise avançada, radar meteorológico e downloads ilimitados exigem uma assinatura Pro.",
+        "b1a": "O app é gratuito para baixar. As recomendações do caddie com IA, as visualizações de GPS, o caddie por voz e o histórico de rodadas exigem uma assinatura Copperline Pro, que começa com um teste grátis.",
         "b2q": "Como faço upgrade para o Pro?",
         "b2a": "Vá em Configurações > Assinatura e toque em \"Fazer upgrade para Pro\". Escolha entre cobrança mensal (US$ 9,99) ou anual (US$ 79,99). Você pode cancelar a qualquer momento nas configurações da conta.",
         "b3q": "Como cancelo minha assinatura?",
@@ -2270,12 +2248,6 @@
         "emailButton": "Suporte por e-mail"
       }
     },
-    "stats": {
-      "activeGolfers": "Golfistas ativos",
-      "shotsAnalyzed": "Tacadas analisadas",
-      "coursesMapped": "Campos mapeados",
-      "satisfactionRate": "Taxa de satisfação"
-    },
     "pricingCard": {
       "mostPopular": "Mais popular",
       "perYear": "/ano",
@@ -2291,11 +2263,10 @@
       "toggleAria": "Alternar entre cobrança mensal e anual"
     },
     "courseShowcase": {
-      "badge": "Mais de 15.000 campos mapeados",
+      "badge": "Campos no mundo todo",
       "heading": "Jogue nos melhores campos do mundo",
       "subheading": "Acesse informações detalhadas dos campos, coordenadas GPS e recomendações com IA para milhares de campos no mundo todo",
       "hoverCta": "Ver detalhes do campo",
-      "plays": "{count} partidas",
       "andMore": "E milhares de outros campos disponíveis no app",
       "exploreAll": "Explorar todos os campos",
       "locPebbleBeach": "Califórnia, EUA",
@@ -2303,41 +2274,11 @@
       "locAugusta": "Geórgia, EUA",
       "locRoyalMelbourne": "Austrália"
     },
-    "socialProof": {
-      "heading": "A confiança de milhares de golfistas",
-      "subheading": "Junte-se à comunidade de jogadores que transformaram seu jogo com o Copperline Golf",
-      "verified": "Usuário verificado",
-      "t1Quote": "O Copperline Golf me ajudou a tirar 5 tacadas no primeiro mês. As recomendações de taco acertam em cheio toda vez.",
-      "t1Role": "Golfista amador",
-      "t2Quote": "O melhor app de golfe que já usei, sem dúvida. As recomendações com IA são extremamente precisas e fáceis de usar.",
-      "t2Role": "Campeão de clube",
-      "t3Quote": "Mudou meu jogo completamente. Agora finalmente tenho a confiança para escolher o taco certo toda vez.",
-      "t3Role": "Profissional de golfe",
-      "badge1Label": "4,8 App Store",
-      "badge1Sublabel": "2.450 avaliações",
-      "badge2Label": "Mais de 50 mil downloads",
-      "badge2Sublabel": "Usuários ativos",
-      "badge3Label": "Destaque por",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "Privacidade primeiro",
-      "badge4Sublabel": "Dados protegidos",
-      "liveCounter": "Golfistas atualmente no campo:",
-      "prevAria": "Depoimento anterior",
-      "nextAria": "Próximo depoimento",
-      "dotAria": "Ir para o depoimento {n}"
-    },
-    "testimonials": {
-      "1": "O Copperline Golf mudou completamente como eu abordo o campo. As recomendações de taco são certeiras e eu reduzi meu handicap em 4 tacadas em apenas dois meses!",
-      "2": "Como iniciante, o Copperline Golf foi inestimável. É como ter um caddie profissional no bolso me ajudando a entender qual taco usar em cada situação.",
-      "3": "Os ajustes de vento e elevação são incrivelmente precisos. Ganhei muita confiança na escolha de taco, principalmente em campos desconhecidos.",
-      "4": "Adoro como o Copperline Golf aprende meus padrões de tacada. Quanto mais uso, melhores ficam as recomendações. É realmente personalizado para o meu jogo.",
-      "5": "A interface é tão limpa e fácil de usar, mesmo durante a rodada. Recomendações rápidas sem atrasar o jogo. Meu quarteto inteiro usa agora!",
-      "6": "O Copperline Golf me ajudou a entender minhas distâncias reais de taco vs. o que eu achava que eram. Mudou tudo no manejo do campo!"
-    },
     "modal": {
       "modalCommon": {
         "close": "Fechar",
-        "closeAria": "Fechar modal"
+        "closeAria": "Fechar modal",
+        "sampleData": "Dados de exemplo para ilustração"
       },
       "ai": {
         "title": "Seleção de taco com IA",
@@ -2463,7 +2404,7 @@
         "avgScore": "Pontuação média",
         "roundsSuffix": "{n} rodadas",
         "handicap": "Handicap",
-        "handicapSub": "USGA oficial",
+        "handicapSub": "Exemplo",
         "bestScore": "Melhor pontuação",
         "bestScoreSub": "Recorde pessoal",
         "improvement": "Evolução",
@@ -2502,12 +2443,8 @@
         "cta": "Ver relatório completo"
       },
       "courses": {
-        "title": "Mais de 15.000 campos no banco de dados",
+        "title": "Banco de dados de campos",
         "subtitle": "Acesse informações detalhadas dos campos no mundo todo",
-        "statTotal": "Campos totais",
-        "statCountries": "Países",
-        "statGPS": "Com GPS",
-        "statHoles": "Buracos rastreados",
         "searchPlaceholder": "Busque por nome do campo, cidade ou estado...",
         "featured": "⭐ Campos de campeonato em destaque",
         "par": "Par",
@@ -2522,23 +2459,10 @@
         "fLinks": "Estilo links",
         "fUSOpen": "Sede do U.S. Open",
         "fResort": "Resort",
-        "nearby": "📍 Campos perto de você",
-        "viewAll": "Ver todos",
-        "colName": "Nome do campo",
-        "colDistance": "Distância",
-        "colRating": "Avaliação",
-        "colHoles": "Buracos",
-        "colAction": "Ação",
-        "viewDetails": "Ver detalhes",
-        "miSuffix": "mi",
         "feat1Title": "Mapas GPS dos campos",
         "feat1Body": "Jardagens precisas para cada ponto do campo com imagens de satélite",
         "feat2Title": "Layouts dos buracos",
         "feat2Body": "Diagramas detalhados com obstáculos, greens e zonas de chegada",
-        "feat3Title": "Avaliações de usuários",
-        "feat3Body": "Avaliações reais de golfistas que jogaram no campo",
-        "growingLabel": "Em constante crescimento:",
-        "growingBody": "Nosso banco é atualizado diariamente com novos campos, coordenadas GPS precisas e avaliações. Não encontrou seu campo? Envie e adicionamos em até 48 horas!",
         "cta": "Ver todos os campos"
       }
     },

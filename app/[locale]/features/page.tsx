@@ -10,7 +10,6 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { FeatureCard, FeatureGrid } from '@/components/FeatureCard';
 import { CTASection } from '@/components/CTASection';
-import { StatsCounter, useDefaultStats } from '@/components/StatsCounter';
 import { AIClubSelectionModal } from '@/components/AIClubSelectionModal';
 import { ShotPatternsModal } from '@/components/ShotPatternsModal';
 import { WeatherModal } from '@/components/WeatherModal';
@@ -37,7 +36,6 @@ import { staggerContainer, staggerItem } from '@/lib/animations';
 
 export default function FeaturesPage() {
   const t = useTranslations('marketing.features');
-  const defaultStats = useDefaultStats();
   const [isAIModalOpen, setIsAIModalOpen] = useState(false);
   const [isShotPatternsModalOpen, setIsShotPatternsModalOpen] = useState(false);
   const [isWeatherModalOpen, setIsWeatherModalOpen] = useState(false);
@@ -140,22 +138,6 @@ export default function FeaturesPage() {
               <FeatureCard key={feature.title} {...feature} index={index} />
             ))}
           </FeatureGrid>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-background-light to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-text-primary mb-4">
-              {t('stats.heading')}
-            </h2>
-            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              {t('stats.subheading')}
-            </p>
-          </div>
-
-          <StatsCounter stats={useDefaultStats()} />
         </div>
       </section>
 

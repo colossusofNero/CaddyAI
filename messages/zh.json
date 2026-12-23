@@ -1891,11 +1891,6 @@
         "body": "体验我们的智能语音助手，帮您为每一杆选择完美的球杆。选择您的水平并描述您的击球，即可获得即时的个性化推荐。",
         "button": "启动 AI 助手"
       },
-      "stats": {
-        "titleStart": "深受",
-        "titleHighlight": "全球高尔夫球手信赖",
-        "subtitle": "加入数千名借助 Copperline Golf 提升比赛水平的玩家"
-      },
       "howItWorks": {
         "titleStart": "只需",
         "titleHighlight": "3 个简单步骤",
@@ -1905,11 +1900,6 @@
         "step2Desc": "在手机上打开 Copperline Golf，让它自动跟踪条件。",
         "step3Title": "更聪明地打球",
         "step3Desc": "每一杆都能即刻获得个性化的球杆推荐。"
-      },
-      "testimonials": {
-        "titleStart": "球手们",
-        "titleHighlight": "怎么说",
-        "subtitle": "来自改变了比赛方式的真实球手的反馈"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "通过 AI 实时球杆推荐，让每一杆都有价值",
       "ctaPrimary": "开始免费试用 →",
       "ctaSecondary": "试用演示",
-      "statGolfers": "加入超过 50,000 名球手",
-      "statShots": "分析了超过 200 万次击球",
       "scrollAria": "滚动至功能区",
       "screenshotAlt": "Copperline Golf 应用截图"
     },
     "ctaSection": {
-      "badge": "限时优惠",
+      "badge": "30 天免费试用",
       "title": "准备好提升您的水平了吗？",
-      "subtitle": "数千名球手使用 Copperline Golf 在球场上做出更明智的决定。立即开始，体验差别。",
+      "subtitle": "使用 Copperline Golf 在球场上做出更明智的决定。立即开始，看看它是否适合您的打法。",
       "ctaPrimary": "免费开始",
       "ctaSecondary": "查看价格",
       "mini1Title": "AI 驱动",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "利用前沿 AI 解决球手在球场上面临的真实问题。",
         "passionTitle": "热爱",
         "passionDesc": "由球手为球手打造。我们和您一样热爱这项运动。"
-      },
-      "stats": {
-        "activeUsers": "活跃用户",
-        "shotsTracked": "已记录击球",
-        "founded": "成立",
-        "satisfaction": "满意度"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "您的统计永久保留",
         "benefit4Title": "轻松重启",
         "benefit4Desc": "春天一键恢复",
-        "platforms": "可在 iOS 和 Android 上使用",
+        "platforms": "支持 iPhone 和 Apple Watch",
         "cancelAnytime": "随时取消，无需说明"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "精确的海拔计算帮助您考虑上坡和下坡击球，确保准确的距离推荐。",
         "analyticsTitle": "表现分析",
         "analyticsDesc": "关于您比赛的详细统计和洞察，帮助识别优势、劣势和改进领域。",
-        "coursesTitle": "15,000 多个球场数据库",
+        "coursesTitle": "球场数据库",
         "coursesDesc": "访问全球数千个球场的详细信息、GPS 坐标和洞布局。"
-      },
-      "stats": {
-        "heading": "深受全球高尔夫球手信赖",
-        "subheading": "加入数千名借助 Copperline Golf 提升比赛水平的玩家"
       },
       "advanced": {
         "heading": "高级功能",
@@ -2179,7 +2157,7 @@
         "instantTitle": "即时推荐",
         "instantDesc": "毫秒级获得球杆建议，不会拖慢您的比赛。",
         "socialTitle": "社交功能",
-        "socialDesc": "与朋友分享比赛、比较统计数据，并在排行榜上竞争。",
+        "socialDesc": "与朋友分享您的比赛。",
         "handicapTitle": "差点跟踪",
         "handicapDesc": "随时间监测您的差点进展，看看 Copperline Golf 如何帮助您进步。",
         "insightsTitle": "进步洞察",
@@ -2233,7 +2211,7 @@
         "gs1q": "如何创建我的资料？",
         "gs1a": "注册后，转到资料设置并输入您的球杆距离。Copperline Golf 将使用此信息提供个性化推荐。您可以随着比赛的进步随时更新您的资料。",
         "gs2q": "球杆推荐的准确性如何？",
-        "gs2a": "Copperline Golf 使用先进的算法，考虑您的球杆距离、实时天气条件、海拔变化和击球历史。大多数用户在资料正确校准的情况下报告超过 90% 的准确性。",
+        "gs2a": "Copperline Golf 使用先进的算法，考虑您的球杆距离、实时天气条件、海拔变化和击球历史。",
         "gs3q": "我需要网络连接吗？",
         "gs3a": "实时天气数据和 GPS 地图需要网络连接。但您的资料数据和基本球杆推荐在下载后可离线使用。",
         "catUsing": "使用应用",
@@ -2245,7 +2223,7 @@
         "u3a": "完成一轮比赛后，点击记分卡上的分享图标。您可以通过短信、电子邮件或社交媒体分享详细统计数据和球场地图。",
         "catBilling": "账户和账单",
         "b1q": "免费版本包含什么？",
-        "b1a": "免费版本包括基本球杆推荐、击球跟踪和球场 GPS 访问。高级分析、天气雷达和无限球场下载等高级功能需要 Pro 订阅。",
+        "b1a": "应用可免费下载。AI 球童推荐、GPS 显示、语音球童和比赛记录需要订阅 Copperline Pro，订阅从免费试用开始。",
         "b2q": "如何升级到 Pro？",
         "b2a": "转到设置 > 订阅并点击\"升级到 Pro\"。在月度（$9.99）或年度（$79.99）计费之间选择。您可以随时从账户设置中取消。",
         "b3q": "如何取消我的订阅？",
@@ -2270,12 +2248,6 @@
         "emailButton": "电子邮件支持"
       }
     },
-    "stats": {
-      "activeGolfers": "活跃球手",
-      "shotsAnalyzed": "已分析击球",
-      "coursesMapped": "已收录球场",
-      "satisfactionRate": "满意度"
-    },
     "pricingCard": {
       "mostPopular": "最受欢迎",
       "perYear": "/年",
@@ -2291,11 +2263,10 @@
       "toggleAria": "切换按月/按年计费"
     },
     "courseShowcase": {
-      "badge": "15,000+ 球场收录",
+      "badge": "全球球场",
       "heading": "畅玩世界顶尖球场",
       "subheading": "访问全球数千个球场的详细信息、GPS 坐标和 AI 推荐",
       "hoverCta": "查看球场详情",
-      "plays": "{count} 次",
       "andMore": "应用内还有数千个球场可用",
       "exploreAll": "探索所有球场",
       "locPebbleBeach": "美国加利福尼亚",
@@ -2303,41 +2274,11 @@
       "locAugusta": "美国乔治亚",
       "locRoyalMelbourne": "澳大利亚"
     },
-    "socialProof": {
-      "heading": "深受数千名球手信赖",
-      "subheading": "加入借助 Copperline Golf 改变比赛的玩家社区",
-      "verified": "已认证用户",
-      "t1Quote": "Copperline Golf 帮助我在第一个月就降低了 5 杆。球杆推荐每次都精准到位。",
-      "t1Role": "业余球手",
-      "t2Quote": "这是我用过最棒的高尔夫应用，毫无疑问。AI 推荐非常准确且易于使用。",
-      "t2Role": "俱乐部冠军",
-      "t3Quote": "彻底改变了我的比赛。我终于有信心每次都选对球杆。",
-      "t3Role": "职业球手",
-      "badge1Label": "App Store 4.8 分",
-      "badge1Sublabel": "2,450 条评价",
-      "badge2Label": "50K+ 下载量",
-      "badge2Sublabel": "活跃用户",
-      "badge3Label": "专题报道",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "隐私优先",
-      "badge4Sublabel": "数据受保护",
-      "liveCounter": "当前球场上的球手：",
-      "prevAria": "上一条推荐",
-      "nextAria": "下一条推荐",
-      "dotAria": "跳至推荐 {n}"
-    },
-    "testimonials": {
-      "1": "Copperline Golf 完全改变了我打球的方式。球杆推荐总能命中，我在两个月内差点降低了 4 杆！",
-      "2": "作为初学者，Copperline Golf 太有用了。就像口袋里有一位专业球童，帮我了解每种情况下该用哪根球杆。",
-      "3": "风和海拔调整非常精准。我在球杆选择上更有信心了，尤其在不熟悉的球场上。",
-      "4": "我喜欢 Copperline Golf 学习我击球模式的方式。我用得越多，推荐就越准。真正为我的比赛量身定制。",
-      "5": "界面非常简洁易用，即使在比赛中也是如此。快速推荐不会拖慢节奏。我们四人组现在都在用！",
-      "6": "Copperline Golf 让我了解了实际的球杆距离与我以为的距离之差。对场地管理来说是颠覆性的！"
-    },
     "modal": {
       "modalCommon": {
         "close": "关闭",
-        "closeAria": "关闭弹窗"
+        "closeAria": "关闭弹窗",
+        "sampleData": "示例数据，仅供说明"
       },
       "ai": {
         "title": "AI 选杆",
@@ -2463,7 +2404,7 @@
         "avgScore": "平均分数",
         "roundsSuffix": "{n} 轮",
         "handicap": "差点",
-        "handicapSub": "USGA 官方",
+        "handicapSub": "示例",
         "bestScore": "最佳分数",
         "bestScoreSub": "个人纪录",
         "improvement": "提升",
@@ -2502,12 +2443,8 @@
         "cta": "查看完整报告"
       },
       "courses": {
-        "title": "15,000+ 球场数据库",
+        "title": "球场数据库",
         "subtitle": "获取全球球场的详细信息",
-        "statTotal": "球场总数",
-        "statCountries": "国家/地区",
-        "statGPS": "GPS 已收录",
-        "statHoles": "已记录洞数",
         "searchPlaceholder": "按球场名称、城市或州搜索...",
         "featured": "⭐ 推荐冠军球场",
         "par": "标准杆",
@@ -2522,23 +2459,10 @@
         "fLinks": "林克斯风格",
         "fUSOpen": "美国公开赛主办场地",
         "fResort": "度假村",
-        "nearby": "📍 您附近的球场",
-        "viewAll": "查看全部",
-        "colName": "球场名称",
-        "colDistance": "距离",
-        "colRating": "评分",
-        "colHoles": "洞数",
-        "colAction": "操作",
-        "viewDetails": "查看详情",
-        "miSuffix": "英里",
         "feat1Title": "GPS 球场地图",
         "feat1Body": "带卫星影像的球场每个点位的精确码数",
         "feat2Title": "洞位布局",
         "feat2Body": "展示障碍、果岭和落球区的详细洞位图",
-        "feat3Title": "用户评价",
-        "feat3Body": "来自打过该球场的高尔夫球手的真实评分和评价",
-        "growingLabel": "持续扩展：",
-        "growingBody": "我们的数据库每天都会更新新增球场、精确的 GPS 坐标和社区评价。找不到您的球场？提交后我们将在 48 小时内添加！",
         "cta": "浏览所有球场"
       }
     },

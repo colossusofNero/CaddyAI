@@ -1,6 +1,6 @@
 'use client';
 
-import { X, Map, MapPin, Star, Search, Navigation, Flag } from 'lucide-react';
+import { X, Map, MapPin, Search, Flag } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { FEATURES } from '@/lib/featureFlags';
@@ -19,24 +19,10 @@ export function CoursesDatabaseModal({ isOpen, onClose }: CoursesDatabaseModalPr
   if (!isOpen) return null;
 
   const featuredCourses = [
-    { name: 'Pebble Beach Golf Links', location: 'Pebble Beach, CA', rating: 4.9, holes: 18, par: 72, distance: 6828, difficulty: t('difficulty'), image: '🏖️', features: [t('fOceanViews'), t('fGPSMapped'), t('fProTour')] },
-    { name: 'Augusta National Golf Club', location: 'Augusta, GA', rating: 5.0, holes: 18, par: 72, distance: 7475, difficulty: t('difficulty'), image: '🌺', features: [t('fMasters'), t('fGPSMapped'), t('fHistoric')] },
-    { name: 'St Andrews Links - Old Course', location: 'St Andrews, Scotland', rating: 4.9, holes: 18, par: 72, distance: 7297, difficulty: t('difficulty'), image: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', features: [t('fHistoric'), t('fGPSMapped'), t('fLinks')] },
-    { name: 'Pinehurst No. 2', location: 'Pinehurst, NC', rating: 4.8, holes: 18, par: 71, distance: 7588, difficulty: t('difficulty'), image: '🌲', features: [t('fUSOpen'), t('fGPSMapped'), t('fResort')] },
-  ];
-
-  const nearbyCourses = [
-    { name: 'Spyglass Hill Golf Course', distance: 2.1, rating: 4.7, holes: 18 },
-    { name: 'Spanish Bay Golf Links', distance: 3.5, rating: 4.6, holes: 18 },
-    { name: 'Poppy Hills Golf Course', distance: 4.2, rating: 4.5, holes: 18 },
-    { name: 'Bayonet & Black Horse', distance: 8.7, rating: 4.4, holes: 36 },
-  ];
-
-  const databaseStats = [
-    { label: t('statTotal'), value: '15,847', icon: Map },
-    { label: t('statCountries'), value: '127', icon: MapPin },
-    { label: t('statGPS'), value: '12,403', icon: Navigation },
-    { label: t('statHoles'), value: '287K+', icon: Flag },
+    { name: 'Pebble Beach Golf Links', location: 'Pebble Beach, CA', holes: 18, par: 72, distance: 6828, difficulty: t('difficulty'), image: '🏖️', features: [t('fOceanViews'), t('fGPSMapped'), t('fProTour')] },
+    { name: 'Augusta National Golf Club', location: 'Augusta, GA', holes: 18, par: 72, distance: 7475, difficulty: t('difficulty'), image: '🌺', features: [t('fMasters'), t('fGPSMapped'), t('fHistoric')] },
+    { name: 'St Andrews Links - Old Course', location: 'St Andrews, Scotland', holes: 18, par: 72, distance: 7297, difficulty: t('difficulty'), image: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', features: [t('fHistoric'), t('fGPSMapped'), t('fLinks')] },
+    { name: 'Pinehurst No. 2', location: 'Pinehurst, NC', holes: 18, par: 71, distance: 7588, difficulty: t('difficulty'), image: '🌲', features: [t('fUSOpen'), t('fGPSMapped'), t('fResort')] },
   ];
 
   return (
@@ -60,22 +46,6 @@ export function CoursesDatabaseModal({ isOpen, onClose }: CoursesDatabaseModalPr
             <h2 className="text-3xl font-bold text-gray-900">{t('title')}</h2>
             <p className="text-gray-600">{t('subtitle')}</p>
           </div>
-        </div>
-
-        {/* Database Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          {databaseStats.map((stat) => {
-            const Icon = stat.icon;
-            return (
-              <div key={stat.label} className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-5 border border-blue-200">
-                <div className="flex items-center justify-between mb-2">
-                  <Icon className="w-6 h-6 text-blue-600" />
-                </div>
-                <p className="text-3xl font-bold text-blue-900">{stat.value}</p>
-                <p className="text-xs text-blue-700 mt-1">{stat.label}</p>
-              </div>
-            );
-          })}
         </div>
 
         {/* Search Bar */}
@@ -106,11 +76,7 @@ export function CoursesDatabaseModal({ isOpen, onClose }: CoursesDatabaseModalPr
                       <MapPin className="w-4 h-4" />
                       <span>{course.location}</span>
                     </div>
-                    <div className="flex items-center gap-1 mb-2">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      <span className="font-bold text-gray-900">{course.rating}</span>
-                      <span className="text-xs text-gray-600 ml-1">({course.holes} holes)</span>
-                    </div>
+                    <p className="text-xs text-gray-600 mb-2">{course.holes} holes</p>
                   </div>
                 </div>
 
@@ -141,52 +107,8 @@ export function CoursesDatabaseModal({ isOpen, onClose }: CoursesDatabaseModalPr
           </div>
         </div>
 
-        {/* Nearby Courses */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-bold text-gray-900">{t('nearby')}</h3>
-            <button className="text-sm text-primary font-semibold hover:underline">{t('viewAll')}</button>
-          </div>
-          <div className="bg-gray-50 rounded-xl border border-gray-200 overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-gray-100">
-                <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700">{t('colName')}</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700">{t('colDistance')}</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700">{t('colRating')}</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700">{t('colHoles')}</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700">{t('colAction')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {nearbyCourses.map((course) => (
-                  <tr key={course.name} className="hover:bg-white transition-colors">
-                    <td className="px-4 py-3 font-medium text-gray-900">{course.name}</td>
-                    <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center gap-1 text-sm text-gray-700">
-                        <Navigation className="w-3 h-3" />
-                        {course.distance} {t('miSuffix')}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center gap-1 text-sm font-bold text-gray-900">
-                        <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                        {course.rating}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-center text-sm text-gray-700">{course.holes}</td>
-                    <td className="px-4 py-3 text-center">
-                      <button className="text-xs font-semibold text-primary hover:underline">{t('viewDetails')}</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-4 mb-6">
+        <div className="grid md:grid-cols-2 gap-4 mb-6">
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <Map className="w-8 h-8 text-green-600 mb-3" />
             <h4 className="font-bold text-green-900 mb-2">{t('feat1Title')}</h4>
@@ -198,19 +120,6 @@ export function CoursesDatabaseModal({ isOpen, onClose }: CoursesDatabaseModalPr
             <h4 className="font-bold text-purple-900 mb-2">{t('feat2Title')}</h4>
             <p className="text-sm text-purple-800">{t('feat2Body')}</p>
           </div>
-
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-5 border border-orange-200">
-            <Star className="w-8 h-8 text-orange-600 mb-3" />
-            <h4 className="font-bold text-orange-900 mb-2">{t('feat3Title')}</h4>
-            <p className="text-sm text-orange-800">{t('feat3Body')}</p>
-          </div>
-        </div>
-
-        {/* Info Box */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <p className="text-sm text-blue-900">
-            <strong className="font-semibold">{t('growingLabel')}</strong> {t('growingBody')}
-          </p>
         </div>
 
         {/* Actions */}

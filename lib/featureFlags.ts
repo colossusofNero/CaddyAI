@@ -16,6 +16,9 @@ export const FEATURES = {
   marketingDocs: false,
   marketingIntegrations: false,
 
+  // Google Play button. Turn on once the updated Android release is approved.
+  androidDownload: false,
+
   // Orphaned analytics page — functional but not surfaced. Hidden (404) until surfaced.
   quadAnalysis: false,
 

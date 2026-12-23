@@ -111,13 +111,8 @@
   "prefer_related_applications": false,
   "related_applications": [
     {
-      "platform": "play",
-      "url": "https://play.google.com/store/apps/details?id=com.copperlinegolf.app",
-      "id": "com.copperlinegolf.app"
-    },
-    {
       "platform": "itunes",
-      "url": "https://apps.apple.com/app/copperlinegolf/id123456789"
+      "url": "https://apps.apple.com/us/app/copperline-golf/id6753009987"
     }
   ]
 }

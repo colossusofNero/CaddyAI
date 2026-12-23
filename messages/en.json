@@ -1891,11 +1891,6 @@
         "body": "Experience our intelligent voice assistant that helps you choose the perfect club for any shot. Select your skill level and describe your shot to get instant, personalized recommendations.",
         "button": "Launch AI Assistant"
       },
-      "stats": {
-        "titleStart": "Trusted by Golfers",
-        "titleHighlight": "Worldwide",
-        "subtitle": "Join thousands of players who have improved their game with Copperline Golf"
-      },
       "howItWorks": {
         "titleStart": "Get Started in",
         "titleHighlight": "3 Easy Steps",
@@ -1905,11 +1900,6 @@
         "step2Desc": "Open Copperline Golf on your phone and let it track conditions automatically.",
         "step3Title": "Play Smarter",
         "step3Desc": "Receive instant, personalized club recommendations for every shot."
-      },
-      "testimonials": {
-        "titleStart": "What Golfers Are",
-        "titleHighlight": "Saying",
-        "subtitle": "Real feedback from golfers who have transformed their game"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "Make every shot count with real-time club recommendations powered by AI",
       "ctaPrimary": "Start Free Trial →",
       "ctaSecondary": "Try Demo",
-      "statGolfers": "Join 50,000+ golfers",
-      "statShots": "2M+ shots analyzed",
       "scrollAria": "Scroll to features",
       "screenshotAlt": "Copperline Golf app screenshot"
     },
     "ctaSection": {
-      "badge": "Limited Time Offer",
+      "badge": "30-Day Free Trial",
       "title": "Ready to Improve Your Game?",
-      "subtitle": "Join thousands of golfers using Copperline Golf to make better decisions on the course. Get started today and see the difference in your game.",
+      "subtitle": "Make better decisions on the course with Copperline Golf. Get started today and see how it fits your game.",
       "ctaPrimary": "Get Started Free",
       "ctaSecondary": "View Pricing",
       "mini1Title": "AI-Powered",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "Leveraging cutting-edge AI to solve real problems golfers face on the course.",
         "passionTitle": "Passion",
         "passionDesc": "Built by golfers, for golfers. We love the game as much as you do."
-      },
-      "stats": {
-        "activeUsers": "Active Users",
-        "shotsTracked": "Shots Tracked",
-        "founded": "Founded",
-        "satisfaction": "Satisfaction"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "Your stats stay forever",
         "benefit4Title": "Easy Reactivation",
         "benefit4Desc": "One-click restart in spring",
-        "platforms": "Available on iOS & Android",
+        "platforms": "Available on iPhone and Apple Watch",
         "cancelAnytime": "Cancel anytime, no questions asked"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "Precise elevation calculations help you account for uphill and downhill shots, ensuring accurate distance recommendations.",
         "analyticsTitle": "Performance Analytics",
         "analyticsDesc": "Detailed statistics and insights about your game help you identify strengths, weaknesses, and areas for improvement.",
-        "coursesTitle": "15,000+ Course Database",
+        "coursesTitle": "Course Database",
         "coursesDesc": "Access detailed course information, GPS coordinates, and hole layouts for thousands of courses worldwide."
-      },
-      "stats": {
-        "heading": "Trusted by Golfers Worldwide",
-        "subheading": "Join thousands of players improving their game with Copperline Golf"
       },
       "advanced": {
         "heading": "Advanced Capabilities",
@@ -2179,7 +2157,7 @@
         "instantTitle": "Instant Recommendations",
         "instantDesc": "Get club suggestions in milliseconds without slowing down your round.",
         "socialTitle": "Social Features",
-        "socialDesc": "Share rounds with friends, compare stats, and compete on leaderboards.",
+        "socialDesc": "Share your rounds with friends.",
         "handicapTitle": "Handicap Tracking",
         "handicapDesc": "Monitor your handicap progress over time and see how Copperline Golf helps you improve.",
         "insightsTitle": "Improvement Insights",
@@ -2233,7 +2211,7 @@
         "gs1q": "How do I create my profile?",
         "gs1a": "After signing up, go to Profile Settings and enter your club distances. Copperline Golf will use this information to provide personalized recommendations. You can update your profile anytime as your game improves.",
         "gs2q": "How accurate are the club recommendations?",
-        "gs2a": "Copperline Golf uses advanced algorithms that consider your club distances, real-time weather conditions, elevation changes, and shot history. Most users report 90%+ accuracy when their profile is properly calibrated.",
+        "gs2a": "Copperline Golf uses advanced algorithms that consider your club distances, real-time weather conditions, elevation changes, and shot history.",
         "gs3q": "Do I need an internet connection?",
         "gs3a": "An internet connection is required for real-time weather data and GPS mapping. However, your profile data and basic club recommendations work offline once downloaded.",
         "catUsing": "Using the App",
@@ -2245,7 +2223,7 @@
         "u3a": "After completing a round, tap the share icon on your scorecard. You can share via text, email, or social media with detailed statistics and a course map.",
         "catBilling": "Account & Billing",
         "b1q": "What is included in the free version?",
-        "b1a": "The free version includes basic club recommendations, shot tracking, and access to course GPS. Premium features like advanced analytics, weather radar, and unlimited course downloads require a Pro subscription.",
+        "b1a": "The app is free to download. AI caddie recommendations, GPS overlays, the voice caddie, and round history need a Copperline Pro subscription, which starts with a free trial.",
         "b2q": "How do I upgrade to Pro?",
         "b2a": "Go to Settings > Subscription and tap \"Upgrade to Pro\". Choose between monthly ($9.99) or annual ($79.99) billing. You can cancel anytime from your account settings.",
         "b3q": "How do I cancel my subscription?",
@@ -2270,12 +2248,6 @@
         "emailButton": "Email Support"
       }
     },
-    "stats": {
-      "activeGolfers": "Active Golfers",
-      "shotsAnalyzed": "Shots Analyzed",
-      "coursesMapped": "Courses Mapped",
-      "satisfactionRate": "Satisfaction Rate"
-    },
     "pricingCard": {
       "mostPopular": "Most Popular",
       "perYear": "/year",
@@ -2291,11 +2263,10 @@
       "toggleAria": "Toggle between monthly and annual billing"
     },
     "courseShowcase": {
-      "badge": "15,000+ Courses Mapped",
+      "badge": "Courses Worldwide",
       "heading": "Play the World's Best Courses",
       "subheading": "Access detailed course information, GPS coordinates, and AI-powered recommendations for thousands of courses worldwide",
       "hoverCta": "View Course Details",
-      "plays": "{count} plays",
       "andMore": "And thousands more courses available in the app",
       "exploreAll": "Explore all courses",
       "locPebbleBeach": "California, USA",
@@ -2303,41 +2274,11 @@
       "locAugusta": "Georgia, USA",
       "locRoyalMelbourne": "Australia"
     },
-    "socialProof": {
-      "heading": "Trusted by Thousands of Golfers",
-      "subheading": "Join the community of players who have transformed their game with Copperline Golf",
-      "verified": "Verified User",
-      "t1Quote": "Copperline Golf helped me drop 5 strokes in my first month. The club recommendations are spot-on every time.",
-      "t1Role": "Amateur Golfer",
-      "t2Quote": "Best golf app I've used hands down. The AI recommendations are incredibly accurate and easy to use.",
-      "t2Role": "Club Champion",
-      "t3Quote": "This changed my game completely. I finally have the confidence to make the right club choice every time.",
-      "t3Role": "Golf Pro",
-      "badge1Label": "4.8 App Store",
-      "badge1Sublabel": "2,450 reviews",
-      "badge2Label": "50K+ Downloads",
-      "badge2Sublabel": "Active users",
-      "badge3Label": "Featured by",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "Privacy First",
-      "badge4Sublabel": "Data protected",
-      "liveCounter": "Golfers currently on the course:",
-      "prevAria": "Previous testimonial",
-      "nextAria": "Next testimonial",
-      "dotAria": "Go to testimonial {n}"
-    },
-    "testimonials": {
-      "1": "Copperline Golf has completely changed how I approach the course. The club recommendations are spot-on, and I've lowered my handicap by 4 strokes in just two months!",
-      "2": "As a beginner, Copperline Golf has been invaluable. It's like having a professional caddy in my pocket, helping me understand which club to use for every situation.",
-      "3": "The wind and elevation adjustments are incredibly accurate. I've gained so much confidence in my club selection, especially on unfamiliar courses.",
-      "4": "I love how Copperline Golf learns my shot patterns. The more I use it, the better the recommendations get. It's truly personalized to my game.",
-      "5": "The interface is so clean and easy to use, even during a round. Quick recommendations without slowing down play. My foursome all uses it now!",
-      "6": "Copperline Golf helped me understand my actual club distances vs. what I thought they were. Game changer for course management!"
-    },
     "modal": {
       "modalCommon": {
         "close": "Close",
-        "closeAria": "Close modal"
+        "closeAria": "Close modal",
+        "sampleData": "Sample data for illustration"
       },
       "ai": {
         "title": "AI Powered Club Selection",
@@ -2463,7 +2404,7 @@
         "avgScore": "Avg Score",
         "roundsSuffix": "{n} rounds",
         "handicap": "Handicap",
-        "handicapSub": "Official USGA",
+        "handicapSub": "Sample",
         "bestScore": "Best Score",
         "bestScoreSub": "Personal record",
         "improvement": "Improvement",
@@ -2502,12 +2443,8 @@
         "cta": "View Full Report"
       },
       "courses": {
-        "title": "15,000+ Course Database",
+        "title": "Course Database",
         "subtitle": "Access detailed information for courses worldwide",
-        "statTotal": "Total Courses",
-        "statCountries": "Countries",
-        "statGPS": "GPS Mapped",
-        "statHoles": "Holes Tracked",
         "searchPlaceholder": "Search by course name, city, or state...",
         "featured": "⭐ Featured Championship Courses",
         "par": "Par",
@@ -2522,23 +2459,10 @@
         "fLinks": "Links Style",
         "fUSOpen": "U.S. Open Venue",
         "fResort": "Resort",
-        "nearby": "📍 Courses Near You",
-        "viewAll": "View All",
-        "colName": "Course Name",
-        "colDistance": "Distance",
-        "colRating": "Rating",
-        "colHoles": "Holes",
-        "colAction": "Action",
-        "viewDetails": "View Details",
-        "miSuffix": "mi",
         "feat1Title": "GPS Course Maps",
         "feat1Body": "Precise yardages to every point on the course with satellite imagery",
         "feat2Title": "Hole Layouts",
         "feat2Body": "Detailed hole diagrams showing hazards, greens, and landing zones",
-        "feat3Title": "User Reviews",
-        "feat3Body": "Real ratings and reviews from golfers who've played the course",
-        "growingLabel": "Constantly Growing:",
-        "growingBody": "Our database is updated daily with new courses, accurate GPS coordinates, and community reviews. Can't find your course? Submit it and we'll add it within 48 hours!",
         "cta": "Browse All Courses"
       }
     },

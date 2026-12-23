@@ -28,7 +28,7 @@ export const viewport = {
 export const metadata: Metadata = {
   ...generatePageMetadata({
     title: "Your AI Golf Caddy",
-    description: "Get smart club recommendations powered by AI. Join 50,000+ golfers improving their game with real-time distance tracking, course mapping, and intelligent shot analysis.",
+    description: "Get smart club recommendations powered by AI, with real-time distance tracking, course mapping, and intelligent shot analysis.",
     keywords: [
       'golf caddy app',
       'AI golf assistant',

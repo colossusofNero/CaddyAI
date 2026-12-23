@@ -7,7 +7,6 @@
 
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { StatsCounter } from '@/components/StatsCounter';
 import { CTASection } from '@/components/CTASection';
 import { motion } from 'framer-motion';
 import { Target, Users, Zap, Heart } from 'lucide-react';
@@ -115,20 +114,6 @@ export default function AboutPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-background to-background-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StatsCounter
-            stats={[
-              { value: 50000, label: 'Active Users', suffix: '+' },
-              { value: 2000000, label: 'Shots Tracked', suffix: '+' },
-              { value: 2020, label: 'Founded' },
-              { value: 98, label: 'Satisfaction', suffix: '%' },
-            ]}
-          />
         </div>
       </section>
 

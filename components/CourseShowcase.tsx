@@ -7,7 +7,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { MapPin, Star, TrendingUp } from 'lucide-react';
+import { MapPin, TrendingUp } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
@@ -15,10 +15,10 @@ export function CourseShowcase() {
   const t = useTranslations('marketing.courseShowcase');
 
   const featuredCourses = [
-    { name: 'Pebble Beach', location: t('locPebbleBeach'), image: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=800&auto=format&fit=crop', rating: 4.9, plays: '15.2K' },
-    { name: 'St Andrews Links', location: t('locStAndrews'), image: 'https://images.unsplash.com/photo-1592919505780-303950717480?q=80&w=800&auto=format&fit=crop', rating: 4.8, plays: '12.8K' },
-    { name: 'Augusta National', location: t('locAugusta'), image: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?q=80&w=800&auto=format&fit=crop', rating: 5.0, plays: '8.5K' },
-    { name: 'Royal Melbourne', location: t('locRoyalMelbourne'), image: 'https://images.unsplash.com/photo-1593111774240-d529f12cb0ee?q=80&w=800&auto=format&fit=crop', rating: 4.7, plays: '9.3K' },
+    { name: 'Pebble Beach', location: t('locPebbleBeach'), image: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=800&auto=format&fit=crop' },
+    { name: 'St Andrews Links', location: t('locStAndrews'), image: 'https://images.unsplash.com/photo-1592919505780-303950717480?q=80&w=800&auto=format&fit=crop' },
+    { name: 'Augusta National', location: t('locAugusta'), image: 'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?q=80&w=800&auto=format&fit=crop' },
+    { name: 'Royal Melbourne', location: t('locRoyalMelbourne'), image: 'https://images.unsplash.com/photo-1593111774240-d529f12cb0ee?q=80&w=800&auto=format&fit=crop' },
   ];
   return (
     <section className="py-20 lg:py-32 bg-gradient-to-b from-background via-background-light to-background">
@@ -82,14 +82,6 @@ export function CourseShowcase() {
                 />
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-
-                {/* Rating Badge */}
-                <div className="absolute top-4 right-4 flex items-center gap-1 px-3 py-1.5 bg-white/95 backdrop-blur-sm rounded-full shadow-lg">
-                  <Star className="w-4 h-4 text-gold fill-gold" />
-                  <span className="text-sm font-bold text-text-primary">
-                    {course.rating}
-                  </span>
-                </div>
               </div>
 
               {/* Course Info */}
@@ -101,10 +93,6 @@ export function CourseShowcase() {
                   <div className="flex items-center gap-1.5 text-white/90">
                     <MapPin className="w-4 h-4" />
                     <span>{course.location}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-white/90">
-                    <TrendingUp className="w-4 h-4" />
-                    <span>{t('plays', { count: course.plays })}</span>
                   </div>
                 </div>
               </div>

@@ -1891,11 +1891,6 @@
         "body": "Erleben Sie unseren intelligenten Sprachassistenten, der Ihnen hilft, den perfekten Schläger für jeden Schlag zu wählen. Wählen Sie Ihr Niveau und beschreiben Sie Ihren Schlag — sofortige, personalisierte Empfehlungen.",
         "button": "KI-Assistent starten"
       },
-      "stats": {
-        "titleStart": "Golfer vertrauen uns",
-        "titleHighlight": "weltweit",
-        "subtitle": "Schließen Sie sich tausenden Spielern an, die ihr Spiel mit Copperline Golf verbessert haben"
-      },
       "howItWorks": {
         "titleStart": "In",
         "titleHighlight": "3 einfachen Schritten loslegen",
@@ -1905,11 +1900,6 @@
         "step2Desc": "Öffnen Sie Copperline Golf auf Ihrem Handy und lassen Sie es die Bedingungen automatisch verfolgen.",
         "step3Title": "Smarter spielen",
         "step3Desc": "Erhalten Sie sofort personalisierte Schlägerempfehlungen für jeden Schlag."
-      },
-      "testimonials": {
-        "titleStart": "Was Golfer",
-        "titleHighlight": "sagen",
-        "subtitle": "Echtes Feedback von Golfern, die ihr Spiel verändert haben"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "Holen Sie das Beste aus jedem Schlag heraus — mit KI-gestützten Schläger-Empfehlungen in Echtzeit",
       "ctaPrimary": "Kostenlos testen →",
       "ctaSecondary": "Demo testen",
-      "statGolfers": "Über 50.000 Golfer dabei",
-      "statShots": "Über 2 Mio. Schläge analysiert",
       "scrollAria": "Zu den Funktionen scrollen",
       "screenshotAlt": "Screenshot der Copperline-Golf-App"
     },
     "ctaSection": {
-      "badge": "Zeitlich begrenztes Angebot",
+      "badge": "30 Tage kostenlos testen",
       "title": "Bereit, Ihr Spiel zu verbessern?",
-      "subtitle": "Schließen Sie sich tausenden Golfern an, die Copperline Golf nutzen, um bessere Entscheidungen auf dem Platz zu treffen. Heute starten und den Unterschied spüren.",
+      "subtitle": "Treffen Sie mit Copperline Golf bessere Entscheidungen auf dem Platz. Starten Sie heute und sehen Sie, wie es zu Ihrem Spiel passt.",
       "ctaPrimary": "Kostenlos starten",
       "ctaSecondary": "Preise ansehen",
       "mini1Title": "KI-gestützt",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "Modernste KI, um echte Probleme zu lösen, die Golfer auf dem Platz haben.",
         "passionTitle": "Leidenschaft",
         "passionDesc": "Von Golfern für Golfer entwickelt. Wir lieben das Spiel genauso wie Sie."
-      },
-      "stats": {
-        "activeUsers": "Aktive Nutzer",
-        "shotsTracked": "Erfasste Schläge",
-        "founded": "Gegründet",
-        "satisfaction": "Zufriedenheit"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "Ihre Statistiken bleiben für immer",
         "benefit4Title": "Einfache Reaktivierung",
         "benefit4Desc": "Mit einem Klick im Frühjahr starten",
-        "platforms": "Verfügbar für iOS & Android",
+        "platforms": "Verfügbar für iPhone und Apple Watch",
         "cancelAnytime": "Jederzeit kündbar, ohne Wenn und Aber"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "Präzise Höhenberechnungen berücksichtigen Berg- und Tal-Schläge für genaue Distanz-Empfehlungen.",
         "analyticsTitle": "Leistungsanalysen",
         "analyticsDesc": "Detaillierte Statistiken und Einblicke helfen, Stärken, Schwächen und Verbesserungspotenziale zu erkennen.",
-        "coursesTitle": "Über 15.000 Plätze",
+        "coursesTitle": "Platzdatenbank",
         "coursesDesc": "Detaillierte Platzinfos, GPS-Koordinaten und Loch-Layouts für tausende Plätze weltweit."
-      },
-      "stats": {
-        "heading": "Weltweit von Golfern vertraut",
-        "subheading": "Schließen Sie sich tausenden Spielern an, die ihr Spiel mit Copperline Golf verbessern"
       },
       "advanced": {
         "heading": "Erweiterte Funktionen",
@@ -2179,7 +2157,7 @@
         "instantTitle": "Sofort-Empfehlungen",
         "instantDesc": "Schläger-Vorschläge in Millisekunden, ohne Ihre Runde zu verlangsamen.",
         "socialTitle": "Soziale Funktionen",
-        "socialDesc": "Teilen Sie Runden mit Freunden, vergleichen Sie Statistiken und treten Sie in Bestenlisten gegeneinander an.",
+        "socialDesc": "Teilen Sie Ihre Runden mit Freunden.",
         "handicapTitle": "Handicap-Tracking",
         "handicapDesc": "Verfolgen Sie Ihre Handicap-Entwicklung und sehen Sie, wie Copperline Golf Sie verbessert.",
         "insightsTitle": "Verbesserungs-Einblicke",
@@ -2233,7 +2211,7 @@
         "gs1q": "Wie erstelle ich mein Profil?",
         "gs1a": "Nach der Registrierung gehen Sie zu den Profileinstellungen und tragen Ihre Schlägerdistanzen ein. Copperline Golf nutzt diese Informationen für personalisierte Empfehlungen. Sie können Ihr Profil jederzeit aktualisieren.",
         "gs2q": "Wie genau sind die Schläger-Empfehlungen?",
-        "gs2a": "Copperline Golf nutzt fortgeschrittene Algorithmen, die Schlägerdistanzen, Echtzeit-Wetter, Höhenunterschiede und Schlag-Historie berücksichtigen. Die meisten Nutzer berichten über 90% Genauigkeit bei gut kalibriertem Profil.",
+        "gs2a": "Copperline Golf nutzt fortgeschrittene Algorithmen, die Schlägerdistanzen, Echtzeit-Wetter, Höhenunterschiede und Schlag-Historie berücksichtigen.",
         "gs3q": "Brauche ich eine Internetverbindung?",
         "gs3a": "Eine Internetverbindung wird für Echtzeit-Wetter und GPS-Kartierung benötigt. Profil und grundlegende Empfehlungen funktionieren nach dem Download jedoch auch offline.",
         "catUsing": "App-Nutzung",
@@ -2245,7 +2223,7 @@
         "u3a": "Nach einer Runde tippen Sie auf das Teilen-Symbol auf Ihrer Scorekarte. Sie können per Nachricht, E-Mail oder Social Media mit detaillierten Statistiken und Platz-Karte teilen.",
         "catBilling": "Konto & Abrechnung",
         "b1q": "Was ist in der kostenlosen Version enthalten?",
-        "b1a": "Die kostenlose Version umfasst grundlegende Schläger-Empfehlungen, Schlag-Tracking und GPS-Zugriff. Premium-Funktionen wie erweiterte Analysen, Wetter-Radar und unbegrenzte Platzdownloads erfordern ein Pro-Abo.",
+        "b1a": "Der Download der App ist kostenlos. Empfehlungen des KI-Caddies, GPS-Ansichten, der Sprach-Caddie und der Rundenverlauf erfordern ein Copperline-Pro-Abo, das mit einer kostenlosen Testphase beginnt.",
         "b2q": "Wie wechsele ich zu Pro?",
         "b2a": "Gehen Sie zu Einstellungen > Abo und tippen Sie auf \"Auf Pro upgraden\". Wählen Sie zwischen monatlich ($9,99) oder jährlich ($79,99). Sie können jederzeit aus den Kontoeinstellungen kündigen.",
         "b3q": "Wie kündige ich mein Abo?",
@@ -2270,12 +2248,6 @@
         "emailButton": "E-Mail-Support"
       }
     },
-    "stats": {
-      "activeGolfers": "Aktive Golfer",
-      "shotsAnalyzed": "Analysierte Schläge",
-      "coursesMapped": "Erfasste Plätze",
-      "satisfactionRate": "Zufriedenheit"
-    },
     "pricingCard": {
       "mostPopular": "Beliebteste Wahl",
       "perYear": "/Jahr",
@@ -2291,11 +2263,10 @@
       "toggleAria": "Zwischen monatlicher und jährlicher Abrechnung wechseln"
     },
     "courseShowcase": {
-      "badge": "Über 15.000 Plätze erfasst",
+      "badge": "Plätze weltweit",
       "heading": "Spielen Sie die besten Plätze der Welt",
       "subheading": "Greifen Sie auf detaillierte Platzinfos, GPS-Koordinaten und KI-gestützte Empfehlungen für tausende Plätze weltweit zu",
       "hoverCta": "Platz-Details ansehen",
-      "plays": "{count} Runden",
       "andMore": "Und tausende weitere Plätze in der App",
       "exploreAll": "Alle Plätze entdecken",
       "locPebbleBeach": "Kalifornien, USA",
@@ -2303,41 +2274,11 @@
       "locAugusta": "Georgia, USA",
       "locRoyalMelbourne": "Australien"
     },
-    "socialProof": {
-      "heading": "Tausende Golfer vertrauen uns",
-      "subheading": "Schließen Sie sich der Community von Spielern an, die ihr Spiel mit Copperline Golf verändert haben",
-      "verified": "Verifizierter Nutzer",
-      "t1Quote": "Copperline Golf hat mir geholfen, im ersten Monat 5 Schläge weniger zu spielen. Die Schläger-Empfehlungen sitzen jedes Mal.",
-      "t1Role": "Amateur-Golfer",
-      "t2Quote": "Die beste Golf-App, die ich je benutzt habe. Die KI-Empfehlungen sind unglaublich präzise und einfach zu bedienen.",
-      "t2Role": "Clubmeister",
-      "t3Quote": "Das hat mein Spiel komplett verändert. Endlich habe ich das Vertrauen, jedes Mal den richtigen Schläger zu wählen.",
-      "t3Role": "Golf-Profi",
-      "badge1Label": "4,8 App Store",
-      "badge1Sublabel": "2.450 Bewertungen",
-      "badge2Label": "Über 50K Downloads",
-      "badge2Sublabel": "Aktive Nutzer",
-      "badge3Label": "Empfohlen von",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "Datenschutz zuerst",
-      "badge4Sublabel": "Daten geschützt",
-      "liveCounter": "Golfer aktuell auf dem Platz:",
-      "prevAria": "Vorheriges Testimonial",
-      "nextAria": "Nächstes Testimonial",
-      "dotAria": "Zum Testimonial {n}"
-    },
-    "testimonials": {
-      "1": "Copperline Golf hat verändert, wie ich an einen Platz herangehe. Die Schläger-Empfehlungen sitzen — und ich habe mein Handicap in zwei Monaten um 4 Schläge gesenkt!",
-      "2": "Als Anfänger war Copperline Golf unbezahlbar. Wie ein Profi-Caddie in der Hosentasche, der einem für jede Situation den richtigen Schläger zeigt.",
-      "3": "Die Wind- und Höhenkorrekturen sind unglaublich präzise. Ich habe enormes Vertrauen in meine Schlägerwahl gewonnen, besonders auf unbekannten Plätzen.",
-      "4": "Ich liebe es, wie Copperline Golf meine Schlagmuster lernt. Je mehr ich es nutze, desto besser die Empfehlungen. Wirklich auf mein Spiel zugeschnitten.",
-      "5": "Die Oberfläche ist so übersichtlich und einfach zu nutzen, sogar während der Runde. Schnelle Empfehlungen ohne das Spiel zu verlangsamen. Mein ganzer Flight nutzt es jetzt!",
-      "6": "Copperline Golf hat mir gezeigt, wie weit ich wirklich schlage — vs. dem, was ich dachte. Game-Changer fürs Course-Management!"
-    },
     "modal": {
       "modalCommon": {
         "close": "Schließen",
-        "closeAria": "Modal schließen"
+        "closeAria": "Modal schließen",
+        "sampleData": "Beispieldaten zur Veranschaulichung"
       },
       "ai": {
         "title": "KI-gestützte Schlägerwahl",
@@ -2463,7 +2404,7 @@
         "avgScore": "Ø Score",
         "roundsSuffix": "{n} Runden",
         "handicap": "Handicap",
-        "handicapSub": "Offiziell USGA",
+        "handicapSub": "Beispiel",
         "bestScore": "Bester Score",
         "bestScoreSub": "Persönlicher Rekord",
         "improvement": "Verbesserung",
@@ -2502,12 +2443,8 @@
         "cta": "Vollständigen Bericht ansehen"
       },
       "courses": {
-        "title": "15.000+ Plätze in der Datenbank",
+        "title": "Platzdatenbank",
         "subtitle": "Detaillierte Informationen zu Plätzen weltweit",
-        "statTotal": "Plätze insgesamt",
-        "statCountries": "Länder",
-        "statGPS": "GPS-erfasst",
-        "statHoles": "Erfasste Löcher",
         "searchPlaceholder": "Nach Platzname, Ort oder Region suchen...",
         "featured": "⭐ Ausgewählte Championship-Plätze",
         "par": "Par",
@@ -2522,23 +2459,10 @@
         "fLinks": "Links-Stil",
         "fUSOpen": "U.S.-Open-Austragungsort",
         "fResort": "Resort",
-        "nearby": "📍 Plätze in Ihrer Nähe",
-        "viewAll": "Alle ansehen",
-        "colName": "Platzname",
-        "colDistance": "Entfernung",
-        "colRating": "Bewertung",
-        "colHoles": "Löcher",
-        "colAction": "Aktion",
-        "viewDetails": "Details ansehen",
-        "miSuffix": "mi",
         "feat1Title": "GPS-Platzkarten",
         "feat1Body": "Präzise Distanzen zu jedem Punkt mit Satellitenbildern",
         "feat2Title": "Loch-Layouts",
         "feat2Body": "Detaillierte Loch-Diagramme mit Hindernissen, Grüns und Landezonen",
-        "feat3Title": "Nutzerbewertungen",
-        "feat3Body": "Echte Bewertungen von Golfern, die den Platz gespielt haben",
-        "growingLabel": "Ständig wachsend:",
-        "growingBody": "Unsere Datenbank wird täglich um neue Plätze, präzise GPS-Daten und Community-Bewertungen erweitert. Platz fehlt? Reichen Sie ihn ein — wir fügen ihn binnen 48 Stunden hinzu.",
         "cta": "Alle Plätze durchsuchen"
       }
     },

@@ -9,11 +9,8 @@ import { useState } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
 import { FeatureCard, FeatureGrid } from '@/components/redesign/FeatureCard';
-import { TestimonialSlider } from '@/components/TestimonialSlider';
-import { StatsCounter, useDefaultStats } from '@/components/StatsCounter';
 import { CTASection } from '@/components/CTASection';
 import { Footer } from '@/components/Footer';
-import { SocialProofSection } from '@/components/redesign/SocialProofSection';
 import { CourseShowcase } from '@/components/CourseShowcase';
 import { AIClubSelectionModal } from '@/components/AIClubSelectionModal';
 import { motion } from 'framer-motion';
@@ -62,9 +59,6 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <Hero />
-
-      {/* Social Proof Section - REDESIGNED */}
-      <SocialProofSection />
 
       {/* Features Section - REDESIGNED */}
       <section id="features" className="py-20 lg:py-32 bg-white">
@@ -131,33 +125,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-b from-background via-background-light to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 lg:mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl lg:text-5xl font-bold text-text-primary mb-4"
-            >
-              Trusted by Golfers <span className="text-primary">Worldwide</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-lg lg:text-xl text-text-secondary max-w-3xl mx-auto"
-            >
-              Join thousands of players who have improved their game with Copperline Golf
-            </motion.p>
-          </div>
-
-          <StatsCounter stats={useDefaultStats()} />
-        </div>
-      </section>
-
       {/* How It Works Section */}
       <section id="how-it-works" className="py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -214,33 +181,6 @@ export default function LandingPage() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-b from-background-light to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 lg:mb-16">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl lg:text-5xl font-bold text-text-primary mb-4"
-            >
-              What Golfers Are <span className="text-primary">Saying</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-lg lg:text-xl text-text-secondary max-w-3xl mx-auto"
-            >
-              Real feedback from golfers who have transformed their game
-            </motion.p>
-          </div>
-
-          <TestimonialSlider />
         </div>
       </section>
 

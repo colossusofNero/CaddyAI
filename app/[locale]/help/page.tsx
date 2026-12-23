@@ -74,7 +74,8 @@ export default function HelpPage() {
     { icon: Mail, title: t('support.emailTitle'), description: t('support.emailDesc'), action: t('support.emailAction') },
     { icon: BookOpen, title: t('support.docsTitle'), description: t('support.docsDesc'), action: t('support.docsAction') },
     { icon: Video, title: t('support.videoTitle'), description: t('support.videoDesc'), action: t('support.videoAction') },
-  ];
+    // Live chat, docs and videos aren't live yet, so show only email until they are.
+  ].filter((option) => FEATURES.helpSupportActions || option.icon === Mail);
 
   const filteredFAQs = faqs.map((category) => ({
     ...category,
@@ -140,7 +141,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className={FEATURES.helpSupportActions ? 'grid md:grid-cols-2 lg:grid-cols-4 gap-6' : 'max-w-sm mx-auto'}>
             {supportOptions.map((option, index) => {
               const Icon = option.icon;
               return (

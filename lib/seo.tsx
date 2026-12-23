@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 export const siteConfig = {
   name: 'Copperline Golf',
   title: 'Copperline Golf - Your AI Golf Caddy',
-  description: 'Get smart club recommendations powered by AI. Join 50,000+ golfers improving their game with real-time distance tracking, course mapping, and intelligent shot analysis.',
+  description: 'Get smart club recommendations powered by AI, with real-time distance tracking, course mapping, and intelligent shot analysis.',
   url: 'https://copperlinegolf.com',
   ogImage: '/og-image.jpg',
   twitterImage: '/twitter-image.jpg',
@@ -134,7 +134,7 @@ export function generateMobileAppSchema() {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
     name: 'Copperline Golf',
-    operatingSystem: 'iOS, Android',
+    operatingSystem: 'iOS, watchOS',
     applicationCategory: 'SportsApplication',
     description: siteConfig.description,
     url: siteConfig.url,
@@ -142,13 +142,6 @@ export function generateMobileAppSchema() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '2450',
-      bestRating: '5',
-      worstRating: '1',
     },
     screenshot: `${siteConfig.url}/screenshots/app-preview.jpg`,
   };

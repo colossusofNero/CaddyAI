@@ -1891,11 +1891,6 @@
         "body": "音声インテリジェントアシスタントで、どんなショットにも最適なクラブを選択。スキルレベルを選び、ショットを説明するだけで即座にパーソナライズされたレコメンデーションが得られます。",
         "button": "AIアシスタントを起動"
       },
-      "stats": {
-        "titleStart": "世界中のゴルファーに",
-        "titleHighlight": "信頼されています",
-        "subtitle": "Copperline Golfでゲームを向上させた数千人のプレーヤーに加わりませんか"
-      },
       "howItWorks": {
         "titleStart": "簡単",
         "titleHighlight": "3ステップで開始",
@@ -1905,11 +1900,6 @@
         "step2Desc": "スマートフォンでCopperline Golfを開き、自動でコンディションを記録します。",
         "step3Title": "スマートにプレー",
         "step3Desc": "すべてのショットに即座にパーソナライズされたクラブ推奨を受け取れます。"
-      },
-      "testimonials": {
-        "titleStart": "ゴルファーの",
-        "titleHighlight": "声",
-        "subtitle": "ゲームを変えた本物のゴルファーからのフィードバック"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "AI による リアルタイムのクラブレコメンデーションで、すべてのショットを価値ある一打に。",
       "ctaPrimary": "無料トライアルを開始 →",
       "ctaSecondary": "デモを試す",
-      "statGolfers": "50,000 人以上のゴルファーが利用",
-      "statShots": "200 万ショット以上を分析",
       "scrollAria": "機能までスクロール",
       "screenshotAlt": "Copperline Golf アプリのスクリーンショット"
     },
     "ctaSection": {
-      "badge": "期間限定オファー",
+      "badge": "30日間の無料トライアル",
       "title": "プレーをもっと向上させませんか？",
-      "subtitle": "何千人ものゴルファーが Copperline Golf を使い、コースでより良い判断を下しています。今日から始めて、違いを実感してください。",
+      "subtitle": "Copperline Golf で、コースでより良い判断を。今日から始めて、ご自身のゲームに合うかお試しください。",
       "ctaPrimary": "無料で始める",
       "ctaSecondary": "料金を見る",
       "mini1Title": "AI 駆動",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "最先端の AI を活用して、ゴルファーがコースで直面する実際の問題を解決します。",
         "passionTitle": "情熱",
         "passionDesc": "ゴルファーによる、ゴルファーのためのアプリ。私たちもゴルフを愛しています。"
-      },
-      "stats": {
-        "activeUsers": "アクティブユーザー",
-        "shotsTracked": "記録ショット",
-        "founded": "設立年",
-        "satisfaction": "満足度"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "スタッツは永続的に保存",
         "benefit4Title": "簡単な再開",
         "benefit4Desc": "春にワンクリックで再開",
-        "platforms": "iOS と Android で利用可能",
+        "platforms": "iPhone と Apple Watch で利用可能",
         "cancelAnytime": "いつでも解約可能、質問なし"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "正確な標高計算により、上り・下りのショットを考慮した距離推奨が可能です。",
         "analyticsTitle": "パフォーマンス分析",
         "analyticsDesc": "詳細な統計と洞察により、強み、弱み、改善点を特定できます。",
-        "coursesTitle": "15,000以上のコースデータベース",
+        "coursesTitle": "コースデータベース",
         "coursesDesc": "世界中の何千ものコースの詳細情報、GPS 座標、ホールレイアウトにアクセスできます。"
-      },
-      "stats": {
-        "heading": "世界中のゴルファーに信頼されています",
-        "subheading": "Copperline Golf でゲームを向上させた数千人のプレーヤーに加わりませんか"
       },
       "advanced": {
         "heading": "高度な機能",
@@ -2179,7 +2157,7 @@
         "instantTitle": "即時推奨",
         "instantDesc": "ラウンドを遅らせることなくミリ秒単位でクラブ提案を取得。",
         "socialTitle": "ソーシャル機能",
-        "socialDesc": "友人とラウンドを共有、統計を比較、リーダーボードで競争。",
+        "socialDesc": "友人とラウンドを共有できます。",
         "handicapTitle": "ハンディキャップ追跡",
         "handicapDesc": "時間とともにハンディキャップの進捗を追跡し、Copperline Golf の上達効果を確認。",
         "insightsTitle": "上達のインサイト",
@@ -2233,7 +2211,7 @@
         "gs1q": "プロフィールはどうやって作成しますか？",
         "gs1a": "登録後、プロフィール設定からクラブの飛距離を入力してください。Copperline Golf はこの情報を使ってパーソナライズされた推奨を提供します。ゲームの上達に合わせていつでも更新できます。",
         "gs2q": "クラブ推奨の精度はどのくらい？",
-        "gs2a": "Copperline Golf は、あなたのクラブ飛距離、リアルタイム天候、標高変化、ショット履歴を考慮した高度なアルゴリズムを使用します。プロフィールが正しく較正されていれば、ほとんどのユーザーが 90% 以上の精度を報告しています。",
+        "gs2a": "Copperline Golf は、あなたのクラブ飛距離、リアルタイム天候、標高変化、ショット履歴を考慮した高度なアルゴリズムを使用します。",
         "gs3q": "インターネット接続は必要ですか？",
         "gs3a": "リアルタイム天候データと GPS マッピングにはインターネット接続が必要です。ただし、プロフィールデータと基本的なクラブ推奨はダウンロード後オフラインでも利用できます。",
         "catUsing": "アプリの使い方",
@@ -2245,7 +2223,7 @@
         "u3a": "ラウンド完了後、スコアカードの共有アイコンをタップ。詳細な統計とコースマップを SMS、メール、SNS で共有できます。",
         "catBilling": "アカウントと請求",
         "b1q": "無料版に含まれるものは？",
-        "b1a": "無料版には基本的なクラブ推奨、ショット追跡、コース GPS アクセスが含まれます。高度な分析、天気レーダー、無制限のコースダウンロードなどのプレミアム機能は Pro サブスクリプションが必要です。",
+        "b1a": "アプリのダウンロードは無料です。AI キャディの推奨、GPS 表示、音声キャディ、ラウンド履歴のご利用には、無料トライアル付きの Copperline Pro サブスクリプションが必要です。",
         "b2q": "Pro へのアップグレード方法は？",
         "b2a": "設定 > サブスクリプション に移動し、「Pro にアップグレード」をタップします。月額（$9.99）または年額（$79.99）を選択。アカウント設定からいつでもキャンセル可能です。",
         "b3q": "サブスクリプションのキャンセル方法は？",
@@ -2270,12 +2248,6 @@
         "emailButton": "メールサポート"
       }
     },
-    "stats": {
-      "activeGolfers": "アクティブゴルファー",
-      "shotsAnalyzed": "分析ショット",
-      "coursesMapped": "登録コース",
-      "satisfactionRate": "満足度"
-    },
     "pricingCard": {
       "mostPopular": "人気プラン",
       "perYear": "/年",
@@ -2291,11 +2263,10 @@
       "toggleAria": "月額と年額の請求を切り替え"
     },
     "courseShowcase": {
-      "badge": "15,000以上のコース登録",
+      "badge": "世界中のコース",
       "heading": "世界最高のコースをプレー",
       "subheading": "世界中の数千コースの詳細情報、GPS座標、AIによる推奨にアクセスできます",
       "hoverCta": "コース詳細を見る",
-      "plays": "{count} プレー",
       "andMore": "アプリではさらに数千のコースが利用可能",
       "exploreAll": "すべてのコースを見る",
       "locPebbleBeach": "カリフォルニア州、米国",
@@ -2303,41 +2274,11 @@
       "locAugusta": "ジョージア州、米国",
       "locRoyalMelbourne": "オーストラリア"
     },
-    "socialProof": {
-      "heading": "世界中のゴルファーに信頼されています",
-      "subheading": "Copperline Golf でゲームを変革したプレーヤーのコミュニティに参加しよう",
-      "verified": "認証済みユーザー",
-      "t1Quote": "Copperline Golf のおかげで最初の1ヶ月でスコアを5打縮められました。クラブの推奨は毎回ピッタリです。",
-      "t1Role": "アマチュアゴルファー",
-      "t2Quote": "今まで使った中で最高のゴルフアプリです。AI の推奨は非常に正確で使いやすい。",
-      "t2Role": "クラブチャンピオン",
-      "t3Quote": "私のゲームを完全に変えました。ようやく毎回正しいクラブを選ぶ自信が持てました。",
-      "t3Role": "ゴルフプロ",
-      "badge1Label": "4.8 App Store",
-      "badge1Sublabel": "2,450件のレビュー",
-      "badge2Label": "50K+ ダウンロード",
-      "badge2Sublabel": "アクティブユーザー",
-      "badge3Label": "掲載",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "プライバシー第一",
-      "badge4Sublabel": "データ保護",
-      "liveCounter": "現在コース上のゴルファー：",
-      "prevAria": "前の声",
-      "nextAria": "次の声",
-      "dotAria": "声 {n} へ移動"
-    },
-    "testimonials": {
-      "1": "Copperline Golf で、コースへの取り組み方が一変しました。クラブの推奨はピッタリで、わずか2ヶ月でハンディキャップを4打下げました！",
-      "2": "初心者にとって Copperline Golf はかけがえのない存在です。ポケットの中のプロキャディのように、どんな状況でも使うクラブを教えてくれます。",
-      "3": "風と標高の調整がとても正確です。特に初めてのコースでクラブ選びの自信がついた。",
-      "4": "Copperline Golf が私のショットパターンを学習してくれるのが気に入っています。使うほど推奨が良くなる。本当に私のゲームに合わせてくれています。",
-      "5": "ラウンド中でもインターフェースがとても見やすく使いやすい。プレーを遅らせずに素早く推奨してくれる。仲間4人全員が使っています！",
-      "6": "Copperline Golf で、自分が思っていた飛距離と実際の飛距離の差が分かりました。コースマネジメントが大きく変わりました！"
-    },
     "modal": {
       "modalCommon": {
         "close": "閉じる",
-        "closeAria": "モーダルを閉じる"
+        "closeAria": "モーダルを閉じる",
+        "sampleData": "表示例のサンプルデータです"
       },
       "ai": {
         "title": "AI クラブ選択",
@@ -2463,7 +2404,7 @@
         "avgScore": "平均スコア",
         "roundsSuffix": "{n} ラウンド",
         "handicap": "ハンディキャップ",
-        "handicapSub": "USGA 公式",
+        "handicapSub": "サンプル",
         "bestScore": "ベストスコア",
         "bestScoreSub": "自己ベスト",
         "improvement": "向上",
@@ -2502,12 +2443,8 @@
         "cta": "詳細レポートを見る"
       },
       "courses": {
-        "title": "15,000以上のコースデータベース",
+        "title": "コースデータベース",
         "subtitle": "世界中のコースの詳細情報にアクセス",
-        "statTotal": "コース総数",
-        "statCountries": "国",
-        "statGPS": "GPS 登録",
-        "statHoles": "記録ホール",
         "searchPlaceholder": "コース名、市、州で検索...",
         "featured": "⭐ 注目のチャンピオンシップコース",
         "par": "パー",
@@ -2522,23 +2459,10 @@
         "fLinks": "リンクスタイプ",
         "fUSOpen": "U.S. オープン会場",
         "fResort": "リゾート",
-        "nearby": "📍 近隣のコース",
-        "viewAll": "すべて表示",
-        "colName": "コース名",
-        "colDistance": "距離",
-        "colRating": "評価",
-        "colHoles": "ホール",
-        "colAction": "操作",
-        "viewDetails": "詳細を見る",
-        "miSuffix": "マイル",
         "feat1Title": "GPS コースマップ",
         "feat1Body": "衛星画像でコースの各ポイントまでの正確なヤーデージ",
         "feat2Title": "ホールレイアウト",
         "feat2Body": "ハザード、グリーン、ランディングゾーンを示す詳細なホール図",
-        "feat3Title": "ユーザーレビュー",
-        "feat3Body": "実際にプレーしたゴルファーによるリアルな評価とレビュー",
-        "growingLabel": "常に成長中:",
-        "growingBody": "データベースは毎日、新しいコース、正確な GPS 座標、コミュニティレビューで更新されます。コースが見つかりませんか？ 送信していただければ、48時間以内に追加します。",
         "cta": "すべてのコースを見る"
       }
     },

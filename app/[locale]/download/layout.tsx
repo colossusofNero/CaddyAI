@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
+import { APP_STORE_ID, APP_STORE_URL } from '@/lib/appLinks';
 
 export const metadata: Metadata = {
-  title: 'Download Copperline Golf - AI Golf Caddy App for iOS & Android',
+  title: 'Download Copperline Golf - AI Golf Caddy App for iPhone & Apple Watch',
   description:
-    'Download Copperline Golf for free on iOS and Android. Get AI-powered club recommendations, real-time weather data, GPS course maps, and performance tracking to improve your golf game.',
+    'Download Copperline Golf for free on iPhone and Apple Watch. Get AI-powered club recommendations, real-time weather data, GPS course maps, and performance tracking to improve your golf game.',
   keywords: [
     'Copperline Golf app',
     'golf app download',
@@ -11,15 +12,15 @@ export const metadata: Metadata = {
     'golf GPS app',
     'club selection app',
     'golf statistics app',
-    'iOS golf app',
-    'Android golf app',
+    'iPhone golf app',
+    'Apple Watch golf app',
     'golf course GPS',
     'golf shot tracking',
   ],
   openGraph: {
     title: 'Download Copperline Golf - Your AI Golf Caddy',
     description:
-      'Transform your golf game with AI-powered recommendations. Download free on iOS and Android.',
+      'Transform your golf game with AI-powered recommendations. Download free on iPhone.',
     type: 'website',
     url: 'https://copperlinegolf.com/download',
     images: [
@@ -35,15 +36,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Download Copperline Golf - AI Golf Caddy App',
     description:
-      'Get AI-powered club recommendations on the course. Free download for iOS and Android.',
+      'Get AI-powered club recommendations on the course. Free download for iPhone.',
     images: ['/images/twitter-download.jpg'],
   },
   alternates: {
     canonical: 'https://copperlinegolf.com/download',
   },
   other: {
-    'apple-itunes-app': 'app-id=123456789', // TODO: Replace with actual App Store ID
-    'google-play-app': 'app-id=com.Copperline Golf.app',
+    'apple-itunes-app': `app-id=${APP_STORE_ID}`,
   },
 };
 
@@ -58,18 +58,11 @@ export default function DownloadLayout({
     '@type': 'MobileApplication',
     name: 'Copperline Golf',
     applicationCategory: 'SportsApplication',
-    operatingSystem: 'iOS 14.0+, Android 8.0+',
+    operatingSystem: 'iOS 16.0+, watchOS 10.0+',
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '5000',
-      bestRating: '5',
-      worstRating: '1',
     },
     description:
       'Copperline Golf is an AI-powered golf caddy app that provides smart club recommendations, real-time weather data, GPS course maps, and comprehensive performance tracking.',
@@ -78,14 +71,8 @@ export default function DownloadLayout({
       'https://copperlinegolf.com/images/app/screenshot-2.jpg',
       'https://copperlinegolf.com/images/app/screenshot-3.jpg',
     ],
-    downloadUrl: [
-      'https://apps.apple.com/app/Copperline Golf/id123456789',
-      'https://play.google.com/store/apps/details?id=com.Copperline Golf.app',
-    ],
-    installUrl: [
-      'https://apps.apple.com/app/Copperline Golf/id123456789',
-      'https://play.google.com/store/apps/details?id=com.Copperline Golf.app',
-    ],
+    downloadUrl: APP_STORE_URL,
+    installUrl: APP_STORE_URL,
     author: {
       '@type': 'Organization',
       name: 'Copperline Golf',

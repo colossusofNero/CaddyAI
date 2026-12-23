@@ -75,6 +75,7 @@ export function PerformanceAnalyticsModal({ isOpen, onClose }: PerformanceAnalyt
           <div>
             <h2 className="text-3xl font-bold text-gray-900">{t('title')}</h2>
             <p className="text-gray-600">{t('subtitle')}</p>
+            <p className="text-sm text-gray-500">{tCommon('sampleData')}</p>
           </div>
         </div>
 

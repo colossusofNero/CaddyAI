@@ -1891,11 +1891,6 @@
         "body": "Scopri il nostro assistente vocale intelligente che ti aiuta a scegliere il bastone perfetto per ogni colpo. Seleziona il tuo livello e descrivi il colpo per ricevere raccomandazioni personalizzate immediate.",
         "button": "Avvia assistente IA"
       },
-      "stats": {
-        "titleStart": "La fiducia dei golfisti",
-        "titleHighlight": "in tutto il mondo",
-        "subtitle": "Unisciti a migliaia di giocatori che hanno migliorato il loro gioco con Copperline Golf"
-      },
       "howItWorks": {
         "titleStart": "Inizia in",
         "titleHighlight": "3 semplici passi",
@@ -1905,11 +1900,6 @@
         "step2Desc": "Apri Copperline Golf sul telefono e lascia che registri automaticamente le condizioni.",
         "step3Title": "Gioca più intelligentemente",
         "step3Desc": "Ricevi raccomandazioni di bastone personalizzate immediate per ogni colpo."
-      },
-      "testimonials": {
-        "titleStart": "Cosa dicono i",
-        "titleHighlight": "golfisti",
-        "subtitle": "Feedback reali da golfisti che hanno trasformato il loro gioco"
       }
     },
     "footer": {
@@ -1943,15 +1933,13 @@
       "subtitle": "Ottieni il massimo da ogni colpo con raccomandazioni di bastone in tempo reale alimentate dall'IA",
       "ctaPrimary": "Inizia la prova gratuita →",
       "ctaSecondary": "Prova la demo",
-      "statGolfers": "Unisciti a oltre 50.000 golfisti",
-      "statShots": "Oltre 2 milioni di colpi analizzati",
       "scrollAria": "Scorri alle funzionalità",
       "screenshotAlt": "Screenshot dell'app Copperline Golf"
     },
     "ctaSection": {
-      "badge": "Offerta a tempo limitato",
+      "badge": "Prova gratuita di 30 giorni",
       "title": "Pronto a migliorare il tuo gioco?",
-      "subtitle": "Unisciti a migliaia di golfisti che usano Copperline Golf per prendere decisioni migliori in campo. Inizia oggi e nota la differenza nel tuo gioco.",
+      "subtitle": "Prendi decisioni migliori in campo con Copperline Golf. Inizia oggi e scopri come si adatta al tuo gioco.",
       "ctaPrimary": "Inizia gratis",
       "ctaSecondary": "Vedi prezzi",
       "mini1Title": "Con IA",
@@ -1985,12 +1973,6 @@
         "innovationDesc": "Sfruttiamo l'IA all'avanguardia per risolvere problemi reali che i golfisti incontrano in campo.",
         "passionTitle": "Passione",
         "passionDesc": "Creato da golfisti, per golfisti. Amiamo il gioco quanto te."
-      },
-      "stats": {
-        "activeUsers": "Utenti attivi",
-        "shotsTracked": "Colpi registrati",
-        "founded": "Fondata nel",
-        "satisfaction": "Soddisfazione"
       }
     },
     "pricing": {
@@ -2048,7 +2030,7 @@
         "benefit3Desc": "Le tue statistiche restano per sempre",
         "benefit4Title": "Riattivazione facile",
         "benefit4Desc": "Riparti con un clic in primavera",
-        "platforms": "Disponibile su iOS e Android",
+        "platforms": "Disponibile su iPhone e Apple Watch",
         "cancelAnytime": "Disdici quando vuoi, senza domande"
       },
       "faq": {
@@ -2162,12 +2144,8 @@
         "elevationDesc": "Calcoli precisi di elevazione tengono conto dei colpi in salita e in discesa per raccomandazioni di distanza accurate.",
         "analyticsTitle": "Analisi delle prestazioni",
         "analyticsDesc": "Statistiche dettagliate e insight sul tuo gioco per identificare punti di forza, debolezze e aree di miglioramento.",
-        "coursesTitle": "Oltre 15.000 campi nel database",
+        "coursesTitle": "Database dei campi",
         "coursesDesc": "Accedi a informazioni dettagliate sui campi, coordinate GPS e layout delle buche per migliaia di campi nel mondo."
-      },
-      "stats": {
-        "heading": "La fiducia dei golfisti in tutto il mondo",
-        "subheading": "Unisciti a migliaia di giocatori che migliorano il loro gioco con Copperline Golf"
       },
       "advanced": {
         "heading": "Capacità avanzate",
@@ -2179,7 +2157,7 @@
         "instantTitle": "Raccomandazioni istantanee",
         "instantDesc": "Ricevi suggerimenti di bastone in millisecondi senza rallentare la partita.",
         "socialTitle": "Funzionalità sociali",
-        "socialDesc": "Condividi le partite con gli amici, confronta le statistiche e competi nelle classifiche.",
+        "socialDesc": "Condividi le tue partite con gli amici.",
         "handicapTitle": "Tracciamento handicap",
         "handicapDesc": "Monitora la progressione del tuo handicap nel tempo e scopri come Copperline Golf ti aiuta a migliorare.",
         "insightsTitle": "Insight di miglioramento",
@@ -2233,7 +2211,7 @@
         "gs1q": "Come creo il mio profilo?",
         "gs1a": "Dopo la registrazione, vai in Impostazioni del profilo e inserisci le distanze dei tuoi bastoni. Copperline Golf userà queste informazioni per fornire raccomandazioni personalizzate. Puoi aggiornare il profilo in qualsiasi momento.",
         "gs2q": "Quanto sono precise le raccomandazioni di bastone?",
-        "gs2a": "Copperline Golf utilizza algoritmi avanzati che considerano le tue distanze di bastone, il meteo in tempo reale, i dislivelli e lo storico dei colpi. La maggior parte degli utenti riporta una precisione superiore al 90% con un profilo ben calibrato.",
+        "gs2a": "Copperline Golf utilizza algoritmi avanzati che considerano le tue distanze di bastone, il meteo in tempo reale, i dislivelli e lo storico dei colpi.",
         "gs3q": "Mi serve una connessione internet?",
         "gs3a": "È necessaria una connessione internet per i dati meteo in tempo reale e la mappatura GPS. Tuttavia, i dati del profilo e le raccomandazioni di base funzionano offline una volta scaricati.",
         "catUsing": "Utilizzo dell'app",
@@ -2245,7 +2223,7 @@
         "u3a": "Dopo aver completato un giro, tocca l'icona di condivisione sulla scorecard. Puoi condividere via SMS, email o social media con statistiche dettagliate e mappa del campo.",
         "catBilling": "Account e fatturazione",
         "b1q": "Cosa include la versione gratuita?",
-        "b1a": "La versione gratuita include raccomandazioni di base sui bastoni, tracciamento dei colpi e accesso al GPS dei campi. Le funzionalità premium come analisi avanzate, radar meteo e download illimitati richiedono un abbonamento Pro.",
+        "b1a": "L'app si scarica gratis. Le raccomandazioni del caddie IA, le viste GPS, il caddie vocale e lo storico delle partite richiedono un abbonamento Copperline Pro, che inizia con una prova gratuita.",
         "b2q": "Come passo a Pro?",
         "b2a": "Vai in Impostazioni > Abbonamento e tocca \"Passa a Pro\". Scegli tra fatturazione mensile ($9,99) o annuale ($79,99). Puoi disdire in qualsiasi momento dalle impostazioni dell'account.",
         "b3q": "Come disdico l'abbonamento?",
@@ -2270,12 +2248,6 @@
         "emailButton": "Supporto via email"
       }
     },
-    "stats": {
-      "activeGolfers": "Golfisti attivi",
-      "shotsAnalyzed": "Colpi analizzati",
-      "coursesMapped": "Campi mappati",
-      "satisfactionRate": "Tasso di soddisfazione"
-    },
     "pricingCard": {
       "mostPopular": "Più popolare",
       "perYear": "/anno",
@@ -2291,11 +2263,10 @@
       "toggleAria": "Alterna tra fatturazione mensile e annuale"
     },
     "courseShowcase": {
-      "badge": "Oltre 15.000 campi mappati",
+      "badge": "Campi in tutto il mondo",
       "heading": "Gioca i migliori campi del mondo",
       "subheading": "Accedi a informazioni dettagliate dei campi, coordinate GPS e raccomandazioni con IA per migliaia di campi nel mondo",
       "hoverCta": "Vedi dettagli del campo",
-      "plays": "{count} partite",
       "andMore": "E migliaia di altri campi disponibili nell'app",
       "exploreAll": "Esplora tutti i campi",
       "locPebbleBeach": "California, USA",
@@ -2303,41 +2274,11 @@
       "locAugusta": "Georgia, USA",
       "locRoyalMelbourne": "Australia"
     },
-    "socialProof": {
-      "heading": "La fiducia di migliaia di golfisti",
-      "subheading": "Unisciti alla community di giocatori che hanno trasformato il loro gioco con Copperline Golf",
-      "verified": "Utente verificato",
-      "t1Quote": "Copperline Golf mi ha aiutato a togliere 5 colpi nel primo mese. Le raccomandazioni del bastone sono sempre azzeccate.",
-      "t1Role": "Golfista amatoriale",
-      "t2Quote": "La migliore app di golf che abbia mai usato. Le raccomandazioni dell'IA sono incredibilmente accurate e facili da usare.",
-      "t2Role": "Campione di circolo",
-      "t3Quote": "Ha cambiato completamente il mio gioco. Finalmente ho la sicurezza per scegliere il bastone giusto ogni volta.",
-      "t3Role": "Pro di golf",
-      "badge1Label": "4,8 App Store",
-      "badge1Sublabel": "2.450 recensioni",
-      "badge2Label": "Oltre 50K download",
-      "badge2Sublabel": "Utenti attivi",
-      "badge3Label": "In primo piano su",
-      "badge3Sublabel": "Golf Digest",
-      "badge4Label": "Privacy prima di tutto",
-      "badge4Sublabel": "Dati protetti",
-      "liveCounter": "Golfisti attualmente in campo:",
-      "prevAria": "Testimonianza precedente",
-      "nextAria": "Testimonianza successiva",
-      "dotAria": "Vai alla testimonianza {n}"
-    },
-    "testimonials": {
-      "1": "Copperline Golf ha completamente cambiato il mio approccio al campo. Le raccomandazioni del bastone sono perfette e ho ridotto il mio handicap di 4 colpi in soli due mesi!",
-      "2": "Da principiante, Copperline Golf è stato preziosissimo. È come avere un caddie professionista in tasca che mi aiuta a capire quale bastone usare in ogni situazione.",
-      "3": "Le regolazioni di vento ed elevazione sono incredibilmente precise. Ho acquisito molta fiducia nella scelta del bastone, soprattutto su campi sconosciuti.",
-      "4": "Adoro come Copperline Golf impara i miei schemi di tiro. Più lo uso, migliori sono le raccomandazioni. È davvero personalizzato sul mio gioco.",
-      "5": "L'interfaccia è pulita e facile da usare, anche durante il giro. Raccomandazioni rapide senza rallentare il gioco. Tutto il mio foursome la usa ora!",
-      "6": "Copperline Golf mi ha aiutato a capire le mie reali distanze con ogni bastone rispetto a quelle che credevo. Rivoluzionario per la gestione del campo!"
-    },
     "modal": {
       "modalCommon": {
         "close": "Chiudi",
-        "closeAria": "Chiudi modale"
+        "closeAria": "Chiudi modale",
+        "sampleData": "Dati di esempio a scopo illustrativo"
       },
       "ai": {
         "title": "Selezione bastone con IA",
@@ -2463,7 +2404,7 @@
         "avgScore": "Punteggio medio",
         "roundsSuffix": "{n} giri",
         "handicap": "Handicap",
-        "handicapSub": "USGA ufficiale",
+        "handicapSub": "Esempio",
         "bestScore": "Miglior punteggio",
         "bestScoreSub": "Record personale",
         "improvement": "Miglioramento",
@@ -2502,12 +2443,8 @@
         "cta": "Vedi report completo"
       },
       "courses": {
-        "title": "Oltre 15.000 campi nel database",
+        "title": "Database dei campi",
         "subtitle": "Accedi a informazioni dettagliate sui campi nel mondo",
-        "statTotal": "Campi totali",
-        "statCountries": "Paesi",
-        "statGPS": "Mappati GPS",
-        "statHoles": "Buche tracciate",
         "searchPlaceholder": "Cerca per nome del campo, città o stato...",
         "featured": "⭐ Campi di campionato in evidenza",
         "par": "Par",
@@ -2522,23 +2459,10 @@
         "fLinks": "Stile links",
         "fUSOpen": "Sede U.S. Open",
         "fResort": "Resort",
-        "nearby": "📍 Campi vicini a te",
-        "viewAll": "Vedi tutti",
-        "colName": "Nome campo",
-        "colDistance": "Distanza",
-        "colRating": "Valutazione",
-        "colHoles": "Buche",
-        "colAction": "Azione",
-        "viewDetails": "Vedi dettagli",
-        "miSuffix": "mi",
         "feat1Title": "Mappe GPS dei campi",
         "feat1Body": "Yardaggi precisi a ogni punto del campo con immagini satellitari",
         "feat2Title": "Layout delle buche",
         "feat2Body": "Diagrammi dettagliati con ostacoli, green e zone di atterraggio",
-        "feat3Title": "Recensioni utenti",
-        "feat3Body": "Valutazioni e recensioni vere di golfisti che hanno giocato il campo",
-        "growingLabel": "In costante crescita:",
-        "growingBody": "Il nostro database è aggiornato ogni giorno con nuovi campi, coordinate GPS precise e recensioni. Non trovi il tuo campo? Inviacelo e lo aggiungeremo entro 48 ore!",
         "cta": "Sfoglia tutti i campi"
       }
     },

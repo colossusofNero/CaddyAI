@@ -17,6 +17,8 @@ import { decodeQRCodeFromFile } from '@/lib/qrDecode';
 import { auth } from '@/lib/firebase';
 import { tidyPromoCodeInput } from '@/lib/promoCode';
 import { trackPromoRedeemed } from '@/lib/analytics/funnelEvents';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/appLinks';
+import { FEATURES } from '@/lib/featureFlags';
 
 // Types for Cloud Function responses
 interface CheckPromoCodeResponse {
@@ -284,7 +286,7 @@ function RedeemPageContent() {
 
                   <div className="space-y-3">
                     <a
-                      href="https://apps.apple.com/app/copperline-golf"
+                      href={APP_STORE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-3 w-full py-3 px-4 rounded-lg transition-colors"
@@ -296,18 +298,20 @@ function RedeemPageContent() {
                       Download on the App Store
                     </a>
 
-                    <a
-                      href="https://play.google.com/store/apps/details?id=com.copperlinegolf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-3 w-full py-3 px-4 rounded-lg transition-colors"
-                      style={{ backgroundColor: '#1a1a1a', color: '#ffffff' }}
-                    >
-                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="white">
-                        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.003 1.003 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
-                      </svg>
-                      Get it on Google Play
-                    </a>
+                    {FEATURES.androidDownload && (
+                      <a
+                        href={PLAY_STORE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-3 w-full py-3 px-4 rounded-lg transition-colors"
+                        style={{ backgroundColor: '#1a1a1a', color: '#ffffff' }}
+                      >
+                        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="white">
+                          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.003 1.003 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                        </svg>
+                        Get it on Google Play
+                      </a>
+                    )}
                   </div>
                 </CardContent>
               </>

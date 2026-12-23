@@ -251,7 +251,7 @@ export default function PricingPage() {
                   ))}
                 </div>
                 <div className="mt-8 p-4 bg-secondary-800 border border-secondary-600 rounded-xl text-center">
-                  <p className="text-sm text-gray-300 mb-1">Available on iOS &amp; Android</p>
+                  <p className="text-sm text-gray-300 mb-1">Available on iPhone and Apple Watch</p>
                   <p className="text-xs text-gray-400">Cancel anytime, no questions asked</p>
                 </div>
               </div>

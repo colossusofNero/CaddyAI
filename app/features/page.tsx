@@ -10,7 +10,6 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { FeatureCard, FeatureGrid } from '@/components/FeatureCard';
 import { CTASection } from '@/components/CTASection';
-import { StatsCounter, useDefaultStats } from '@/components/StatsCounter';
 import { AIClubSelectionModal } from '@/components/AIClubSelectionModal';
 import { ShotPatternsModal } from '@/components/ShotPatternsModal';
 import { WeatherModal } from '@/components/WeatherModal';
@@ -133,7 +132,7 @@ export default function FeaturesPage() {
     },
     {
       icon: Map,
-      title: '15,000+ Course Database',
+      title: 'Course Database',
       description:
         'Access detailed course information, GPS coordinates, and hole layouts for thousands of courses worldwide.',
       href: '#courses',
@@ -164,7 +163,7 @@ export default function FeaturesPage() {
       icon: Users,
       title: 'Social Features',
       description:
-        'Share rounds with friends, compare stats, and compete on leaderboards.',
+        'Share your rounds with friends.',
     },
     {
       icon: Trophy,
@@ -245,22 +244,6 @@ export default function FeaturesPage() {
               <FeatureCard key={feature.title} {...feature} index={index} />
             ))}
           </FeatureGrid>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-b from-background-light to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-text-primary mb-4">
-              Trusted by Golfers Worldwide
-            </h2>
-            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              Join thousands of players improving their game with Copperline Golf
-            </p>
-          </div>
-
-          <StatsCounter stats={useDefaultStats()} />
         </div>
       </section>
 

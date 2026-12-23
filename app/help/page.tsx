@@ -35,7 +35,7 @@ export default function HelpPage() {
         },
         {
           q: 'How accurate are the club recommendations?',
-          a: 'Copperline Golf uses advanced algorithms that consider your club distances, real-time weather conditions, elevation changes, and shot history. Most users report 90%+ accuracy when their profile is properly calibrated.',
+          a: 'Copperline Golf uses advanced algorithms that consider your club distances, real-time weather conditions, elevation changes, and shot history.',
         },
         {
           q: 'Do I need an internet connection?',
@@ -65,7 +65,7 @@ export default function HelpPage() {
       questions: [
         {
           q: 'What is included in the free version?',
-          a: 'The free version includes basic club recommendations, shot tracking, and access to course GPS. Premium features like advanced analytics, weather radar, and unlimited course downloads require a Pro subscription.',
+          a: 'The app is free to download. AI caddie recommendations, GPS overlays, the voice caddie, and round history need a Copperline Pro subscription, which starts with a free trial.',
         },
         {
           q: 'How do I upgrade to Pro?',
@@ -134,7 +134,8 @@ export default function HelpPage() {
       description: 'Watch how-to guides',
       action: 'Watch Videos',
     },
-  ];
+    // Live chat, docs and videos aren't live yet, so show only email until they are.
+  ].filter((option) => FEATURES.helpSupportActions || option.icon === Mail);
 
   const filteredFAQs = faqs.map((category) => ({
     ...category,
@@ -202,7 +203,7 @@ export default function HelpPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className={FEATURES.helpSupportActions ? 'grid md:grid-cols-2 lg:grid-cols-4 gap-6' : 'max-w-sm mx-auto'}>
             {supportOptions.map((option, index) => {
               const Icon = option.icon;
               return (

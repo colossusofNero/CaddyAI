@@ -9,6 +9,7 @@ import {
   DownloadButton,
   detectPlatform,
 } from '@/components/download/DownloadButton';
+import { FEATURES } from '@/lib/featureFlags';
 import { ScreenshotCarousel } from '@/components/download/ScreenshotCarousel';
 import {
   Smartphone,
@@ -18,8 +19,6 @@ import {
   Map,
   TrendingUp,
   Zap,
-  Star,
-  Users,
   CheckCircle,
   ChevronDown,
 } from 'lucide-react';
@@ -61,27 +60,24 @@ export default function DownloadPage() {
     {
       icon: Zap,
       title: 'Shot Tracking',
-      description: 'Automatic shot detection and club performance analysis',
+      description: 'Track your shots and see how each club performs',
     },
   ];
 
   const requirements = [
     {
-      platform: 'iOS',
+      platform: 'iPhone',
       items: [
-        'iPhone or iPad',
-        'iOS 14.0 or later',
+        'iOS 16.0 or later',
         'Location services enabled',
-        '50 MB storage space',
+        '90 MB storage space',
       ],
     },
     {
-      platform: 'Android',
+      platform: 'Apple Watch',
       items: [
-        'Android phone or tablet',
-        'Android 8.0 (Oreo) or later',
-        'Location services enabled',
-        '50 MB storage space',
+        'watchOS 10.0 or later',
+        'Paired with your iPhone',
       ],
     },
   ];
@@ -89,7 +85,7 @@ export default function DownloadPage() {
   const faqs = [
     {
       question: 'Is Copperline Golf free to download?',
-      answer: 'Yes! Copperline Golf is free to download and includes basic features. Premium features are available with our Pro subscription.',
+      answer: 'Yes! Copperline Golf is free to download on iPhone. AI caddie recommendations, GPS overlays, the voice caddie, and round history need a Copperline Pro subscription, which starts with a free trial.',
     },
     {
       question: 'Does the app work offline?',
@@ -97,11 +93,11 @@ export default function DownloadPage() {
     },
     {
       question: 'How much battery does the app use?',
-      answer: 'Copperline Golf is optimized for battery efficiency. On average, it uses about 10-15% battery during an 18-hole round with GPS and weather tracking enabled.',
+      answer: 'It depends on your phone and on how long your round takes, because GPS uses power. Start with a full charge, and bring a battery pack for a long day.',
     },
     {
-      question: 'Can I use it on Apple Watch or Android Wear?',
-      answer: 'Apple Watch support is coming soon! Android Wear support is planned for a future release.',
+      question: 'Can I use it on Apple Watch?',
+      answer: 'Yes! Copperline Golf works on Apple Watch with watchOS 10.0 or later.',
     },
     {
       question: 'How do I transfer my data to a new device?',
@@ -109,14 +105,8 @@ export default function DownloadPage() {
     },
     {
       question: 'What courses are supported?',
-      answer: 'Copperline Golf supports over 35,000 courses worldwide with detailed GPS mapping. If your course isn\'t listed, you can request it to be added.',
+      answer: 'Copperline Golf supports thousands of courses worldwide with GPS mapping. If your course isn\'t listed, you can request it to be added.',
     },
-  ];
-
-  const stats = [
-    { value: '4.8', label: 'App Store Rating', icon: Star },
-    { value: '50K+', label: 'Downloads', icon: Users },
-    { value: '1M+', label: 'Rounds Tracked', icon: Target },
   ];
 
   return (
@@ -142,16 +132,18 @@ export default function DownloadPage() {
               </h1>
               <p className="text-xl lg:text-2xl text-neutral-700 mb-8 leading-relaxed">
                 Your AI-powered golf caddy is ready to transform your game.
-                Available now on iOS and Android.
+                Available now on iPhone and Apple Watch.
               </p>
 
               {/* Download Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <DownloadButton platform="ios" showQR={userPlatform === 'desktop'} />
-                <DownloadButton
-                  platform="android"
-                  showQR={userPlatform === 'desktop'}
-                />
+                {FEATURES.androidDownload && (
+                  <DownloadButton
+                    platform="android"
+                    showQR={userPlatform === 'desktop'}
+                  />
+                )}
               </div>
 
               {/* Smart Platform Message */}
@@ -166,31 +158,12 @@ export default function DownloadPage() {
                   <p className="text-sm font-medium">
                     {userPlatform === 'ios'
                       ? 'We detected you\'re on iOS - tap the App Store button above!'
-                      : 'We detected you\'re on Android - tap the Google Play button above!'}
+                      : FEATURES.androidDownload
+                        ? 'We detected you\'re on Android - tap the Google Play button above!'
+                        : 'We\'re updating the Android app. The Google Play link will be here once the new version is out.'}
                   </p>
                 </motion.div>
               )}
-
-              {/* Social Proof Stats */}
-              <div className="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-neutral-200">
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * index }}
-                    className="text-center"
-                  >
-                    <div className="flex items-center justify-center gap-2 mb-2">
-                      <stat.icon className="w-5 h-5 text-primary" />
-                      <p className="text-3xl font-bold text-neutral-900">
-                        {stat.value}
-                      </p>
-                    </div>
-                    <p className="text-sm text-neutral-600">{stat.label}</p>
-                  </motion.div>
-                ))}
-              </div>
             </motion.div>
 
             {/* Right Column - App Mockup */}
@@ -351,7 +324,7 @@ export default function DownloadPage() {
                 step: '1',
                 title: 'Download & Install',
                 description:
-                  'Get Copperline Golf from the App Store or Google Play. Installation takes less than a minute.',
+                  'Get Copperline Golf from the App Store.',
               },
               {
                 step: '2',
@@ -500,7 +473,7 @@ export default function DownloadPage() {
               Ready to Transform Your Game?
             </h2>
             <p className="text-xl text-white/90 mb-8 leading-relaxed">
-              Join thousands of golfers who are already playing smarter with Copperline Golf
+              Take Copperline Golf with you on your next round
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -509,11 +482,13 @@ export default function DownloadPage() {
                 variant="secondary"
                 showQR={userPlatform === 'desktop'}
               />
-              <DownloadButton
-                platform="android"
-                variant="secondary"
-                showQR={userPlatform === 'desktop'}
-              />
+              {FEATURES.androidDownload && (
+                <DownloadButton
+                  platform="android"
+                  variant="secondary"
+                  showQR={userPlatform === 'desktop'}
+                />
+              )}
             </div>
           </motion.div>
         </div>

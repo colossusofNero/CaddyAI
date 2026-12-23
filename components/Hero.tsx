@@ -169,16 +169,6 @@ export function Hero({
                 </Button>
               </Link>
             </motion.div>
-
-            {/* Stat Ticker - Design System: "Join 50,000+ golfers | 2M+ shots analyzed" */}
-            <motion.div
-              variants={staggerItem}
-              className="mt-8 flex items-center gap-4 justify-center lg:justify-start text-sm text-neutral-700 font-sans"
-            >
-              <span className="font-semibold">{t('statGolfers')}</span>
-              <span className="text-neutral-400">|</span>
-              <span className="font-semibold">{t('statShots')}</span>
-            </motion.div>
           </motion.div>
 
           {/* Phone Mockup with 3D Tilt */}

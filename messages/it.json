@@ -2526,6 +2526,7 @@
       "codeLabel": "Codice promozionale",
       "validTitle": "Codice valido!",
       "validNote": "Verrai portato a una pagina di pagamento sicura per configurare il tuo account. Nessun addebito oggi.",
+      "renewalTerms": "Gratis per {days} giorni, poi {price} all’anno. La carta che inserisci viene addebitata automaticamente ogni anno, a meno che tu non annulli prima della fine del periodo gratuito. Puoi annullare in qualsiasi momento in Impostazioni, alla voce Abbonamento.",
       "validateCta": "Verifica codice",
       "validating": "Verifica in corso…",
       "continueCta": "Continua al pagamento",

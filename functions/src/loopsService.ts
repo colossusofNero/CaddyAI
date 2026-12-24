@@ -81,6 +81,36 @@ export async function upsertLoopsContact(
   }
 }
 
+/**
+ * Remove a contact from Loops. True when it is gone, including when it was
+ * never there (Loops answers 404).
+ */
+export async function deleteLoopsContact(email: string): Promise<boolean> {
+  const apiKey = process.env.LOOPS_API_KEY;
+  if (!apiKey) {
+    console.warn('[Loops] LOOPS_API_KEY not configured — skipping contact delete');
+    return false;
+  }
+  if (!emailAllowed(email)) return false;
+
+  try {
+    const res = await fetch(`${LOOPS_API_BASE}/contacts/delete`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email }),
+    });
+    if (res.ok || res.status === 404) return true;
+    console.error('[Loops] Delete failed:', res.status);
+    return false;
+  } catch (err) {
+    console.error('[Loops] Delete error (non-blocking):', err);
+    return false;
+  }
+}
+
 // Loops transactional email. The `transactionalId` is the ID Loops assigns
 // to a transactional template you create in their UI. `dataVariables` keys
 // must match the {{handlebars}} placeholders inside that template.

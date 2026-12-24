@@ -168,6 +168,7 @@ async function handleSubscriptionUpdate(subscription: Stripe.Subscription) {
     console.error('No userId in subscription metadata');
     return;
   }
+  if (await accountIsGone(userId)) return;
 
   // Get plan from subscription items
   const priceId = subscription.items.data[0]?.price.id;
@@ -239,6 +240,20 @@ async function handleSubscriptionUpdate(subscription: Stripe.Subscription) {
 }
 
 /**
+ * True when the account behind a subscription has been deleted. Deleting an
+ * account cancels its subscription, and the events that follow must not write the
+ * person's records back.
+ */
+async function accountIsGone(userId: string): Promise<boolean> {
+  try {
+    await getAuth().getUser(userId);
+    return false;
+  } catch (err) {
+    return (err as { code?: string }).code === 'auth/user-not-found';
+  }
+}
+
+/**
  * Handle subscription deletion
  */
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
@@ -251,6 +266,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
     console.error('No userId in subscription metadata');
     return;
   }
+  if (await accountIsGone(userId)) return;
 
   // Update to free plan using Admin SDK
   const sub = subscription as any;

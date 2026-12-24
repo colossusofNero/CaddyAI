@@ -1,7 +1,9 @@
 /**
  * Firebase Cloud Functions entry point.
  *
- * Currently exports a single trigger:
+ * Auth triggers:
+ *   onUserDeleted — fires however an account is deleted (the app, admin, the
+ *   console) and removes the person's Loops contact with it.
  *   onUserCreated — fires on every Firebase Auth user creation (web, mobile,
  *   admin SDK, console) and pushes the contact to Loops as a backstop. The
  *   web app already calls Loops directly for its own signup/redeem/onboarding
@@ -15,7 +17,7 @@
  */
 
 import * as functions from 'firebase-functions/v1';
-import { upsertLoopsContact } from './loopsService';
+import { deleteLoopsContact, upsertLoopsContact } from './loopsService';
 import {
   reconcileHoleFn,
   reconcileHoleDemoFn,
@@ -76,4 +78,14 @@ export const onUserCreated = functions
       // Loops call (or a manual import) will reconcile.
       console.error('[onUserCreated] Unexpected error (non-blocking):', err);
     }
+  });
+
+export const onUserDeleted = functions
+  .runWith({ secrets: ['LOOPS_API_KEY', 'LOOPS_TEST_ONLY_EMAILS'] })
+  .auth.user()
+  .onDelete(async (user) => {
+    if (!user.email) return;
+    // Never throws, for the same reason onUserCreated doesn't.
+    const ok = await deleteLoopsContact(user.email);
+    console.log(`[onUserDeleted] Loops contact ${ok ? 'removed' : 'NOT removed'} for ${user.uid}`);
   });

@@ -196,7 +196,6 @@ export function useSubscription(): UseSubscriptionReturn {
             Authorization: `Bearer ${idToken}`,
           },
           body: JSON.stringify({
-            userId: user.uid,
             returnUrl: returnUrl || window.location.href,
           }),
         });

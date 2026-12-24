@@ -377,7 +377,15 @@ export function AIClubSelectionModal({
               </div>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 text-center mb-3">AI Powered Club Selection</h2>
-            <p className="text-lg text-gray-600 text-center mb-8">Choose your AI agent style for personalized club recommendations</p>
+            <p className="text-lg text-gray-600 text-center mb-4">Choose your AI agent style for personalized club recommendations</p>
+            {/* Shown before anything starts: choosing a style opens the call. */}
+            <p className="text-sm text-gray-700 text-center max-w-2xl mx-auto mb-8 bg-gray-50 rounded-lg p-4">
+              You&apos;ll be talking to an AI, not a person. When you choose a style, the call starts and your voice
+              goes to ElevenLabs, the company that runs our voice service. A text record may be saved.{' '}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                Privacy policy
+              </a>
+            </p>
             <div className="grid gap-4 md:grid-cols-3">
               {agentTypes.map(({ level, description }) => (
                 <button

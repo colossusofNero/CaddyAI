@@ -2526,6 +2526,7 @@
       "codeLabel": "Código promocional",
       "validTitle": "¡Código válido!",
       "validNote": "Te llevaremos a una página de pago segura para configurar tu cuenta. Hoy no se te cobra nada.",
+      "renewalTerms": "Gratis durante {days} días, después {price} al año. La tarjeta que introduzcas se cobrará automáticamente cada año, salvo que canceles antes de que termine el periodo gratuito. Puedes cancelar cuando quieras en Ajustes, en Suscripción.",
       "validateCta": "Validar código",
       "validating": "Validando…",
       "continueCta": "Continuar al pago",

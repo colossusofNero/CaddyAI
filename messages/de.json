@@ -2526,6 +2526,7 @@
       "codeLabel": "Promo-Code",
       "validTitle": "Code gültig!",
       "validNote": "Du wirst zu einer sicheren Zahlungsseite weitergeleitet, um dein Konto einzurichten. Heute wird nichts abgebucht.",
+      "renewalTerms": "{days} Tage kostenlos, danach {price} pro Jahr. Die angegebene Karte wird jedes Jahr automatisch belastet, wenn du nicht vor Ende der kostenlosen Zeit kündigst. Du kannst jederzeit in den Einstellungen unter Abonnement kündigen.",
       "validateCta": "Code prüfen",
       "validating": "Wird geprüft…",
       "continueCta": "Weiter zur Zahlung",

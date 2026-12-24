@@ -19,6 +19,7 @@ import { tidyPromoCodeInput } from '@/lib/promoCode';
 import { trackPromoRedeemed } from '@/lib/analytics/funnelEvents';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/appLinks';
 import { FEATURES } from '@/lib/featureFlags';
+import { ANNUAL_RENEWAL_PRICE } from '@/lib/trialConfig';
 
 // Types for Cloud Function responses
 interface CheckPromoCodeResponse {
@@ -504,6 +505,11 @@ function RedeemPageContent() {
                         <span className="font-mono font-semibold">{codeInfo.code ?? tidyPromoCodeInput(code)}</span><br />
                         {codeInfo.message}<br />
                         <span className="text-green-600">You&apos;ll be taken to a secure payment page to set up your account. No charge today.</span>
+                      </p>
+                      <p className="text-sm font-semibold text-gray-900 mt-3">
+                        Free for {codeInfo.duration ?? 365} days, then {ANNUAL_RENEWAL_PRICE} a year. The card you
+                        enter is charged automatically each year unless you cancel before the free time ends. You
+                        can cancel any time in Settings, under Subscription.
                       </p>
                     </div>
                   )}

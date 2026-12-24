@@ -2526,6 +2526,7 @@
       "codeLabel": "Code promo",
       "validTitle": "Code valide !",
       "validNote": "Vous allez être redirigé vers une page de paiement sécurisée pour configurer votre compte. Aucun débit aujourd’hui.",
+      "renewalTerms": "Gratuit pendant {days} jours, puis {price} par an. La carte que vous indiquez est débitée automatiquement chaque année, sauf si vous annulez avant la fin de la période gratuite. Vous pouvez annuler à tout moment dans Paramètres, rubrique Abonnement.",
       "validateCta": "Valider le code",
       "validating": "Validation…",
       "continueCta": "Continuer vers le paiement",

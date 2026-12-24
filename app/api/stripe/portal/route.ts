@@ -12,9 +12,11 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { createPortalSession, getSubscriptionStatus } from '@/services/subscriptionService';
+import { createPortalSession } from '@/services/subscriptionService';
 import { getAuth } from 'firebase-admin/auth';
-import { initializeFirebaseAdmin } from '@/services/firebaseAdmin';
+import { getAdminDb, initializeFirebaseAdmin } from '@/services/firebaseAdmin';
+import { findOwnCustomerId, safeReturnUrl } from '@/lib/billingAccess';
+import { stripe } from '@/lib/stripe';
 import type { StripePortalSession } from '@/types/subscription';
 
 export async function POST(request: NextRequest) {
@@ -34,45 +36,31 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
     }
 
-    // Parse request body
-    const body = await request.json();
-    const { userId, customerId, returnUrl } = body;
+    // Always the signed-in person's own billing. Any user or customer number in
+    // the request body is ignored.
+    const uid = decodedToken.uid;
+    const body = await request.json().catch(() => ({}));
 
-    // Validate required fields
-    if (!userId && !customerId) {
+    const db = getAdminDb();
+    const [subscriptionDoc, userDoc] = await Promise.all([
+      db.collection('subscriptions').doc(uid).get(),
+      db.collection('users').doc(uid).get(),
+    ]);
+    const customerId = await findOwnCustomerId(stripe, uid, [
+      subscriptionDoc.data()?.stripeCustomerId,
+      userDoc.data()?.subscription?.stripeCustomerId,
+    ]);
+    if (!customerId) {
       return NextResponse.json(
-        { error: 'User ID or Customer ID is required' },
-        { status: 400 }
+        { error: 'No website subscription found for this account' },
+        { status: 404 }
       );
     }
 
-    // Ensure the authenticated user is only accessing their own portal
-    if (userId && decodedToken.uid !== userId) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
-
-    if (!returnUrl) {
-      return NextResponse.json(
-        { error: 'Return URL is required' },
-        { status: 400 }
-      );
-    }
-
-    // Get customer ID from userId if not provided
-    let finalCustomerId = customerId;
-    if (!finalCustomerId && userId) {
-      const subscription = await getSubscriptionStatus(userId);
-      if (!subscription?.stripeCustomerId) {
-        return NextResponse.json(
-          { error: 'No active subscription found for this user' },
-          { status: 404 }
-        );
-      }
-      finalCustomerId = subscription.stripeCustomerId;
-    }
-
-    // Create portal session using the service
-    const session = await createPortalSession(finalCustomerId!, returnUrl);
+    const session = await createPortalSession(
+      customerId,
+      safeReturnUrl(body?.returnUrl, request.nextUrl.origin)
+    );
 
     // Return session data
     const response: StripePortalSession = {

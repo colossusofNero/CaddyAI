@@ -122,6 +122,14 @@ export async function POST(request: NextRequest) {
         source: 'promo_code',
       },
       payment_method_types: ['card'],
+      // Said again next to the button that saves the card.
+      custom_text: {
+        submit: {
+          message:
+            `Free for ${trialDays} days, then your plan renews automatically at the price shown ` +
+            'unless you cancel before then. Cancel any time on copperlinegolf.com in Settings, Subscription.',
+        },
+      },
     });
 
     // Mark the promo code as used (increment count + record redemption)

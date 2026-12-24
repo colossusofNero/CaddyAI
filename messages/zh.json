@@ -2526,6 +2526,7 @@
       "codeLabel": "促销码",
       "validTitle": "代码有效！",
       "validNote": "我们将带您前往安全支付页面完成账户设置。今天不会收费。",
+      "renewalTerms": "免费使用 {days} 天，之后每年 {price}。除非您在免费期结束前取消，否则每年会自动从您填写的银行卡扣款。您可以随时在“设置”的“订阅”中取消。",
       "validateCta": "验证代码",
       "validating": "验证中…",
       "continueCta": "继续设置支付",

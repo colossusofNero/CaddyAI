@@ -20,6 +20,7 @@ import { tidyPromoCodeInput } from '@/lib/promoCode';
 import { trackPromoRedeemed } from '@/lib/analytics/funnelEvents';
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/appLinks';
 import { FEATURES } from '@/lib/featureFlags';
+import { ANNUAL_RENEWAL_PRICE } from '@/lib/trialConfig';
 
 // Types for Cloud Function responses
 interface CheckPromoCodeResponse {
@@ -493,7 +494,10 @@ function RedeemPageContent() {
                             what is being redeemed before continuing to payment. */}
                         <span className="font-mono font-semibold">{codeInfo.code ?? tidyPromoCodeInput(code)}</span><br />
                         {codeInfo.message}<br />
-                        <span className="text-green-600">You&apos;ll be taken to a secure payment page to set up your account. No charge today.</span>
+                        <span className="text-green-600">{t('validNote')}</span>
+                      </p>
+                      <p className="text-sm font-semibold text-gray-900 mt-3">
+                        {t('renewalTerms', { days: codeInfo.duration ?? 365, price: ANNUAL_RENEWAL_PRICE })}
                       </p>
                     </div>
                   )}

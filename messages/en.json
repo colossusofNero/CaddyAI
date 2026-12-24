@@ -2526,6 +2526,7 @@
       "codeLabel": "Promo Code",
       "validTitle": "Valid Code!",
       "validNote": "You'll be taken to a secure payment page to set up your account. No charge today.",
+      "renewalTerms": "Free for {days} days, then {price} a year. The card you enter is charged automatically each year unless you cancel before the free time ends. You can cancel any time in Settings, under Subscription.",
       "validateCta": "Validate Code",
       "validating": "Validating…",
       "continueCta": "Continue to Payment Setup",
